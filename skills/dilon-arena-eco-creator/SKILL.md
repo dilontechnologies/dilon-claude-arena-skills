@@ -89,7 +89,9 @@ long results list.
   - The Affected Items multiselect picklist attribute — for each affected
     item, resolve its picklist value from the relevant
     `dilon-arena-document-standard-<type>` skill's Item connections
-    section (e.g. `"Form (FO)"` for FO, `"Test Plan (TP)"` for PL). QCP
+    section (e.g. `"Form (FO)"` for FO, `"Test Plan (TP)"` for a PL Test
+    Plan — a PL Software Plan has a different value; the PL skill says
+    which). QCP
     and FTP's values are flagged unconfirmed in their own skills — resolve
     live against `possibleValues` before trusting either one. If the item's
     document type has no `dilon-arena-document-standard-<type>` skill yet,
@@ -320,15 +322,16 @@ Prototype-Release lettered/hyphenated scheme — is the relevant
 `dilon-arena-document-standard-<type>` skill's concern, not this skill's.**
 See that skill (e.g. `dilon-arena-document-standard-pl` for a PL item) for
 the full baseline/prototype/production convention (e.g. `"02-A"`, not a
-bare `"A"`), any type-specific exception (PL/RE's reissue-as-new-item
-rule), and the current recommendation to always pass `new_revision_number`
+bare `"A"`), any type-specific exception (Test Plan/RE's
+reissue-as-new-item rule and Test Plans' no-prototype rule; neither
+applies to a PL Software Plan), and the current recommendation to always pass `new_revision_number`
 explicitly rather than omit it. `scripts/revision_numbers.py` computes
 the actual string — `mode: "standard"` (current revision + target phase
 family in, next revision string out) for the baseline/prototype/
 production scheme every type shares, `mode: "reissue"` (item number +
 existing `<root>-*` numbers in, next `<root>-NN` out) for PL/RE's
-exception — rather than the numeric/letter arithmetic being redone by
-hand each time.
+exception (Test Plan/RE only) — rather than the numeric/letter arithmetic
+being redone by hand each time.
 
 **Do not use `add_items_to_change`'s `affected_item_revision_guid`
 parameter.** It's a confirmed dead end — Arena rejects it outright
@@ -351,7 +354,9 @@ Usage section — once a completed report already exists against the
 relevant plan, PL/RE revisions don't bump the item's revision at all; they
 create a new item under a `<original number>-<NN>` number instead. That
 section's own steps replace this section's for that item, not supplement
-it.
+it. **This applies to Test Plans only:** a PL **Software Plan** (e.g.
+`PL-00027`) has no report and is revised normally — skip the exception
+check for it.
 
 **Which formats to expect, and which is primary, is the relevant
 `dilon-arena-document-standard-<type>` skill's Expected file formats

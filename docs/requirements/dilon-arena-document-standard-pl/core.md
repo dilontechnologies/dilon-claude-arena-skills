@@ -12,11 +12,34 @@ scheme's original empirical verification record.
 
 ## Purpose
 
-Answer, for a PL (Test Plan) controlled document: what goes in its file
-`name`/`title`, what revision-number string Arena needs (or, once a
-completed report exists, what new-item number instead), which file
-category and Affected-Items picklist value it maps to, and how it's
+Answer, for a PL controlled document: what goes in its file
+`name`/`title`, what revision-number string Arena needs (or, for a Test
+Plan once a completed report exists, what new-item number instead), which
+file category and Affected-Items picklist value it maps to, and how it's
 compiled.
+
+## Two kinds of PL — Test Plan vs Software Plan (2026-11-04)
+
+The `PL-` prefix and Arena's "Plan" item category are shared by Test Plans
+(e.g. `PL-00004`) and Software Plans (e.g. `PL-00027`, "Navigator 3.0
+Software Plan"). This skill originally described only Test Plans, so its
+rules were over-applied to `PL-00027` (the CDR ECO spec wrongly treated it
+as never-prototype). Confirmed by the owner 2026-11-04: **the no-prototype
+rule belongs to Test Plans only; a Software Plan can be released under a
+prototype revision.** Consequences, all encoded in `SKILL.md`:
+
+- Software Plan: standard base revision scheme in full (prototype step
+  allowed); no reissue-as-new-item exception (no report is run against it).
+- Software Plan Affected-Items value: `"Other Document(s)"` — **inferred,
+  unconfirmed** (not `"Test Plan (TP)"`).
+- Software Plan suggested connections: none defined.
+- Kind is detected from the Arena item `name` ("Software Plan"); otherwise
+  ask the user.
+- Verified in Arena 2026-11-04: `PL-00027` is in the "Plan" item category,
+  RELEASED at `00`, with a primary pdf and non-primary docx (both locked,
+  `-uncategorized-` file category, titled `PL-00027 Rev 00`).
+
+The sections below describe Test Plan behavior unless they say otherwise.
 
 ## Naming and base revision — RESOLVED (inherited, not independently tested)
 
