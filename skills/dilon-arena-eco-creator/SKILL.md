@@ -10,6 +10,18 @@ record, following `Change Creation Draft.docx` (WI supporting SOP-00004
 Change Management). Every GUID is resolved live via MCP calls — never
 hardcode a category, phase, or attribute GUID in this skill.
 
+**Ground rule: reuse what already exists; ask before creating anything
+new.** Before creating any Arena object — a file record, an item, an item
+reference, a change — look for an existing one that should be reused
+instead, and reuse it. For files this means continuing the existing file
+record with a new edition (step 8's "Reuse the existing file record"),
+never starting a parallel one. If it is unclear whether something already
+exists, or whether an existing object is the right one to reuse, **stop
+and ask the user before creating the new object.** A new object can
+usually not be removed afterward (this API credential cannot delete files,
+and an orphaned record stays in Arena permanently), so a wrong guess costs
+more than a question does.
+
 Compiling documents from Dilon markdown source (step 1a) is not this
 skill's job — the relevant `dilon-arena-document-standard-<type>` skill
 names which compiler skill applies for that document's type; step 1a
@@ -139,7 +151,13 @@ long results list.
   formats section, typically docx/pdf) whether one is already attached,
   not per item, so this needs checking every time. Note the existing
   file's GUID and item-file association GUID for any format that's
-  already attached.
+  already attached. **Run it against every revision of the item, not just
+  the working revision** (`get_item_revisions`, then `get_item_files` on
+  each revision's GUID): a working revision can list no files at all —
+  someone detached them, or replaced them with web links — while the
+  previous released revision still holds the file records this revision
+  must continue. Those earlier-revision file records are the ones to reuse
+  (step 8).
 
 ## 3. Title
 
@@ -374,6 +392,38 @@ expected formats independently; it's possible for an existing,
 previously-released item to be picking up one of its expected formats for
 the first time, or vice versa.
 
+**Reuse the existing file record whenever the item already has one — in
+any revision, not only the working one.** A revision is a new *edition* of
+the same file, so the file keeps one continuous history in Arena. Starting
+a fresh file record for it splits that history in two. Concretely:
+
+- Before treating a format as "nothing attached yet," check the item's
+  earlier revisions too (step 2). If an earlier revision holds a file
+  record of this format, that record is the one to continue — even when
+  the working revision shows nothing attached.
+- Continue it with `create_file_edition(<that file's GUID>,
+  edition=<next>)` (`get_file_editions` gives the current edition
+  number), then `add_existing_file_to_item` the **new edition's GUID** to
+  the working revision — a new edition does **not** attach itself to a
+  working revision that has no association to that file — then
+  `add_file_to_change` and `update_file_summary`. The new edition copies
+  its predecessor's metadata, so re-set the title/format/category/author
+  rather than assuming they carried over.
+- Any file on an earlier revision that should *not* carry forward (a
+  legacy duplicate, a superseded scan) is simply not attached to the
+  working revision. Don't edit or detach anything on the released revision.
+- Only use the `create_file` branch when no earlier revision holds a
+  record of that format at all. **If you are unsure whether an existing
+  record is the right one to continue — different title, different
+  format, a web link instead of content — ask the user before creating a
+  new file.**
+- Incident this rule comes from: SOP-00096 Rev 02 on ECO-000149. The Rev 02
+  working revision listed only two SharePoint web links, while Rev 01 held
+  a docx and a pdf record (edition 2). A working-revision-only check led to
+  `create_file`; the two new records then had to be detached and replaced
+  with editions of the originals, leaving two permanent orphan records
+  (FILE-005848, FILE-005849) that this credential cannot delete.
+
 For each of the type's expected formats, in the order that section lists,
 follow this exact sequence. **The check in step 1 must happen before
 calling either `create_file` or `create_file_edition`, never after** —
@@ -449,7 +499,12 @@ ECO-000262 orphaned-duplicate-file incident below.
       refreshing — `upload_file_content` only takes `file_guid`/
       `local_path`, no metadata parameters, so it doesn't touch
       category/author/format on its own.
-3. **If no (nothing of this format attached yet):**
+3. **If no (nothing of this format attached yet) — and only after
+   confirming no earlier revision of the item holds a file record of this
+   format (see "Reuse the existing file record" above; the decision script
+   only sees the one `get_item_files` output it is given, so feed it, or
+   check by hand, the earlier revisions too), or the user has said to
+   create one:**
    a. `create_file(title="<Number> <Item Name>", storage_method="FILE",
       edition="1", local_path=<local path>)` — a single multipart call that
       creates the file record and uploads its content together. `edition`
