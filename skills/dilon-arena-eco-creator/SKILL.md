@@ -43,6 +43,36 @@ Ask the user for:
   authoritative per-type list), and — if this is a revision of an
   already-released document — the redlined version too. If these don't
   exist yet and the source is Dilon-formatted markdown, see step 1a.
+- **Whether this is a product change** — the answer that becomes the ECO's
+  required "Product Change?" field (Yes/No). **Always ask it as its own
+  question, with the affected items in front of the user; never default it,
+  copy it from a previous ECO, or infer it silently.** Arena gives the
+  field no default and requires a value, so whatever this skill (or a
+  human in the UI) fills in is the only thing standing between a wrong
+  answer and a locked record: once the change is `SUBMITTED_FOR_APPROVAL`
+  the field can't be edited, and correcting it means withdrawing the ECO,
+  which discards every approval already given. Incident: ECO-000149 (a
+  documentation-only release of an SOP, a plan and a risk assessment) was
+  created by someone else in the Arena UI with `Product Change? = Yes`;
+  that value was inherited, never set by this skill or by the person who
+  later took the ECO over and routed it, and it went through two routing
+  rounds and two approvals before anyone noticed. **An inherited value is
+  the dangerous case, because nobody feels they chose it** — so the
+  step 9 read-back applies to every attribute on a change this skill did
+  not create, not only to ones it wrote.
+  - Working interpretation, **not confirmed Dilon policy — verify with the
+    user the first time and correct this note if they say otherwise:**
+    `Yes` means the change alters the physical product or its definition
+    (BOM, drawings, components, labels/artwork, purchase/material specs,
+    manufacturing process). A release that only adds or revises
+    documents (SOPs, plans, reports, work instructions, forms, risk
+    files) is `No`. In the workspace's existing ECOs `No` is the large
+    majority, and the `Yes` ones are mostly BOM/drawing/component changes.
+  - When the user's answer disagrees with that interpretation (`Yes` with
+    only document-type affected items, or `No` with BOM/drawing/component
+    items), say so once and ask them to confirm before continuing — they
+    may well be right (e.g. a process-justification document that records
+    a real product change), but it must be a decision, not an accident.
 
 ## 1a. Compile documents from Dilon markdown source (if applicable)
 
@@ -93,8 +123,25 @@ long results list.
   - "Evaluation of Constituent Parts"
   - "Evaluation of Change of Risk Management Inputs / Outputs Conducted"
   - "Evaluation of Product Realization Process (Describe)"
-  - "Evaluation Performed By"
-  - "Product Change?"
+  - "Evaluation Performed By" — **the person who actually performs the
+    evaluation**, as their full name exactly as Arena shows it: the user
+    this skill runs as (`whoami`). It is an attestation, not a record of
+    who opened the change. **Re-perform the evaluation every time a
+    change is started or taken over** — including a re-submission after
+    rejection and any change created by someone else — and replace the
+    name with the person who re-performed it. Re-performing means walking
+    the user through the evaluation fields below ("Effect on Product ...",
+    "Evaluation of Constituent Parts", "Evaluation of Change of Risk
+    Management Inputs / Outputs Conducted", "Evaluation of Product
+    Realization Process") against the change as it now stands, not
+    carrying forward boilerplate such as "N/A Documentation release.";
+    only then set the name. Never leave a predecessor's name or `TBD` in
+    place. Decided by the user 2026-11-30 (ECO-000149 had `TBD`, then a
+    routing admin's name, and was taken over without the evaluation being
+    redone).
+  - "Product Change?" — value comes only from step 1's explicit
+    question, never a default or a guess (required field, no Arena
+    default, uneditable once submitted)
   - "Is Training Required?" and "Required Person(s) for Training"
   - "Parts Become Effective"
   - "Regulatory Review Number Generated?" and "Regulatory Review Number"
@@ -254,8 +301,20 @@ instead.
 Call `create_change` with the title (step 3), category GUID (step 2), and
 `additional_attributes` covering every field resolved in step 2 — built
 via `scripts/additional_attributes.py` (step 2), not assembled by hand.
-Use "No effect" text for any free-text assessment field with nothing to
-report — never leave one blank.
+**Every free-text evaluation field gets a real description of this change
+— never a bare "N/A", "No effect", boilerplate, or blank**, even when the
+answer is "no effect". Model: ECO-000144 (read it with `get_change`
+before drafting). Each field there is two or three sentences that name
+what the change releases or touches, state the finding, and give the
+reason: Constituent Parts (what is released, and that no parts change),
+Product in Process (whether any affected product is in process), Product
+Already Delivered (what was delivered, no retroactive effect, whether a
+field action or customer notification is needed), Risk Management
+Inputs/Outputs (which risk file was affected, or that none was, and why),
+Product Realization Process (what, if anything, changes in manufacturing
+or production controls). Draft from the change's own facts, and have the
+user confirm each factual claim (e.g. whether product has shipped) before
+writing it — these are attestations in a permanent QMS record.
 
 ## 7. Add affected items
 
@@ -642,6 +701,13 @@ item is true:
 - Title and description follow the standard (steps 3-4).
 - Screening complete, change level set; for Major, regulatory review is
   complete (step 5).
+- "Product Change?" read back from the live change (`get_change`) and
+  confirmed by the user against the affected items — last chance to fix it
+  before routing, since afterward it takes a withdrawal and a fresh round
+  of approvals (step 1). Do this on **every** routing, including a
+  re-submission of a change someone else created or that was rejected and
+  reopened: the value on the record is not necessarily one anyone on this
+  run chose.
 - Affected items added with the correct view flags per step 7 (Specs
   always; Files/BOM/Sourcing only where that item actually changed in that
   way), no unresolved yellow dots. For any item where Cost view applies,
