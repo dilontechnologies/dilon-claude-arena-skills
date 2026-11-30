@@ -138,6 +138,28 @@ Excel workbooks (xlsx only, no secondary format, no compile step) in the
 "Risk" file category, connected to the project's design inputs and
 requirements. The user defines the attached documents per ECO.
 
+### `dilon-arena-document-standard-ntf`
+**Location:** `skills/dilon-arena-document-standard-ntf/SKILL.md`
+
+Naming, revision, item-connection, and usage rules for Note to File (NTF)
+controlled documents — regulatory and engineering justification memos.
+Standard naming and revision scheme (prototype releases allowed); file
+category is "Regulatory"; Affected-Items value is `"Other Document(s)"`;
+narrative document compiled with `dilon-document-compiler`. Existing NTFs
+predate this standard and are named/categorized inconsistently, so a new
+file must not copy a legacy NTF's name or category.
+
+### `dilon-arena-document-standard-dd-mm`
+**Location:** `skills/dilon-arena-document-standard-dd-mm/SKILL.md`
+
+Naming, revision, item-connection, and usage rules for Design Meeting
+Minutes (DD-MM) controlled documents. Standard naming; standard numeric
+revision scheme with no prototype releases; file category is "Meeting
+Minutes"; Affected-Items value is `"Other Document(s)"`; narrative document
+compiled with `dilon-document-compiler`. `DD-MM-00048` predates this
+standard (Rev00 in the file name and title, no file category), so a new
+file must not copy a legacy DD-MM file's name or category.
+
 ### `dilon-arena-document-standard-definer`
 **Location:** `skills/dilon-arena-document-standard-definer/SKILL.md`
 
