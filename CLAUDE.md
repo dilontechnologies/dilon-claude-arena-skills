@@ -89,9 +89,11 @@ documents. Flags the change Affected-Items picklist value as unconfirmed.
 ### `dilon-arena-document-standard-pl`
 **Location:** `skills/dilon-arena-document-standard-pl/SKILL.md`
 
-Naming, revision, item-connection, and usage rules for Test Plan (PL)
-controlled documents, including the reissue-as-new-item exception once a
-completed report already exists against the plan.
+Naming, revision, item-connection, and usage rules for PL controlled
+documents, which cover two kinds: Test Plans (no prototype releases;
+reissue-as-new-item exception once a completed report already exists) and
+Software Plans (standard scheme, prototype releases allowed, no reissue
+exception).
 
 ### `dilon-arena-document-standard-re`
 **Location:** `skills/dilon-arena-document-standard-re/SKILL.md`
@@ -111,6 +113,52 @@ Affected-Items picklist value as unconfirmed, and (unlike every other
 type) has no single fixed non-primary file format. Its Suggested
 connections are self-referential — whatever document/part/subassembly/
 fixture the diagram depicts — rather than a fixed per-type target list.
+
+### `dilon-arena-document-standard-dd-so`
+**Location:** `skills/dilon-arena-document-standard-dd-so/SKILL.md`
+
+Naming, revision, item-connection, and usage rules for Design Software
+Document (DD-SO) controlled documents. A full release carries no revision
+letter; a Prototype Release does (e.g. `"00-A"`). Affected-Items value is
+`"Other Document(s)"`; file category is "Design Document" for the SAD and
+detailed design documents, otherwise case by case.
+
+### `dilon-arena-document-standard-dd-di`
+**Location:** `skills/dilon-arena-document-standard-dd-di/SKILL.md`
+
+Naming, revision, item-connection, and usage rules for Design Inputs
+(DD-DI) controlled documents. Same revision scheme as DD-SO; file category
+is case by case (usually a requirements category).
+
+### `dilon-arena-document-standard-rk`
+**Location:** `skills/dilon-arena-document-standard-rk/SKILL.md`
+
+Naming, revision, and usage rules for Risk (RK) controlled documents —
+Excel workbooks (xlsx only, no secondary format, no compile step) in the
+"Risk" file category, connected to the project's design inputs and
+requirements. The user defines the attached documents per ECO.
+
+### `dilon-arena-document-standard-ntf`
+**Location:** `skills/dilon-arena-document-standard-ntf/SKILL.md`
+
+Naming, revision, item-connection, and usage rules for Note to File (NTF)
+controlled documents — regulatory and engineering justification memos.
+Standard naming and revision scheme (prototype releases allowed); file
+category is "Regulatory"; Affected-Items value is `"Other Document(s)"`;
+narrative document compiled with `dilon-document-compiler`. Existing NTFs
+predate this standard and are named/categorized inconsistently, so a new
+file must not copy a legacy NTF's name or category.
+
+### `dilon-arena-document-standard-dd-mm`
+**Location:** `skills/dilon-arena-document-standard-dd-mm/SKILL.md`
+
+Naming, revision, item-connection, and usage rules for Design Meeting
+Minutes (DD-MM) controlled documents. Standard naming; standard numeric
+revision scheme with no prototype releases; file category is "Meeting
+Minutes"; Affected-Items value is `"Other Document(s)"`; narrative document
+compiled with `dilon-document-compiler`. `DD-MM-00048` predates this
+standard (Rev00 in the file name and title, no file category), so a new
+file must not copy a legacy DD-MM file's name or category.
 
 ### `dilon-arena-document-standard-definer`
 **Location:** `skills/dilon-arena-document-standard-definer/SKILL.md`

@@ -1,13 +1,44 @@
 ---
 name: dilon-arena-document-standard-pl
-description: Dilon's document standard for Test Plan (PL) controlled documents in Arena — file name/title convention, revision-numbering scheme (including the reissue-as-new-item exception once a completed report exists), file-category and change Affected-Items picklist mapping, and narrative-vs-form classification. Use when creating, naming, or revising a PL-prefixed item/file, or when dilon-arena-eco-creator needs PL's naming/revision/item-connection rules.
+description: Dilon's document standard for PL-prefixed controlled documents in Arena, which cover two kinds of plan — Test Plans (never prototype-released; reissued as a new item once a completed report exists) and Software Plans (standard revision scheme, prototype releases allowed, no reissue rule). Covers file name/title convention, revision-numbering scheme, file-category and change Affected-Items picklist mapping, and narrative-vs-form classification. Use when creating, naming, or revising a PL-prefixed item/file, or when dilon-arena-eco-creator needs PL's naming/revision/item-connection rules.
 ---
 
-# Dilon Document Standard — PL (Test Plan)
+# Dilon Document Standard — PL (Test Plan and Software Plan)
 
 Single source of truth for Dilon's rules on PL-prefixed controlled
 documents. `dilon-arena-eco-creator` defers to this skill for PL items
 rather than duplicating this guidance.
+
+## Two kinds of PL — identify which one first
+
+The `PL-` prefix and the "Plan" Arena item category are shared by two
+different kinds of document, and several rules below apply to only one of
+them. Decide which kind the item is **before** applying any rule in this
+skill:
+
+- **Test Plan** — a plan that is *executed* against a process or part
+  (process-qualification, fixture, or other test plans, e.g.
+  `PL-00004`). It has an associated Test Report (RE) once run.
+- **Software Plan** — the project's software development plan (e.g.
+  `PL-00027`, "Navigator 3.0 Software Plan"). It is never run against a
+  process, so no test report is ever completed against it.
+
+**How to tell:** the Arena item `name` — "Software Plan" in the name means
+Software Plan. Anything else that is a plan to be executed is a Test Plan.
+If the name doesn't settle it, ask the user rather than defaulting to
+either kind.
+
+| Rule | Test Plan | Software Plan |
+|---|---|---|
+| Prototype Release revision (`"00-A"`) | **Never** — production numeric only | Allowed — standard scheme |
+| Reissue as new `<root>-<NN>` item once a completed report exists | **Applies** | **Does not apply** (no report exists to protect) |
+| Change Affected-Items picklist value | `"Test Plan (TP)"` | `"Other Document(s)"` (unconfirmed — see Known gaps) |
+| File category | "Plan" | "Plan" |
+| Naming, file formats, narrative compile | Same for both | Same for both |
+| Suggested connections | WI and qualified item (below) | None defined — ask the user |
+
+Sections below say "Test Plan" or "Software Plan" wherever a rule belongs
+to one kind; text that says only "PL" applies to both.
 
 ## Naming
 
@@ -28,10 +59,12 @@ Convention: `<Item Number> <Item Name>`, no revision number in it ever.
 
 ## Revision
 
-Baseline/prototype/production revision-numbering scheme, **except once a
-completed report already exists against this plan — see the Usage section
-below for that exception, which replaces revision-bumping with a new item
-instead.**
+Baseline/prototype/production revision-numbering scheme, with two
+**Test Plan-only** exceptions: Test Plans never use the prototype step
+(below), and once a completed report already exists against a Test Plan,
+the Usage section's reissue exception replaces revision-bumping with a new
+item. A **Software Plan follows the scheme below in full, prototype step
+included, with neither exception.**
 
 - **Baseline / production revision**: two-digit numeric, `"00"`, `"01"`,
   `"02"`, ... incrementing by one on each production release. A
@@ -45,18 +78,27 @@ instead.**
   down to the plain numeric (`"02"`); the document's revision-history table
   gets one consolidated row for it, not one per prototype iteration.
 
-**PL never uses the prototype-release step above — this document type
-skips straight to a plain production numeric revision, even for its very
-first release.** A test/process-qualification plan has to actually be run
+**A Test Plan never uses the prototype-release step above — it skips
+straight to a plain production numeric revision, even for its very first
+release.** A test/process-qualification plan has to actually be run
 against a process, and Dilon doesn't run a PQ against a prototype-in-
-progress plan revision — a PL only exists in a state that's fit to
-execute, which means production. So a PL's first release is `"00"`, its
-next is `"01"`, and so on; the `"<numeric>-<letter>"` prototype form
-documented above never applies to this type, unlike FO/WI/FTP where a
-prototype iteration ahead of the next production release is normal. This
-is a document-type-level exception to the shared base scheme, not
-something to infer per-item — treat every PL revision as the "Baseline /
-production revision" bullet above, never the "Prototype Release" bullet.
+progress plan revision — a Test Plan only exists in a state that's fit to
+execute, which means production. So a Test Plan's first release is `"00"`,
+its next is `"01"`, and so on; the `"<numeric>-<letter>"` prototype form
+documented above never applies to it, unlike FO/WI/FTP where a prototype
+iteration ahead of the next production release is normal. This is a
+kind-level exception to the shared base scheme, not something to infer
+per-item — treat every Test Plan revision as the "Baseline / production
+revision" bullet above, never the "Prototype Release" bullet.
+
+**A Software Plan is not subject to that exception** (confirmed by the
+owner 2026-11-04). It is never executed against a process, so nothing
+requires it to be production-ready before release; it may be released
+under a prototype revision (`"00-A"`, `"02-A"`, ...) and promoted to a
+plain numeric exactly as FO/WI/FTP are. Whether a given Software Plan
+release is a prototype or a full release is decided by the change's target
+lifecycle phase, like any other type (a full release takes a plain numeric
+such as `"01"`; a Prototype Release takes `"<next>-<letter>"`).
 
 **Always pass `new_revision_number` explicitly**, for every transition
 this scheme still applies to.
@@ -64,9 +106,9 @@ this scheme still applies to.
 Empirical confirmation of this base scheme against real, non-dry-run Arena
 writes was done via FO-prefixed items — see
 `dilon-arena-document-standard-fo`'s requirements doc for the full
-verification record; it applies identically to PL up until the reissue
-exception fires, and subject to the never-a-prototype exception just
-above.
+verification record; it applies identically to a Software Plan, and to a
+Test Plan up until the reissue exception fires and subject to the
+never-a-prototype exception just above.
 
 ## Expected file formats
 
@@ -84,20 +126,33 @@ pdf/docx pair).
 
 ## Item connections
 
-- **File category**: "Plan" (`list_file_categories`, match by name — never
-  hardcode the GUID).
-- **Change Affected-Items picklist value**: `"Test Plan (TP)"` (the
-  multiselect picklist attribute on the change category,
-  `list_change_category_attributes` — wrap it in a single-element array,
-  e.g. `["Test Plan (TP)"]`, since this attribute is `multiSelect: true`).
+- **File category**: "Plan" for both kinds (`list_file_categories`, match
+  by name — never hardcode the GUID). The Software Plan *item* `PL-00027`
+  is in Arena's "Plan" item category (read 2026-11-04); its legacy files
+  predate this standard and are `-uncategorized-`, so a new edition should
+  be given the "Plan" file category via `update_file_summary`.
+- **Change Affected-Items picklist value** (the multiselect picklist
+  attribute on the change category, `list_change_category_attributes` —
+  wrap it in a single-element array, since this attribute is
+  `multiSelect: true`):
+  - **Test Plan**: `"Test Plan (TP)"`, e.g. `["Test Plan (TP)"]`.
+  - **Software Plan**: `"Other Document(s)"`, e.g. `["Other Document(s)"]`.
+    **Unconfirmed** — a Software Plan is not a Test Plan, and "Other
+    Document(s)" is what the other DD-SO/DD-DI development documents use,
+    but no Software Plan has been released with it yet. Resolve live
+    against `possibleValues` and confirm with the user at the pre-submit
+    checklist.
 
 ## Suggested connections
+
+**Test Plan only.** A Software Plan has no suggested connections defined —
+ask the user which items, if any, to link.
 
 Via `create_item_reference` (`dilon-arena-eco-creator` step 8b) — check
 `get_item_references` first and skip a target that's already linked
 (queryable from either side). Separate from the reissue exception's own
 supersedes link below, which only fires on reissue — these connections
-apply to every PL, reissued or not:
+apply to every Test Plan, reissued or not:
 - The Work Instruction (WI) whose process/output this plan qualifies.
 - The thing being qualified:
   - **Standard plan**: the part/subassembly item being qualified.
@@ -108,16 +163,24 @@ apply to every PL, reissued or not:
 
 ## Usage / update triggers
 
-PL documents are **narrative** documents despite being a "Plan" — compile
-with `dilon-document-compiler`, not `dilon-document-form-compiler`. Check
-the markdown body for form markers rather than assuming by doc-number
-prefix if this is ever in doubt.
+PL documents (both kinds) are **narrative** documents despite being a
+"Plan" — compile with `dilon-document-compiler`, not
+`dilon-document-form-compiler`. Check the markdown body for form markers
+rather than assuming by doc-number prefix if this is ever in doubt.
 
-**Exception to the standard revision-bump behavior above: once a completed
-report already exists against this plan, a further change becomes a new
-item, not a revision.** Dilon wants a plan's and report's history to stay
-pure once real testing has happened against it — a revision bump on the
-same item would let a tested/completed record's content change in place.
+**Software Plan: no reissue exception.** A Software Plan is revised with
+the standard revision bump (or a prototype iteration, per the Revision
+section) every time. Skip the steps below, including the
+`get_item_references` check and the "does a completed report exist?"
+question — no report is ever run against a Software Plan.
+
+**Test Plan exception to the standard revision-bump behavior above: once a
+completed report already exists against this plan, a further change
+becomes a new item, not a revision.** Dilon wants a plan's and report's
+history to stay pure once real testing has happened against it — a
+revision bump on the same item would let a tested/completed record's
+content change in place. Everything from here through step 4 is
+Test Plan-only.
 
 Note: consolidating a legacy PL+RE pair's *local markdown source* into one
 combined document — appending the RE's **empty, unfilled form** to the end
@@ -184,6 +247,15 @@ an Arena action" section.
 
 ## Known gaps
 
+- **Software Plan, unconfirmed**: the `"Other Document(s)"` Affected-Items
+  value (see Item connections); whether any suggested item connections
+  should exist; whether Dilon wants a Software Plan's new files given the
+  "Plan" file category (assumed yes, matching Test Plans). Not tested
+  end-to-end: no Software Plan has been released under this standard yet
+  (`PL-00027` Rev 01 will be the first).
+- **Kind detection is by item name** ("Software Plan" in the name). A
+  second non-test plan kind (or a Software Plan not named that way) would
+  need this skill updated.
 - **Unconfirmed with the user**: the "completed" definition in step 1
   above (`RELEASED`/`EFFECTIVE` assumed).
 - **Unconfirmed**: whether the `-NN` suffix needs to grow past 2 digits

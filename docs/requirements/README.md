@@ -227,6 +227,29 @@ default.
     (TF) naming, revision, item-connection, and usage rules, including its
     non-standard (no fixed non-primary format) file-format rule and its
     self-referential Suggested connections.
+- `dilon-arena-document-standard-dd-so/`
+  - [`core.md`](dilon-arena-document-standard-dd-so/core.md) — Design
+    Software Document (DD-SO) naming, revision, item-connection, and usage
+    rules; full releases carry no letter, prototype releases do.
+- `dilon-arena-document-standard-dd-di/`
+  - [`core.md`](dilon-arena-document-standard-dd-di/core.md) — Design
+    Inputs (DD-DI) naming, revision, item-connection, and usage rules.
+- `dilon-arena-document-standard-rk/`
+  - [`core.md`](dilon-arena-document-standard-rk/core.md) — Risk (RK)
+    naming, revision, and usage rules; xlsx-only Excel workbook, "Risk"
+    category, no compile step; attached documents defined by the user per ECO.
+- `dilon-arena-document-standard-ntf/`
+  - [`core.md`](dilon-arena-document-standard-ntf/core.md) — Note to File
+    (NTF) naming, revision, item-connection, and usage rules; "Regulatory"
+    file category, Affected-Items value "Other Document(s)", prototype
+    releases allowed. Records that existing NTFs predate and differ from
+    the standard.
+- `dilon-arena-document-standard-dd-mm/`
+  - [`core.md`](dilon-arena-document-standard-dd-mm/core.md) — Design
+    Meeting Minutes (DD-MM) naming, revision, item-connection, and usage
+    rules; no prototype releases, "Meeting Minutes" file category,
+    Affected-Items value "Other Document(s)". Records that `DD-MM-00048`
+    predates and differs from the standard.
 - `dilon-arena-document-standard-definer/`
   - [`core.md`](dilon-arena-document-standard-definer/core.md) —
     interviews the user into a new `dilon-arena-document-standard-<type>`
