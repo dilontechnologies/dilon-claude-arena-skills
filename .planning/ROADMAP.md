@@ -4,7 +4,7 @@
 
 This roadmap takes Dilon's Arena PLM tooling from one engineer's ECO skill to a learning loop: non-developers run Arena change processes from Claude Desktop with writes controlled and traceable to the SOP, refine those workflows, and send proven refinements to the developer for release to everyone. It starts with four horizontal foundation phases (design, environment, spikes, Arena MCP repository split) that deliver no user capability, then switches to vertical slices. The first vertical phase is the thinnest end-to-end slice that works and can be demonstrated (a dry-run ECO through the workflow engine, the permit and the document handler). Every later phase adds capability on top of that working system, and the last one closes the loop once, which is the v1 done event.
 
-**Everything after the spike phase is provisional.** The design source is a hypothesis until the spikes finish. Spikes 1, 4, 6 and 7 can overturn parts of it, and DSGN-04 (Phase 3) revises the design, the requirements and this roadmap from their findings. Phases 1-3 are firm. Phases 4-12 are provisional; the table below shows which are most exposed to which spike.
+**Everything after the spike phase is provisional.** The design source is a hypothesis until the spikes finish. Spikes 1, 4, 6 and 7 can overturn parts of it, and the post-spike design revision (Phase 3) revises the design, the requirements and this roadmap from their findings. Phases 1-3 are firm. Phases 4-12 are provisional; the table below shows which are most exposed to which spike.
 
 | Phase | Most exposed to | What a finding could change |
 |-------|-----------------|-----------------------------|
@@ -38,7 +38,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Phases 1-4 are horizontal foundations. Phases 5-12 are vertical slices.
 
-- [ ] **Phase 1: Design documentation** - High-level design section with component boundaries, data flow and every spike-dependent decision marked
+- [ ] **Phase 1: Design documentation** - The existing design extended in working sessions, every spike-dependent decision tagged in place, a folder for per-workflow design documents, and the developer's explicit approval
 - [ ] **Phase 2: Development environment** - Clean-checkout build, CI, stub Arena MCP and secrets scanning before deep development
 - [ ] **Phase 3: Spikes and design revision** - Eight spikes answered in writing, then the design and requirements revised from the findings
 - [ ] **Phase 4: Arena MCP repository split** - Arena MCP in its own repository with the opt-in write permit and call log
@@ -54,21 +54,21 @@ Phases 1-4 are horizontal foundations. Phases 5-12 are vertical slices.
 ## Phase Details
 
 ### Phase 1: Design documentation
-**Goal**: A reader can find in one place how the components fit together and which decisions wait on a spike, on top of the already-translated detailed design.
+**Goal**: The detailed design in `docs/design/` is extended with the additions the developer names, every decision that waits on a spike is marked where it sits, and per-workflow design documents have a place and a build, so the developer can review the design for completeness and approve it.
 **Depends on**: Nothing (first phase)
-**Requirements**: DSGN-01, DSGN-02, DSGN-03, DSGN-05, DSGN-06
+**Requirements**: TBD
 **Success Criteria** (what must be TRUE):
-  1. A high-level design section in `docs/design/` describes the Arena MCP, the `arena-workflows` MCP, the behavior skill and plugin, the installer and the release path, their boundaries and the data flow between them, and links into the detailed sections instead of restating them
-  2. Every decision in that section that depends on a spike names the spike that resolves it
-  3. The compile script builds the docx from the section files, including the new section, without a hardcoded per-user path (already done, 2026-12-03)
-  4. The detailed spec exists as numbered section files under `docs/design/` following the MAP_Manager layout, and the original spec is recoverable from git history at `bb076f9` (already done, 2026-12-03)
+  1. The existing sections of `docs/design/` are extended with additions the developer names in working sessions; each addition goes into the section where it fits (a new section only for a new subject), carries new information, and restates nothing; there is no new overview file. The first candidates are descriptions of the five components (Arena MCP, `arena-workflows` MCP, behavior skill and plugin, installer, release path), the three data flows (run, submission, release), and one draw.io diagram with numbered, labelled flow arrows that `compile.ps1` exports to PNG
+  2. Every spike-dependent decision across all section files carries an in-place `[Spike N]` tag in the existing status-tag style, so a lookup is a search for the tag; Spikes 5 and 6 are labeled deferred, matching `09_00_spikes.md`
+  3. `docs/design/workflows/` holds a stub template (Dilon front matter, then Purpose, SOP clauses traced, Steps, Write tools used, Spike dependencies), and `compile.ps1` builds the main design docx from the top-level `.md` files as before and also one docx per workflow file into `out/`, with the subfolder not leaking into the main document
+  4. The developer has reviewed the design for completeness and explicitly approved it
 **Plans**: TBD
 
-Note: DSGN-03, DSGN-05 and DSGN-06 are already complete. The remaining work in this phase is DSGN-01 and DSGN-02.
+Note: This phase maps no requirement IDs on purpose (`TBD` is the value GSD reads as "none"; any other text, including `None`, is parsed as an ID). Design documentation is a planning tool, not a project requirement, so the phase is defined by its success criteria. Already done (2026-12-03): the detailed spec is translated into numbered section files under `docs/design/` following the MAP_Manager layout, `compile.ps1` builds the docx without a hardcoded per-user path, and the original spec is recoverable from git history at `bb076f9`. This is the starting point the phase extends.
 
 ### Phase 2: Development environment
 **Goal**: The developer can build, test and scan this repository from a clean checkout, and tests have a stub Arena MCP to run against, before deep development starts.
-**Depends on**: Phase 1 (the high-level design fixes the component boundaries the environment is built around)
+**Depends on**: Phase 1 (the extended design fixes the component boundaries the environment is built around)
 **Requirements**: ENV-01, ENV-02, ENV-03, ENV-04
 **Success Criteria** (what must be TRUE):
   1. From a clean checkout, documented commands build the Python venv and run the full test suite
@@ -80,13 +80,13 @@ Note: DSGN-03, DSGN-05 and DSGN-06 are already complete. The remaining work in t
 ### Phase 3: Spikes and design revision
 **Goal**: The assumptions the design rests on are tested and answered in writing, and the design and requirements are revised from the findings, so every later phase builds on evidence.
 **Depends on**: Phase 2 (the venv, MCP SDK and stub make the spikes repeatable)
-**Requirements**: SPK-01, SPK-02, SPK-03, SPK-04, SPK-05, SPK-06, SPK-07, SPK-08, SPK-09, DSGN-04
+**Requirements**: SPK-01, SPK-02, SPK-03, SPK-04, SPK-05, SPK-06, SPK-07, SPK-08, SPK-09
 **Success Criteria** (what must be TRUE):
   1. A written finding answers each question for the Desktop, SOP, Outlook and permit spikes: whether Desktop honors server `instructions`, shows MCP prompts and runs one server process per install or per chat (SPK-01); whether clause numbers and headings are recoverable from SOP-00004 Rev 26 and Rev 27 (SPK-02); whether an Outlook draft with an attachment can be created and displayed from a Desktop-launched process, and which Outlook is installed (SPK-03); and whether a wrapped write refuses without a claim, allows `dry_run=True` under a dry-run claim, and lets a dry ECO release walk through the handler with placeholders (SPK-04)
   2. A written finding answers each question for the delivery spikes: the plugin-from-org-marketplace result (SPK-05), checks 1-10 of the plugin-install test plan recorded pass or fail with the result selecting Design A, A' or B (SPK-06), and whether the Arena MCP runs as a supervised stdio child that sees the permit, writes the call log, restarts after a kill and does not interfere with a second instance (SPK-07)
   3. A written finding records whether the developer's inbox can be read by Outlook COM or Microsoft Graph and what can notify the developer other than that inbox (SPK-08)
   4. Each spike leaves only a written finding in the repo; no spike code is kept as product code (SPK-09)
-  5. The design documents and the requirements list are revised from the findings, each changed decision cites the spike evidence, and any phase in this roadmap a finding invalidates is re-planned (DSGN-04)
+  5. The design documents and the requirements list are revised from the findings: each settled spike's `[Spike N]`-tagged design text is replaced and the replacement cites the spike evidence, the planning-style pages in `docs/design/` (`09_00_spikes.md`, `09_01_plugin_install_test_plan.md`, `09_02_decisions_and_open_facts.md`, `10_00_risks.md`) are revisited, the Spike 5 and 6 deferral (developer's decision 2026-12-03) is reconciled with this roadmap's scope for this phase, and any phase in this roadmap a finding invalidates is re-planned
 **Plans**: TBD
 
 ### Phase 4: Arena MCP repository split
@@ -211,6 +211,7 @@ Note: DSGN-03, DSGN-05 and DSGN-06 are already complete. The remaining work in t
   3. The developer is notified when a verified submission is waiting, by the mechanism chosen after Spike 8 (VER-04)
   4. Verification only informs: it never accepts or rejects a submission, and the developer and Quality decide (VER-05)
   5. The loop closes once: a user's refined ECO workflow is emailed to the developer, verified, released, and received by another laptop through Update with a change notice (LOOP-01)
+  6. Before v1 is declared done, every statement in `docs/design/` has been checked against the code that implements it, and each gap is fixed in the design or in the code (milestone-end design-to-code check; not tied to a requirement)
 **Plans**: TBD
 
 ## Progress

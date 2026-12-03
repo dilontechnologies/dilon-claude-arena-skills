@@ -3,18 +3,9 @@
 **Defined:** 2026-12-03
 **Core Value:** A non-developer at Dilon can run an Arena change process from Claude Desktop with writes controlled and traceable to the SOP, without the developer present.
 
-Everything after the spike category is **provisional**: spikes 1, 4, 6 and 7 can overturn parts of the design, and DSGN-04 revises this list from their findings. The detailed design source is `2026-11-25-arena-workflow-learning-loop-design.md`; section references (§) below point into it.
+Everything after the spike category is **provisional**: spikes 1, 4, 6 and 7 can overturn parts of the design, and the post-spike design revision (Phase 3) revises this list from their findings. The detailed design source is `2026-11-25-arena-workflow-learning-loop-design.md`; section references (§) below point into it.
 
 ## v1 Requirements
-
-### Design Documentation
-
-- [ ] **DSGN-01**: Developer can read a high-level design section in `docs/design/` that describes the components (Arena MCP, `arena-workflows` MCP, behavior skill and plugin, installer, release path), their boundaries and the data flow between them, linking into the detailed sections instead of restating them
-- [ ] **DSGN-02**: Every decision in the high-level design that depends on a spike names the spike that resolves it
-- [x] **DSGN-03**: The detailed design spec is translated into numbered section files under `docs/design/`, one file per topic, following the MAP_Manager layout (`00_meta.md` with Dilon front matter, `NN_NN_<topic>.md` sections, a `diagrams/` folder) — done 2026-12-03 (29 files, section numbering matches the original spec)
-- [ ] **DSGN-04**: After the spikes finish, the design documents and this requirements list are revised, and each changed decision cites the spike evidence
-- [x] **DSGN-05**: A compile script in `docs/design/` combines the section files in name order into `out/combined.md`, exports any drawio diagrams to PNG, and runs the Dilon document compiler to produce the docx, locating the compiler without a hardcoded per-user path — done 2026-12-03 (`compile.ps1`, builds cleanly)
-- [x] **DSGN-06**: The original spec is committed to the repo before translation so it stays in git history, and is deleted from the tree only after a section-by-section check shows every part of it is carried into the design documents — done 2026-12-03 (history: `bb076f9`; word-run coverage check passed, with only added or retitled headings differing)
 
 ### Environment
 
@@ -192,16 +183,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DSGN-01 | Phase 1 | Pending |
-| DSGN-02 | Phase 1 | Pending |
-| DSGN-03 | Phase 1 | Complete |
-| DSGN-05 | Phase 1 | Complete |
-| DSGN-06 | Phase 1 | Complete |
 | ENV-01 | Phase 2 | Pending |
 | ENV-02 | Phase 2 | Pending |
 | ENV-03 | Phase 2 | Pending |
 | ENV-04 | Phase 2 | Pending |
-| DSGN-04 | Phase 3 | Pending |
 | SPK-01 | Phase 3 | Pending |
 | SPK-02 | Phase 3 | Pending |
 | SPK-03 | Phase 3 | Pending |
@@ -297,10 +282,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LOOP-01 | Phase 12 | Pending |
 
 **Coverage:**
-- v1 requirements: 103 total
-- Mapped to phases: 103
+- v1 requirements: 97 total
+- Mapped to phases: 97
 - Unmapped: 0 ✓
+
+Design documentation is a planning tool, not a project requirement, so it carries no requirement IDs. Phase 1 (extend `docs/design/`, tag spike-dependent decisions, add the workflows folder) and Phase 3 (post-spike design revision) track it as roadmap success criteria; Phase 12 carries the pre-release design-to-code check.
 
 ---
 *Requirements defined: 2026-12-03*
-*Last updated: 2026-12-03 after roadmap creation*
+*Last updated: 2026-12-03 after removing the design-documentation requirements (Phase 1 decision D-14)*

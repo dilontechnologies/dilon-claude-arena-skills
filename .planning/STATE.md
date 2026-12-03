@@ -4,10 +4,10 @@ current_phase: 1
 current_phase_name: Design documentation
 status: planning
 stopped_at: Phase 1 context gathered
-last_updated: "2026-12-03T20:45:51.498Z"
+last_updated: "2026-12-03T20:56:13.107Z"
 last_activity: 2026-12-03
-last_activity_desc: "Roadmap created: 12 phases, 103/103 v1 requirements mapped (DSGN-03, DSGN-05, DSGN-06 already complete)"
-state_head: 887ccd885ad2981030779a159601225c18abf6ba
+last_activity_desc: "Design-documentation requirements removed (D-14): 97/97 v1 requirements mapped"
+state_head: 158a4ce591244429b964e394e69d587cfd12c40f
 progress:
   total_phases: 12
   completed_phases: 0
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-12-03)
 Phase: 1 of 12 (Design documentation)
 Plan: 0 of 0 in current phase
 Status: Ready to plan
-Last activity: 2026-12-03 — Roadmap created: 12 phases, 103/103 v1 requirements mapped (DSGN-03, DSGN-05, DSGN-06 already complete)
+Last activity: 2026-12-03 — Design-documentation requirements removed (D-14): 97/97 v1 requirements mapped
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -61,10 +61,11 @@ Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
 - [Roadmap]: Hybrid structure. Phases 1-4 are horizontal foundations (design, environment, spikes, Arena MCP split); Phases 5-12 are vertical slices marked `**Mode:** mvp`, starting with a thin dry-run ECO that works end to end.
-- [Roadmap]: Everything after the spike phase (Phases 4-12) is provisional; DSGN-04 revises the design, requirements and roadmap from spike findings.
+- [Roadmap]: Everything after the spike phase (Phases 4-12) is provisional; the post-spike design revision (Phase 3) revises the design, requirements and roadmap from spike findings.
 - [Roadmap]: Phase 12 does not depend on Phase 11, so Define/Import/Export and the utility commands can slip after loop closure; utility commands are the first thing to cut.
 - [Roadmap]: Entry points and the behavior skill (USR-01, 02, 10, 11, REL-07) land in Phase 9 with release; until then the engine is driven from Claude Code.
 - [Roadmap]: TST-01 starts in Phase 5 and accrues; later phases carry tests for their own real logic in their success criteria.
+- [Phase 1]: Design documentation extends the existing docs/design/ in interview sessions (no new overview file). DSGN requirements removed from REQUIREMENTS.md (103 -> 97 v1); the work is carried as roadmap success criteria in Phases 1, 3 and 12. Spike-dependent decisions are tagged [Spike N] in place; the tags are the only spike-to-decision record.
 
 ### Pending Todos
 
@@ -81,6 +82,7 @@ None yet.
 - [Phase 8, 12]: Assumption to confirm: an Anthropic API key and budget exist for the harness and for verification.
 - [Phase 9]: gitleaks must be clean before the first workflow release (ENV-04 in Phase 2).
 - [Phase 12]: Submission-verification trigger is decided after the spikes.
+- [Phase 3]: Spikes 5 and 6 are deferred per 09_00_spikes.md (developer's decision 2026-12-03; Design B is the baseline), but ROADMAP.md and the Phase 3 entries still list them as needing the org Owner. Reconcile in Phase 3 (criterion 5).
 
 ## Deferred Items
 

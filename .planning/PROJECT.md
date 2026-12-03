@@ -23,10 +23,10 @@ A non-developer at Dilon can run an Arena change process from Claude Desktop wit
 <!-- Current scope. Hypotheses until shipped. Everything after the spike phase is PROVISIONAL: spikes 1, 4, 6 and 7 can overturn parts of the design. -->
 
 **Early phases (in order)**
-- [ ] Design documentation: the spec is translated into numbered section files under `docs/design/` (MAP_Manager layout) with a compile script that produces the docx, and the original spec is removed (done 2026-12-03; it stays in history at `bb076f9`). Still to do: a high-level design section with component boundaries, data flow and every spike-dependent decision marked
+- [ ] Design documentation: the spec is translated into numbered section files under `docs/design/` (MAP_Manager layout) with a compile script that produces the docx, and the original spec is removed (done 2026-12-03; it stays in history at `bb076f9`). Still to do: extend the existing design in working sessions (component boundaries and data flow are first candidates), tag every spike-dependent decision `[Spike N]` in place, add a `workflows/` folder for per-workflow design documents, and get the developer's approval of the design's completeness
 - [ ] Dev environment set up before deep development: repo split for the Arena MCP, venv, CI, stub Arena MCP for tests, secrets scanning (gitleaks) before any workflow release
 - [ ] Spikes 1, 2, 3, 4, 5, 6 and 7 from the spec (§9), plus a developer-side mailbox spike (can Outlook COM or Microsoft Graph read the developer's inbox, and can a notification come from somewhere other than that inbox)
-- [ ] High-level design revised from spike findings, and the spec amended where spikes overturn it
+- [ ] Design revised from spike findings, and the spec amended where spikes overturn it
 
 **Foundation (provisional)**
 - [ ] Arena MCP in its own repository with an opt-in write permit (`ARENA_PERMIT_FILE`), an opt-in write call log, and state under `ARENA_HOME`; this repo pins a released version
