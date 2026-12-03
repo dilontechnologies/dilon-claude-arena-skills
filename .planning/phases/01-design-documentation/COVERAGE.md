@@ -1,0 +1,1 @@
+No external API integration: Phase 1 edits the design documents in docs/design/ and the docs/design/compile.ps1 build script; "Arena REST", "MCP" and "GitHub" appear only as names in design text and in diagram labels, and no task calls or wraps any external API.

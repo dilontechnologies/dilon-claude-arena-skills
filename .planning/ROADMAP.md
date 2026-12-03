@@ -62,7 +62,17 @@ Phases 1-4 are horizontal foundations. Phases 5-12 are vertical slices.
   2. Every spike-dependent decision across all section files carries an in-place `[Spike N]` tag in the existing status-tag style, so a lookup is a search for the tag; Spikes 5 and 6 are labeled deferred, matching `09_00_spikes.md`
   3. `docs/design/workflows/` holds a stub template (Dilon front matter, then Purpose, SOP clauses traced, Steps, Write tools used, Spike dependencies), and `compile.ps1` builds the main design docx from the top-level `.md` files as before and also one docx per workflow file into `out/`, with the subfolder not leaking into the main document
   4. The developer has reviewed the design for completeness and explicitly approved it
-**Plans**: TBD
+**Plans**: 8 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — workflows/ folder, stub template and per-workflow docx build in compile.ps1 (criterion 3)
+- [ ] 01-02-PLAN.md — [Spike N] tags in place across sections 01_00 to 07_06 and 08_00 (criterion 2)
+- [ ] 01-03-PLAN.md — [Spike N] tags across 07_07 to 11_00, explicit spike numbering and the Spike 8 entry in 09_00 (criterion 2)
+- [ ] 01-04-PLAN.md — one draw.io overview diagram exported by compile.ps1, with clear draw.io failure handling (criterion 1)
+- [ ] 01-05-PLAN.md — developer sessions: the five component descriptions (criterion 1)
+- [ ] 01-06-PLAN.md — developer sessions: the three data flows, diagram aligned and placed (criterion 1)
+- [ ] 01-07-PLAN.md — open developer sessions for further subjects, with a gap list as an aid (criterion 1)
+- [ ] 01-08-PLAN.md — review packet and the developer's explicit completeness approval (criterion 4)
 
 Note: This phase maps no requirement IDs on purpose (`TBD` is the value GSD reads as "none"; any other text, including `None`, is parsed as an ID). Design documentation is a planning tool, not a project requirement, so the phase is defined by its success criteria. Already done (2026-12-03): the detailed spec is translated into numbered section files under `docs/design/` following the MAP_Manager layout, `compile.ps1` builds the docx without a hardcoded per-user path, and the original spec is recoverable from git history at `bb076f9`. This is the starting point the phase extends.
 
