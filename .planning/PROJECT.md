@@ -4,7 +4,7 @@
 
 An evolution of Dilon's Arena PLM tooling from one engineer's ECO skill into a **learning loop**. Users (at most ~10 floor operators, reviewers and engineers, Claude Desktop only) define, run and refine **workflows** — the Arena-side steps that carry out Dilon SOPs, traced clause-by-clause to those SOPs — without the developer. A workflow that proves itself is emailed to the developer, reviewed with Quality, and released as a default for everyone through GitHub.
 
-Two local MCP servers do the work: the existing Arena MCP (Arena REST only, plus a generic write-permit check and write call log) and a new `arena-workflows` MCP (workflow files, validation, runs and claims, document handling, SOP review, submission, updates). The design source is `2026-11-25-arena-workflow-learning-loop-design.md` (revised 2026-12-03), which lives one directory above this repo and is treated as a **hypothesis** until the spikes finish.
+Two local MCP servers do the work: the existing Arena MCP (Arena REST only, plus a generic write-permit check and write call log) and a new `arena-workflows` MCP (workflow files, validation, runs and claims, document handling, SOP review, submission, updates). The design source is `docs/design/` (translated from the 2026-11-25 spec, revised 2026-12-03), treated as a **hypothesis** until the spikes finish.
 
 ## Core Value
 

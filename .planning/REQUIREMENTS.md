@@ -192,13 +192,115 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (populated by the roadmapper) | | |
+| DSGN-01 | Phase 1 | Pending |
+| DSGN-02 | Phase 1 | Pending |
+| DSGN-03 | Phase 1 | Complete |
+| DSGN-05 | Phase 1 | Complete |
+| DSGN-06 | Phase 1 | Complete |
+| ENV-01 | Phase 2 | Pending |
+| ENV-02 | Phase 2 | Pending |
+| ENV-03 | Phase 2 | Pending |
+| ENV-04 | Phase 2 | Pending |
+| DSGN-04 | Phase 3 | Pending |
+| SPK-01 | Phase 3 | Pending |
+| SPK-02 | Phase 3 | Pending |
+| SPK-03 | Phase 3 | Pending |
+| SPK-04 | Phase 3 | Pending |
+| SPK-05 | Phase 3 | Pending |
+| SPK-06 | Phase 3 | Pending |
+| SPK-07 | Phase 3 | Pending |
+| SPK-08 | Phase 3 | Pending |
+| SPK-09 | Phase 3 | Pending |
+| AMCP-01 | Phase 4 | Pending |
+| AMCP-02 | Phase 4 | Pending |
+| AMCP-03 | Phase 4 | Pending |
+| AMCP-04 | Phase 4 | Pending |
+| AMCP-05 | Phase 4 | Pending |
+| AMCP-06 | Phase 4 | Pending |
+| AMCP-07 | Phase 4 | Pending |
+| AMCP-08 | Phase 4 | Pending |
+| AMCP-09 | Phase 4 | Pending |
+| MIG-01 | Phase 4 | Pending |
+| ENG-01 | Phase 5 | Pending |
+| ENG-07 | Phase 5 | Pending |
+| ENG-08 | Phase 5 | Pending |
+| ENG-09 | Phase 5 | Pending |
+| ENG-13 | Phase 5 | Pending |
+| ENG-14 | Phase 5 | Pending |
+| DOC-01 | Phase 5 | Pending |
+| DOC-02 | Phase 5 | Pending |
+| DOC-03 | Phase 5 | Pending |
+| DOC-04 | Phase 5 | Pending |
+| DOC-07 | Phase 5 | Pending |
+| TST-01 | Phase 5 | Pending |
+| ENG-03 | Phase 6 | Pending |
+| ENG-10 | Phase 6 | Pending |
+| ENG-11 | Phase 6 | Pending |
+| ENG-12 | Phase 6 | Pending |
+| ENG-15 | Phase 6 | Pending |
+| ENG-18 | Phase 6 | Pending |
+| DOC-05 | Phase 6 | Pending |
+| DOC-06 | Phase 6 | Pending |
+| DOC-08 | Phase 6 | Pending |
+| ECO-01 | Phase 6 | Pending |
+| ECO-02 | Phase 6 | Pending |
+| ENG-02 | Phase 7 | Pending |
+| ENG-04 | Phase 7 | Pending |
+| ENG-05 | Phase 7 | Pending |
+| ENG-06 | Phase 7 | Pending |
+| USR-06 | Phase 7 | Pending |
+| SOP-01 | Phase 7 | Pending |
+| SOP-02 | Phase 7 | Pending |
+| SOP-03 | Phase 7 | Pending |
+| SOP-04 | Phase 7 | Pending |
+| SOP-05 | Phase 7 | Pending |
+| SOP-07 | Phase 7 | Pending |
+| TST-02 | Phase 8 | Pending |
+| TST-03 | Phase 8 | Pending |
+| TST-04 | Phase 8 | Pending |
+| TST-05 | Phase 8 | Pending |
+| TST-06 | Phase 8 | Pending |
+| ECO-03 | Phase 9 | Pending |
+| USR-01 | Phase 9 | Pending |
+| USR-02 | Phase 9 | Pending |
+| USR-10 | Phase 9 | Pending |
+| USR-11 | Phase 9 | Pending |
+| REL-01 | Phase 9 | Pending |
+| REL-02 | Phase 9 | Pending |
+| REL-03 | Phase 9 | Pending |
+| REL-04 | Phase 9 | Pending |
+| REL-05 | Phase 9 | Pending |
+| REL-06 | Phase 9 | Pending |
+| REL-07 | Phase 9 | Pending |
+| REL-08 | Phase 9 | Pending |
+| ENG-16 | Phase 10 | Pending |
+| USR-04 | Phase 10 | Pending |
+| USR-05 | Phase 10 | Pending |
+| USR-09 | Phase 10 | Pending |
+| SOP-06 | Phase 10 | Pending |
+| SUB-01 | Phase 10 | Pending |
+| SUB-02 | Phase 10 | Pending |
+| SUB-03 | Phase 10 | Pending |
+| SUB-04 | Phase 10 | Pending |
+| SUB-05 | Phase 10 | Pending |
+| ENG-17 | Phase 11 | Pending |
+| USR-03 | Phase 11 | Pending |
+| USR-07 | Phase 11 | Pending |
+| USR-08 | Phase 11 | Pending |
+| UTL-01 | Phase 11 | Pending |
+| UTL-02 | Phase 11 | Pending |
+| VER-01 | Phase 12 | Pending |
+| VER-02 | Phase 12 | Pending |
+| VER-03 | Phase 12 | Pending |
+| VER-04 | Phase 12 | Pending |
+| VER-05 | Phase 12 | Pending |
+| LOOP-01 | Phase 12 | Pending |
 
 **Coverage:**
 - v1 requirements: 103 total
-- Mapped to phases: 0
-- Unmapped: 103 ⚠️
+- Mapped to phases: 103
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-12-03*
-*Last updated: 2026-12-03 after initial definition*
+*Last updated: 2026-12-03 after roadmap creation*
