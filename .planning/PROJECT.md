@@ -23,7 +23,7 @@ A non-developer at Dilon can run an Arena change process from Claude Desktop wit
 <!-- Current scope. Hypotheses until shipped. Everything after the spike phase is PROVISIONAL: spikes 1, 4, 6 and 7 can overturn parts of the design. -->
 
 **Early phases (in order)**
-- [ ] High-level design documentation: component boundaries, data flow, and every spike-dependent decision marked, pointing into the detailed spec rather than restating it
+- [ ] Design documentation: the spec translated into numbered section files under `docs/design/` (MAP_Manager layout) with a compile script that produces the docx, a high-level design with component boundaries, data flow and every spike-dependent decision marked, and the original spec removed once its content is carried over (committed first so history keeps it)
 - [ ] Dev environment set up before deep development: repo split for the Arena MCP, venv, CI, stub Arena MCP for tests, secrets scanning (gitleaks) before any workflow release
 - [ ] Spikes 1, 2, 3, 4, 5, 6 and 7 from the spec (§9), plus a developer-side mailbox spike (can Outlook COM or Microsoft Graph read the developer's inbox, and can a notification come from somewhere other than that inbox)
 - [ ] High-level design revised from spike findings, and the spec amended where spikes overturn it
@@ -63,7 +63,8 @@ A non-developer at Dilon can run an Arena change process from Claude Desktop wit
 - **Users:** at most ~10 floor operators, reviewers and engineers on their own work laptops, Claude Desktop only, no GitHub accounts. The developer uses Claude Code. Quality signs off releases by email.
 - **Demand is the developer's inference.** No operator or reviewer has been asked or observed. Accepted as a known risk; the ECO port is the one validated-by-developer workflow in v1.
 - **Existing code is mostly legacy.** The per-purpose skills (`dilon-arena-eco-creator`, `-eco-canceler`, `dilon-arena-document-standard-*` and `-definer`) are superseded by workflows plus the standard document interaction (§7.15) and are retired once the ECO port works. Their scripts become the document handler's implementation; their content stays in git history.
-- **Spec location:** the design spec is outside this repo (one directory up). The high-level design phase should decide where it lives.
+- **Spec location:** the design spec is outside this repo (one directory up) and untracked. It is to be committed, translated into sectioned design documents like `MAP_Manager/docs/design` (numbered section files plus `compile.ps1`), then removed. The design document's `doc_number` and whether it is an Arena-controlled document are undecided.
+- **Every feature in the spec is v1** (developer decision). Items the spec itself excludes are in REQUIREMENTS.md Out of Scope.
 - **The repo is public**, as is its history. Shipped workflows will be public. Git history was scanned heuristically on 2026-12-03 and found no credentials; run a proper scanner before the first workflow release.
 - **Arena specifics:** SOPs are items in the "Standard Operating Procedure" category with `WORKING` / `EFFECTIVE` / `SUPERSEDED` revisions. No sandbox environment is available to users.
 - **Open decisions (record, do not guess):** the dry-run placeholder design for dependent writes; which copy seeds the new Arena MCP repo (this diverged copy or the original `~/arena-mcp`); whether Quality treats this tooling as quality-system software (ISO 13485 §4.1.6, 21 CFR 820.70(i)); how the harness treats free-text fields (form checks, user-supplied text, or mixed per field); the submission-verification trigger.
