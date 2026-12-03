@@ -65,14 +65,28 @@ Phases 1-4 are horizontal foundations. Phases 5-12 are vertical slices.
 **Plans**: 8 plans
 
 Plans:
+**Wave 1**
 - [ ] 01-01-PLAN.md — workflows/ folder, stub template and per-workflow docx build in compile.ps1 (criterion 3)
 - [ ] 01-02-PLAN.md — [Spike N] tags in place across sections 01_00 to 07_06 and 08_00 (criterion 2)
 - [ ] 01-03-PLAN.md — [Spike N] tags across 07_07 to 11_00, explicit spike numbering and the Spike 8 entry in 09_00 (criterion 2)
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 01-04-PLAN.md — one draw.io overview diagram exported by compile.ps1, with clear draw.io failure handling (criterion 1)
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 01-05-PLAN.md — developer sessions: the five component descriptions (criterion 1)
+
+**Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 01-06-PLAN.md — developer sessions: the three data flows, diagram aligned and placed (criterion 1)
+
+**Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 01-07-PLAN.md — open developer sessions for further subjects, with a gap list as an aid (criterion 1)
+
+**Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 01-08-PLAN.md — review packet and the developer's explicit completeness approval (criterion 4)
+
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- New spike-dependent statements carry [Spike N] tags in the 01-02 convention, and no design-to-code placeholder lines are added (D-07, D-15)
 
 Note: This phase maps no requirement IDs on purpose (`TBD` is the value GSD reads as "none"; any other text, including `None`, is parsed as an ID). Design documentation is a planning tool, not a project requirement, so the phase is defined by its success criteria. Already done (2026-12-03): the detailed spec is translated into numbered section files under `docs/design/` following the MAP_Manager layout, `compile.ps1` builds the docx without a hardcoded per-user path, and the original spec is recoverable from git history at `bb076f9`. This is the starting point the phase extends.
 
