@@ -9,12 +9,12 @@ Everything after the spike category is **provisional**: spikes 1, 4, 6 and 7 can
 
 ### Design Documentation
 
-- [ ] **DSGN-01**: Developer can read a high-level design document in the repo that describes the components (Arena MCP, `arena-workflows` MCP, behavior skill and plugin, installer, release path), their boundaries and the data flow between them
+- [ ] **DSGN-01**: Developer can read a high-level design section in `docs/design/` that describes the components (Arena MCP, `arena-workflows` MCP, behavior skill and plugin, installer, release path), their boundaries and the data flow between them, linking into the detailed sections instead of restating them
 - [ ] **DSGN-02**: Every decision in the high-level design that depends on a spike names the spike that resolves it
-- [ ] **DSGN-03**: The detailed design spec is translated into numbered section files under `docs/design/`, one file per topic, following the MAP_Manager layout (`00_meta.md` with Dilon front matter, `NN_NN_<topic>.md` sections, a `diagrams/` folder), and the high-level design is one of those sections or links into them
+- [x] **DSGN-03**: The detailed design spec is translated into numbered section files under `docs/design/`, one file per topic, following the MAP_Manager layout (`00_meta.md` with Dilon front matter, `NN_NN_<topic>.md` sections, a `diagrams/` folder) — done 2026-12-03 (29 files, section numbering matches the original spec)
 - [ ] **DSGN-04**: After the spikes finish, the design documents and this requirements list are revised, and each changed decision cites the spike evidence
-- [ ] **DSGN-05**: A compile script in `docs/design/` combines the section files in name order into `out/combined.md`, exports any drawio diagrams to PNG, and runs the Dilon document compiler to produce the docx, locating the compiler without a hardcoded per-user path
-- [ ] **DSGN-06**: The original spec is committed to the repo before translation so it stays in git history, and is deleted from the tree only after a section-by-section check shows every part of it is carried into the design documents
+- [x] **DSGN-05**: A compile script in `docs/design/` combines the section files in name order into `out/combined.md`, exports any drawio diagrams to PNG, and runs the Dilon document compiler to produce the docx, locating the compiler without a hardcoded per-user path — done 2026-12-03 (`compile.ps1`, builds cleanly)
+- [x] **DSGN-06**: The original spec is committed to the repo before translation so it stays in git history, and is deleted from the tree only after a section-by-section check shows every part of it is carried into the design documents — done 2026-12-03 (history: `bb076f9`; word-run coverage check passed, with only added or retitled headings differing)
 
 ### Environment
 
