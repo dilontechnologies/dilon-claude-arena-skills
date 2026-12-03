@@ -1,0 +1,99 @@
+## Design {#sec:design}
+
+### How the Pieces Fit {#sec:how-pieces-fit}
+
+Two local MCP servers run on each laptop, launched by Claude Desktop. The
+Arena MCP lives in **its own repository** (DECIDED). `arena-workflows` lives
+in **this repo**, with the skill and the installer, because it holds the code
+this repo depends on (DECIDED). They share the laptop's Python environment,
+which the installer builds, but **neither imports code from the other**: they
+meet only through MCP tool calls and the permit file.
+
+```text
+Claude Desktop
+   |                                   |
+   v                                   v
+arena-workflows MCP (new)         Arena MCP (existing, + permit check)
+ - workflow files, validator       - Arena REST tools only
+ - runs, claims, logs              - write tools refuse unless the
+ - SOP text + diff                   active claim permits them
+ - document handler, compiler
+ - import / export / submission
+ - update check
+   |   writes                          ^  reads
+   +--> %USERPROFILE%\.dilon-arena\active-claim.json
+```
+
+**The permit file is the contract between the two servers.** The Arena MCP
+defines it, generically: it knows nothing about workflows, runs or steps.
+`arena-workflows` keeps its own claim state in `active-claim.json` ([](#sec:run)) and
+regenerates the permit file, `%USERPROFILE%\.dilon-arena\permit.json`,
+whenever the claim changes. The Arena MCP learns the file's path from the
+environment variable `ARENA_PERMIT_FILE`. The schema is versioned and
+**owned by the Arena MCP's repository**; this repo keeps a pinned copy and
+validates what it writes against it (`vendored_from: arena-mcp@<version>`).
+Fields:
+
+- `schema`: the version;
+- `allowed_tools`: the write tools permitted right now;
+- `dry_run_only`: true when writes may only be previewed;
+- `environment`: the Arena environment writes must target;
+- `expires_at`: a UTC time after which the permit is void. The owner renews
+  it on every step (default window 30 minutes), so if the owner dies the
+  permit lapses by itself;
+- `log_dir`: where the call log goes (below);
+- `context`: opaque key/values that the Arena MCP copies into every log
+  line without interpreting them (`arena-workflows` puts the run ID and
+  step ID here).
+
+**Arena MCP changes.** Two opt-in features, generic, in the same family as
+the existing `dry_run` and `snapshot_first` knobs. Neither is on unless an
+environment variable turns it on.
+
+*Write permit* (`ARENA_PERMIT_FILE`). Every write tool first reads the
+permit file:
+
+- A tool is a **write** unless its name starts with `get_`, `list_`,
+  `search_`, or is `whoami` — the same rule `tests/test_read_tools.py`
+  already uses. The builder classifies `audit_pack_*` and snapshot tools.
+- No permit file, an unreadable one, or an expired one -> refuse.
+- Tool not in `allowed_tools` -> refuse.
+- Arena environment differs from `environment` -> refuse.
+- While a permit is live, environment-changing tools (`set_environment`,
+  `switch_environment`, `delete_environment`) and `restore_from_snapshot`
+  are refused.
+- With `dry_run_only`, a write tool is allowed only when called with
+  `dry_run=True` (the Arena MCP's existing preview), so each write a run
+  *would* make is reported without being sent. *(Claude's call.)*
+- Reads are never restricted by the Arena MCP. `read_tools` in the workflow
+  is declared for the import preview and documentation.
+
+*Call log* (`ARENA_CALL_LOG_DIR`, or `log_dir` in a live permit file, which
+wins). It appends one JSON line per write-tool attempt, allowed or refused,
+to `arena-writes.<pid>.jsonl` in that directory, copying `context` from the
+permit file into each line. Reads aren't logged unless
+`ARENA_CALL_LOG_LEVEL=all`. It is independent of the permit: it can be on
+without one (for example, to log an engineering install's calls to a fixed
+folder). The Arena MCP has **no call log today**; this adds one. *(DECIDED;
+see "Where the Arena call record comes from" in [](#sec:run-record).)*
+
+*Decoupling from this repo.* DECIDED: the Arena MCP moves to **its own
+repository**. It takes everything it needs from environment variables and its
+own directory, never from this repo's layout. `ARENA_HOME` (default
+`%USERPROFILE%\.arena-mcp`) holds its `.env`, `environments.local\`,
+active-environment state and `snapshots\`, instead of the install root.
+
+The installer sets `ARENA_PERMIT_FILE` for the Arena MCP entries it
+registers and records `permit_check: on` in `config.yaml`. An engineering
+install may leave it off (`permit_check: off`); runs on such an install are
+marked `counts_toward_gates: false`, because their write record would rest on
+Claude's own reports. *(Claude's call.)*
+
+The Arena MCP does not manage workflows or talk to the `arena-workflows`
+MCP. It reads the permit file and appends to the log directory it is given.
+
+**All Arena access goes through the Arena MCP's tools** ([](#sec:document-interaction)). The
+`arena-workflows` MCP reaches it as an MCP client, has no Arena REST code
+or credentials of its own, and imports nothing from it. The permit file is
+a versioned **data** contract (a JSON Schema owned by the Arena MCP repo),
+not shared code.

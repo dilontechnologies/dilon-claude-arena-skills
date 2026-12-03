@@ -29,3 +29,7 @@ docs/superpowers/
 
 # Sandbox test fixtures copied in from other repos (not committed)
 docs/requirements/dilon-arena-eco-creator/sandbox-test-fixtures/
+
+# Generated design-document output (rebuilt by docs/design/compile.ps1)
+docs/design/out/
+docs/design/diagrams/png/

@@ -1,0 +1,61 @@
+## Risks {#sec:risks}
+
+- **The repo is public, so shipped workflows are public.** DECIDED by the
+  developer. The repo is already public (verified), and it already holds
+  process documentation (`docs/requirements/`), SOP numbers and document
+  standards; shipped workflows will add SOP-derived step guidance to that.
+  Rules that follow: Quality sign-off records, submitted logs and anything
+  from a user's Arena content never go in the repo, its issues or its
+  release notes; no credentials or Arena workspace identifiers in
+  definitions. Git history is public too. A heuristic scan of history on
+  2026-12-03 found no token-shaped credential values (only code expressions
+  and short placeholders); run a proper secrets scanner (for example
+  gitleaks) before the first workflow release, since a leaked secret can't
+  be unpublished.
+- **Unreviewed workflows in real use.** DECIDED by the developer: local
+  workflows may write to the production Arena environment once they have been
+  through the interview ([](#sec:concepts)), labeled unreviewed. Arena's change routing is
+  the backstop for change records; workflows that don't end in a routed
+  change have none. Still open for Quality: whether the tool counts as
+  "software used in the quality system" (ISO 13485 §4.1.6; 21 CFR
+  820.70(i)). If it does, the plan gains validation deliverables.
+- **Divergent SOP reviews.** Each user's AI review of a new SOP revision is
+  independent and may differ. Mitigated by the immediate `sop-review`
+  submission and by affecting only that user's copy; not prevented. The SOP
+  index's developer-side drift report ([](#sec:sop-index)) lets the developer release a
+  reconciled version before users hit the change, which removes most of the
+  divergence for shipped workflows.
+- **The developer is the merge point.** Several users may refine the same
+  shipped workflow and each submit it. Acceptable at ≤10 users.
+- **The workflow/procedure boundary will be tested at the edges.** Some
+  steps sit on the line (for example, recording an NCR disposition: a
+  judgment made outside Arena, or an Arena sign-off). Define's scope check is
+  Claude's judgment; the validator catches only the structural cases (no
+  write tool, literal item numbers).
+- **Gates measure satisfaction, not correctness.** A workflow that skips an
+  SOP clause but works smoothly passes every gate. The coverage report and
+  the developer + Quality review are the real control.
+- **Any change resets gates.** A workflow refined often may never reach the
+  threshold; the user can send below threshold.
+- **Logs in submissions contain Arena content.** The user sees the draft
+  before sending, and it goes to the developer inside Dilon's tenant.
+- **Producer definitions for the ECO workflow are new territory.** Until
+  most documents are produced by workflows, ECO releases mostly take the
+  fallback and ask the user for category and associations.
+- **A new default can silently regress a user's own improvements.** The
+  change notice, the archive and Restore reduce this but don't prevent it:
+  if the developer merged a submission differently than the user would
+  have, the user finds out only if they read the notice.
+- **Code updates are manual** (Design B). A bug in the validator, permit
+  check or document handler needs an installer re-run on each laptop. Design
+  A/A′ ([](#sec:plugin-install-test-plan)) would remove this, at the cost of depending on the platform's
+  sync: on Windows, a sync that replaces files a running server has open
+  may fail or half-apply (check 7).
+- **The plugin sync is the platform's, not ours.** Auto-sync can lag
+  (~30 minutes per Anthropic's docs), requires Cowork and Skills to be
+  enabled for the org, and members can toggle a non-Required plugin off. The
+  `skill_version` handshake detects a stale or missing skill but can't
+  repair it. A locally edited plugin file makes the client warn before
+  overwriting; members can't edit org-managed plugins.
+- **Server-side enforcement is name-level.** The permit check restricts which
+  write tools run, not which items they touch.
