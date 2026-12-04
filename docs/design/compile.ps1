@@ -149,8 +149,24 @@ Write-Host "Output: $OutputDoc"
 if (Test-Path $WorkflowsDir) {
     $WorkflowFiles = @(Get-ChildItem -Path $WorkflowsDir -Filter "*.md" -File | Sort-Object Name)
     Write-Host "Compiling $($WorkflowFiles.Count) workflow document(s)..."
+
+    # Every path this script itself writes. A workflow document whose output path equals one
+    # of these would silently overwrite it (a workflow file named like the main design
+    # document would replace the main docx), so the build stops with the file named instead.
+    # Full paths are compared with -contains, which ignores case, because Windows file names
+    # are case-insensitive.
+    $ReservedOutputs = @($OutputDoc, $TempFile)
+    foreach ($Diagram in $DiagramFiles) {
+        $ReservedOutputs += Join-Path $PngDir ($Diagram.BaseName + ".png")
+    }
+    $ReservedFullPaths = @($ReservedOutputs | ForEach-Object { [System.IO.Path]::GetFullPath($_) })
+
     foreach ($WorkflowFile in $WorkflowFiles) {
         $WorkflowOutput = Join-Path $OutDir ($WorkflowFile.BaseName + ".docx")
+        if ($ReservedFullPaths -contains [System.IO.Path]::GetFullPath($WorkflowOutput)) {
+            Write-Error "Workflow document $($WorkflowFile.FullName) would write to $WorkflowOutput, which another build output already uses. Rename the workflow file."
+            exit 1
+        }
         Invoke-DilonCompiler -InputPath $WorkflowFile.FullName -OutputPath $WorkflowOutput -WorkingDirectory $WorkflowsDir
         Write-Host "Output: $WorkflowOutput"
     }
