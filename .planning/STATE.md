@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Design documentation
 status: executing
-stopped_at: Phase 1 context gathered
-last_updated: "2026-12-03T21:38:39.269Z"
-last_activity: 2026-12-03
-last_activity_desc: "Design-documentation requirements removed (D-14): 97/97 v1 requirements mapped"
-state_head: 91c999cbdd151a438d1027267d0db7ce562532ce
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-12-04T14:57:40.063Z"
+last_activity: 2026-12-04
+last_activity_desc: Phase 1 execution started
+state_head: 2ad446d605a8575b860864d3cf40efb33a5b516a
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 0
+  completed_plans: 1
   percent: 0
 ---
 
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-03)
 
 **Core value:** A non-developer at Dilon can run an Arena change process from Claude Desktop with writes controlled and traceable to the SOP, without the developer present.
-**Current focus:** Phase 1 - Design documentation
+**Current focus:** Phase 1 — Design documentation
 
 ## Current Position
 
-Phase: 1 (Design documentation) — READY TO EXECUTE
-Plan: 0 of 0 in current phase
+Phase: 1 (Design documentation) — EXECUTING
+Plan: 2 of 8
 Status: Ready to execute
-Last activity: 2026-12-03 — Design-documentation requirements removed (D-14): 97/97 v1 requirements mapped
+Last activity: 2026-12-04 — Phase 1 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -52,6 +52,11 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 01 P01 | 2 min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -66,6 +71,7 @@ Recent decisions affecting current work:
 - [Roadmap]: Entry points and the behavior skill (USR-01, 02, 10, 11, REL-07) land in Phase 9 with release; until then the engine is driven from Claude Code.
 - [Roadmap]: TST-01 starts in Phase 5 and accrues; later phases carry tests for their own real logic in their success criteria.
 - [Phase 1]: Design documentation extends the existing docs/design/ in interview sessions (no new overview file). DSGN requirements removed from REQUIREMENTS.md (103 -> 97 v1); the work is carried as roadmap success criteria in Phases 1, 3 and 12. Spike-dependent decisions are tagged [Spike N] in place; the tags are the only spike-to-decision record.
+- [Phase 01]: Per-workflow design documents compile through a shared Invoke-DilonCompiler (input, output, working directory) rather than a copied build block — Keeps the main design build and workflow builds from drifting; a compiler failure names the input file
 
 ### Pending Todos
 
@@ -94,6 +100,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-03T20:45:51.473Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-design-documentation/01-CONTEXT.md
+Last session: 2026-12-04T14:57:40.033Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: None
