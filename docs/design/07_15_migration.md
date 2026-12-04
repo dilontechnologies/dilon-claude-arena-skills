@@ -1,9 +1,9 @@
 ### Migration {#sec:migration}
 
 - **First: move the Arena MCP to its own repository** (DECIDED), keeping
-  history (`git filter-repo` over `arena_mcp/` and its tests). Open: it was
-  originally copied from `~/arena-mcp`; whether to seed the new repo from
-  this copy (which has diverged) or from the original is undecided. Until the
+  history (`git filter-repo` over `arena_mcp/` and its tests). The new repo is
+  seeded from this copy: the original `~/arena-mcp` has no history and
+  identical code ([](#sec:how-pieces-fit)). Until the
   old skill scripts are retired, `skills/dilon-arena-eco-creator/scripts/
   _arena_import.py`, which imports `arena_mcp_server` by a path inside this
   repo, is changed to import the installed package so the current ECO

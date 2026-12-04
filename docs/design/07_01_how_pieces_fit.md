@@ -86,6 +86,23 @@ own directory, never from this repo's layout. `ARENA_HOME` (default
 `%USERPROFILE%\.arena-mcp`) holds its `.env`, `environments.local\`,
 active-environment state and `snapshots\`, instead of the install root.
 
+*The Arena MCP's own repository.* It is a **private** Dilon repository,
+seeded from this one with `git filter-repo` over `arena_mcp/` and its tests,
+which keeps its history; the original `~/arena-mcp` has no history and
+identical code, so it adds nothing. It follows the same governance and checks
+as this repo: the branch model, a version file, CI that runs `pytest` with
+`respx`, and the version checks. It has no installer and no plugin. Its
+version changes only through a merge to its `master`, where the release
+workflow tags it and attaches a built wheel to the release. This repo's
+release build fetches that wheel with a CI access token ([](#sec:updates)).
+*(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+
+*The pin.* The Arena MCP version this repo records (`arena_mcp_version`,
+which CI copies into `manifest.json`) changes only by a deliberate commit from
+the developer, made after this repo's tests pass against that Arena MCP
+release. It never tracks the latest release automatically.
+*(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+
 The installer sets `ARENA_PERMIT_FILE` for the Arena MCP entries it
 registers and records `permit_check: on` in `config.yaml`. An engineering
 install may leave it off (`permit_check: off`); runs on such an install are
@@ -101,3 +118,17 @@ or credentials of its own, and imports nothing from it. *(Pending [Spike 7].)*
 The permit file is
 a versioned **data** contract (a JSON Schema owned by the Arena MCP repo),
 not shared code.
+
+**`arena-workflows` at start-up, and its own log.**
+
+- **Start-up.** It answers Claude Desktop at once and does the rest on
+  demand. The update check runs in a background thread ([](#sec:updates)). The
+  child Arena MCP starts on first need and restarts at `start_run`
+  ([](#sec:document-interaction)). The SOP index is never refreshed at
+  start-up, only on demand or when stale. No permit file is written until a
+  claim exists. *(DECIDED, pending [Spike 7]; the update check is pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Its own log.** The server writes diagnostics to
+  `%USERPROFILE%\.dilon-arena\logs\server.log`, size-capped and rotated. It
+  records lifecycle events and errors only, never Arena content, credentials
+  or file bytes. It is separate from the run record and the Arena call log,
+  and a submission never includes it automatically. *(DECIDED.)*
