@@ -69,8 +69,9 @@ the MCP can change files on it.
   `requires_server` is newer than the installed server and says to run the
   installer instead.
   *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
-- **Server code:** the notice tells the user to download the installer zip
-  from the release, re-run the installer, and restart Claude Desktop. The
+- **Server code:** the notice tells the user to get the new `setup.exe` from
+  the developer or download it from the release, re-run the installer, and
+  restart Claude Desktop. The
   server never replaces its own code.
   *(Claude's call, pending [Spike 6], deferred (developer's decision 2026-12-03):
   Desktop is running the code, and automatic code replacement from a GitHub

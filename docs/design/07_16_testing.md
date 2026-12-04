@@ -11,7 +11,9 @@ tests for real logic, none for wording or layout.
   *(Pending [Spike 4].)*
 - **Contract (in this repo):** a test checks that the pinned Arena MCP
   release still provides every tool and field listed in
-  `contract/arena-tools-used.json`.
+  `contract/arena-tools-used.json`. Fetching that release needs the CI access
+  token for the private Arena MCP repository, in the test job as well as the
+  release build ([](#sec:how-pieces-fit)).
 - **`arena-workflows`, against a stub Arena MCP:** validator rules and SOP
   currency (including recorded reviews); gate computation from `run.json`
   files; run lifecycle, claim takeover and staleness *(pending [Spike 1])*; rebuilding `run.json`
@@ -19,5 +21,11 @@ tests for real logic, none for wording or layout.
   resume after interruption; `find_items` shaping; `download_documents`
   naming, sanitizing and size cap; SOP index refresh and drift scan; the
   submission zip (never contains `documents\`).
-- **Not tested:** MCP prompt wording, skill text, the look of the Outlook
-  draft (checked by [Spike 3]).
+- **Release tooling (in this repo):** manifest generation, the hash checks,
+  the definitions-version guard and the `requires_server` check, run against
+  fixture release trees. The `setup.exe` itself is not tested automatically;
+  the developer runs it on a clean laptop or virtual machine before a release
+  is sent ([](#sec:updates)). *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Not tested by `pytest`:** MCP prompt wording, skill text (checked by the
+  on-demand harness before a release that changes the skill,
+  [](#sec:entry-points)), the look of the Outlook draft (checked by [Spike 3]).

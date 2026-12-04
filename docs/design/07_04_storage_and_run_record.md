@@ -4,9 +4,12 @@ Everything is local. There is no shared store.
 
 ```text
 %USERPROFILE%\arena-mcp\                    installer: both servers, compiler, schema
+%USERPROFILE%\.arena-mcp\                   ARENA_HOME: the Arena MCP's .env, environments.local\,
+                                             active-environment state, snapshots\ (§7.1)
 %USERPROFILE%\.dilon-arena\
     config.yaml                              production environment name, permit_check on/off,
-                                             Arena MCP launch command, release repo, developer
+                                             Arena MCP launch command, path to the bundled
+                                             pandoc.exe, release repo, developer
                                              email address, Outlook mode, download_dir,
                                              max_download_mb, refresh intervals
     active-claim.json                        arena-workflows' own claim state (§7.6)

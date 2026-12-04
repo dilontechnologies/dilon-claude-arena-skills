@@ -52,6 +52,20 @@
   sync: on Windows, a sync that replaces files a running server has open
   may fail or half-apply (check 7).
   *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **The installer is unsigned and carries unsigned binaries.** Windows shows
+  "Unknown publisher" once for the `setup.exe`, and the bundled Python
+  installer and `pandoc.exe` may draw antivirus attention on a managed laptop.
+  The developer sending the installer is the trust signal; a certificate, if
+  obtained, removes the first warning only ([](#sec:what-ships); ask IT,
+  [](#sec:facts-from-it)). *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **The public release redistributes pandoc, which is GPL-licensed.** The
+  licence text ships beside it, and whoever signs off the first release
+  confirms the notice ([](#sec:what-ships)).
+  *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **The release build holds a token for the private Arena MCP repository.** CI
+  uses it to fetch the pinned wheel, in the release build and in the test job
+  ([](#sec:how-pieces-fit)). A leaked token exposes that repository, so it is
+  scoped to read access on that repository alone. *(Claude's call, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **The plugin sync is the platform's, not ours.** Auto-sync can lag
   (~30 minutes per Anthropic's docs), requires Cowork and Skills to be
   enabled for the org, and members can toggle a non-Required plugin off. The

@@ -40,6 +40,8 @@ the change notice ([](#sec:updates)) needs local state a skill can't read.
   (Whether local workflows may write to production is decided: yes, after
   the interview, [](#sec:concepts).)
 - Microsoft Word on users' work laptops (docx->pdf).
-- Whether the installer may install `pandoc` and `pywin32`.
+- Whether IT policy and antivirus allow a per-user, unsigned `setup.exe` that
+  runs a bundled Python installer and `pandoc.exe` (no administrator rights
+  are needed; [](#sec:what-ships)).
 - Classic Outlook (COM) or new Outlook on users' laptops.
 - Whether laptops can reach `api.github.com` and GitHub release downloads.

@@ -1,10 +1,10 @@
 ### What Ships {#sec:what-ships}
 
-**Installer** (`installer/Install-ArenaMCP.ps1`; extended):
+**Installer** (a `setup.exe` built from `installer/Install-ArenaMCP.ps1`; extended):
 
 | Piece | Status |
 |---|---|
-| Arena MCP | **Own repository** (DECIDED). Gains the opt-in write permit and call log, and reads its state from `ARENA_HOME`. Packaged as a Python package; this repo pins a released version (`arena_mcp_version` in `manifest.json`) and the installer builds it into the venv (pending [Spike 4]; pending [Spike 6], deferred (developer's decision 2026-12-03)) |
+| Arena MCP | **Own repository** (DECIDED). Gains the opt-in write permit and call log, and reads its state from `ARENA_HOME`. Packaged as a Python package; this repo pins a released version (`arena_mcp_version`, which CI copies into `manifest.json`) and the installer builds it into the venv (pending [Spike 4]; pending [Spike 6], deferred (developer's decision 2026-12-03)) |
 | `arena-workflows` MCP | New; lives in **this repo** (DECIDED: it holds the code this repo depends on). Second Claude Desktop entry, same venv (pending [Spike 6], deferred (developer's decision 2026-12-03)) |
 | Behavior skill `dilon-arena-workflows`, shipped in the existing `dilon-arena-skills` plugin from this repo's marketplace (Owner adds it as an org marketplace, Required, auto-sync); carries a `skill_version`; no definitions | New (pending [Spike 5], deferred (developer's decision 2026-12-03)) |
 | Server instructions (short fallback: call `list_workflows` first; relay notices) | New (pending [Spike 1]) |
@@ -13,11 +13,11 @@
 | Document handler (standard document interaction; reaches Arena only through the Arena MCP), from `dilon-arena-eco-creator/scripts/` | Moved (pending [Spike 7]) |
 | Permit-file JSON Schema | Owned by the Arena MCP repo; this repo keeps a pinned copy and validates what it writes against it; no shared code (pending [Spike 4]) |
 | Document compiler, vendored from `dilon-tools@2.0.3`; records `vendored_from` | Vendored |
-| Compiler dependencies: `pandoc`; `python-docx`, `docxcompose`, `pyyaml`, `jinja2`; Word for docx->pdf; post-install `check_deps` | New in installer |
+| Compiler dependencies: `pandoc` (the bundled `pandoc.exe`); `python-docx`, `docxcompose`, `pyyaml`, `jinja2`; Word for docx->pdf; post-install `check_deps` | New in installer |
 | Outlook COM dependency (`pywin32`) | New in installer (pending [Spike 3]) |
 | Workflow schema | New |
 | Initial shipped workflows | New; the installer zip includes the current release's `shipped\` (pending [Spike 6], deferred (developer's decision 2026-12-03)) |
-| Setup: `%USERPROFILE%\.dilon-arena\`, `config.yaml` (including the Arena MCP launch command and `permit_check`), enabling the permit check and audit trail | New (pending [Spike 4]; pending [Spike 7]) |
+| Setup: `%USERPROFILE%\.dilon-arena\`, `config.yaml` (including the Arena MCP launch command, `permit_check` and the path to the bundled `pandoc.exe`), enabling the permit check and audit trail | New (pending [Spike 4]; pending [Spike 7]) |
 
 **How the installer works.** All of it is pending [Spike 6], deferred (developer's decision 2026-12-03):
 if the plugin can carry the servers, the installer shrinks to a one-time

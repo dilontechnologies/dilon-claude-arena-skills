@@ -3,11 +3,10 @@
 - **First: move the Arena MCP to its own repository** (DECIDED), keeping
   history (`git filter-repo` over `arena_mcp/` and its tests). The new repo is
   seeded from this copy: the original `~/arena-mcp` has no history and
-  identical code ([](#sec:how-pieces-fit)). Until the
-  old skill scripts are retired, `skills/dilon-arena-eco-creator/scripts/
-  _arena_import.py`, which imports `arena_mcp_server` by a path inside this
-  repo, is changed to import the installed package so the current ECO
-  process keeps working.
+  identical code ([](#sec:how-pieces-fit)). The old ECO
+  scripts keep their `_arena_import.py`, which imports `arena_mcp_server` by a
+  path inside this repo and so stops working after the move; they are
+  archived next and the archive is reference only.
 - `dilon-arena-eco-creator` and `dilon-arena-eco-canceler` are ported to
   shipped workflows. The ports are developer-authored, so gates are waived,
   but they go through the normal path: dry run, Quality email sign-off,
