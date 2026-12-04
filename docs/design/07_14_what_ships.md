@@ -19,6 +19,81 @@
 | Initial shipped workflows | New; the installer zip includes the current release's `shipped\` (pending [Spike 6], deferred (developer's decision 2026-12-03)) |
 | Setup: `%USERPROFILE%\.dilon-arena\`, `config.yaml` (including the Arena MCP launch command and `permit_check`), enabling the permit check and audit trail | New (pending [Spike 4]; pending [Spike 7]) |
 
+**How the installer works.** All of it is pending [Spike 6], deferred (developer's decision 2026-12-03):
+if the plugin can carry the servers, the installer shrinks to a one-time
+setup ([](#sec:plugin-install-test-plan)).
+
+- **Form and who runs it.** A per-user `setup.exe`, built with Inno Setup
+  as part of each release. Each user runs it on their own laptop; it needs no
+  administrator rights. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Distribution and trust.** The exe is unsigned, so Windows shows
+  "Unknown publisher" once. "Dilon Technologies" appears in the installer's
+  own wizard and in Add/Remove Programs; the trust signal is that the
+  developer sent it. A signing step joins the release if a certificate is
+  ever obtained. The release still attaches the exe as an asset, which the
+  update notice points at ([](#sec:updates)); in practice the developer sends
+  it directly. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **What it bundles.** The full per-user Python installer, run silently
+  into a private folder with no change to `PATH`, and skipped when a suitable
+  Python 3.10 or newer is already found. The portable `pandoc.exe` with its
+  licence text, its path recorded in `config.yaml` so the compiler uses that
+  copy. Every Python package goes into the venv built from that Python.
+  *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **What it only checks.** Word and classic Outlook cannot be bundled. A
+  missing one is a warning, not a stop; the feature that needs it (docx to
+  pdf, or the email draft, pending [Spike 3]) says what is missing when first used.
+  *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Credentials.** A Windows form (built-in Windows Forms, nothing extra
+  installed) takes the three Arena values and the user's name, with the secret
+  masked. A **Test login** button explains a failure in plain words: a 400
+  means a wrong value; a 401 means the workspace is not Access-Policies
+  enabled. A failed test does not stop the install. The values go to `.env`
+  under `ARENA_HOME` ([](#sec:how-pieces-fit)) and never pass through the
+  conversation. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Engineering install.** `-NoPermitCheck` turns the permit check off,
+  and it is never asked about interactively. The installer says that runs on
+  such an install will not count toward gates. *(DECIDED, pending [Spike 4]; pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+
+**Installer steps** *(provisional, Claude's call: the order changes as the
+installer is built; pending [Spike 6], deferred (developer's decision 2026-12-03).)*:
+
+#. Check prerequisites; bundled Python and `pandoc.exe` are put in place.
+#. Copy the code and the release's `shipped\` definitions.
+#. Build the venv and install the packages.
+#. Collect the Arena credentials, or keep the existing ones.
+#. Run the login test.
+#. Create `%USERPROFILE%\.dilon-arena\` ([](#sec:storage-layout)) and write
+   `config.yaml`.
+#. Register both servers with Claude Desktop (pending [Spike 7]).
+#. Run `check_deps` and tell the user to restart Claude Desktop.
+
+**Re-running, upgrading, failing, uninstalling.**
+*(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+
+- **Re-run** (this is how server code updates, [](#sec:updates)): replaces the
+  code, the venv and `shipped\`; keeps the existing credentials; never
+  touches the rest of `.dilon-arena\`, so the user's local workflows, runs and
+  claims survive. Replacing `shipped\` follows the archive rule in
+  [](#sec:updates). *(DECIDED.)*
+- **Upgrade from an older install.** If `%USERPROFILE%\arena-mcp\` exists and
+  `ARENA_HOME` does not, the installer copies `.env`, `environments.local\`
+  and `snapshots\` to `ARENA_HOME` and leaves the old folder in place, so a
+  failed upgrade leaves the old install working. *(DECIDED.)*
+- **Failure.** There is no rollback. The installer is safe to run again,
+  writes a plain-language `install.log` in `.dilon-arena\`, and says which
+  step failed and what to do. Registration is the last step that changes
+  Claude Desktop, so a failed install never leaves servers registered that
+  cannot start. *(Claude's call.)*
+- **Uninstall** (Add/Remove Programs): removes the program files, the venv,
+  the bundled Python and `pandoc.exe`, and both Claude Desktop registrations.
+  It keeps `.dilon-arena\` and `.arena-mcp\`, which hold the user's
+  workflows, run records and credentials, unless the user ticks a box that is
+  off by default. *(DECIDED.)*
+
+**Open item (not decided):** the release is public, so shipping `pandoc.exe`
+in it redistributes a GPL-licensed program. Whoever signs off the first
+release confirms the licence notice that goes with it. *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+
 **Developer-only (repo):** release tooling, tests, this spec history.
 
 **Plugin dependencies (checked 2026-12-03):** `plugin.json` and marketplace
