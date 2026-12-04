@@ -88,7 +88,48 @@ Verdict: pending final review in 01-08
 
 ## Completeness aid: v1 requirements without a design section (D-03)
 
-Filled in by plan 01-07.
+Checked 97 v1 requirements on 2026-12-04; 16 have no design section.
+
+A requirement counts as covered when some section explains how it works; a passing mention does not count. The first pass was made by a separate reading agent and spot-checked by hand (four covered requirements and the four inconsistencies below were verified). It is an aid for choosing subjects and for the completeness review, not a gate (D-03).
+
+| ID | Requirement (short) | Nearest section, if any | Why no section explains it |
+|---|---|---|---|
+| ENV-01 | Build the venv and run tests from a clean checkout | 07_16 | Process item: no developer setup commands |
+| ENV-02 | CI runs the tests on every pull request | 07_12, 07_01 | Process item: CI appears only as a release gate and in the Arena MCP repo |
+| ENV-03 | A stub Arena MCP for tests | 07_03, 07_16 | Named ("tested against a stub") but its behavior is never described |
+| ENV-04 | A secrets scanner over the repo and its history | 10_00 | One risk bullet; nothing on scope or how findings are resolved |
+| ECO-01 | ECO creator as a shipped workflow | 07_15 | Only "ported"; the workflow's content is written from Phase 5 on (D-13) |
+| ECO-02 | ECO canceler as a shipped workflow | 07_15 | Same as ECO-01 |
+| USR-07 | Export one standalone validated workflow | 07_05 | One table row; nothing defines "standalone", the output location or how a refinement's base is handled |
+| VER-01 | Code checks on a received submission | 07_11 (2.3) | Intake checks only hash, duplicates, sender and safe extraction; the log, hash, declared-tool and gate checks are absent |
+| VER-02 | The Claude API drafts a changelist or proposal | 07_11 | Not mentioned; release is described as a manual review |
+| VER-04 | Notify the developer of a waiting submission | 09_00 | Waits on Spike 8; no mechanism yet |
+| VER-05 | Verification never accepts or rejects | 07_11 | Only implied; never stated as a rule |
+| TST-02 | The harness replays ECO scenarios in dry run | 07_05 | Harness appears only as "scripted scenarios"; no scenario design |
+| TST-03 | The harness asserts on the Arena call log | 07_05 | No assertion design |
+| TST-04 | The harness's rules for free-text fields | 07_05 | Not described |
+| TST-05 | N runs, a pass rate, on demand | 07_05 | N runs and pass rate not described; the design's trigger is "a release that changes the skill", the requirement's is "releasing a shipped workflow" |
+| TST-06 | The harness compares log_step with the call log | 07_05 | Not described |
+
+**Requirements the design has since changed** (10). The requirement text is older than the design; they need a decision on whether to update the requirement, not the design. Listed for the roadmap and requirements sync.
+
+| ID | Requirement says | Design now says |
+|---|---|---|
+| SPK-05, SPK-06 | The spikes run and select a design | Both are deferred (developer's decision 2026-12-03); Design B stays |
+| AMCP-03 | `ARENA_HOME` holds the `.env` | `ARENA_HOME` holds non-secret settings; credentials are in Windows Credential Manager |
+| ENG-09 | `log_step` moves the step | `advance_step` moves it; `log_step` records events only. No requirement covers `advance_step`, `go_back` or `done_when` |
+| SOP-01 | The SOP index refreshes at start when stale | Contradicted inside the design itself, see below |
+| SUB-05 | The draft is displayed, never sent | The user approves in the conversation and `send_submission` sends it |
+| VER-03 | Drafted material is posted as an issue in a private repo | The developer keeps a private local folder and a SQLite index |
+| REL-01 | A definitions bundle and an installer zip | The installer is a `setup.exe` |
+| REL-08 | Legacy skills retire after the ECO port works | They are archived early and deleted after the port is released |
+| MIG-01 | `_arena_import.py` imports the installed package | It is left as is; the archive is reference only |
+
+**Inconsistencies inside the design found by the check** (not requirement gaps; these come from text added earlier in Phase 1):
+- `07_01` says the SOP index "is never refreshed at start-up"; `07_08` says it refreshes "at server start, when it is older than 24 hours".
+- `07_01` says the server "does the rest on demand" at start-up; `07_06` runs outcome and abandonment checks "at server startup".
+- `07_04` still says `log_step` appends `step` events; `advance_step` now does.
+- The harness trigger differs between `07_05` and TST-05.
 
 ## Review packet
 
