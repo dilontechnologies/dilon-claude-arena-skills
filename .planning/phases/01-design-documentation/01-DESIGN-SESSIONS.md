@@ -86,6 +86,12 @@ Placed in: docs/design/diagrams/learning_loop_overview.drawio
 Commit: 0321a57
 Verdict: pending final review in 01-08
 
+### 2026-12-04 Consistency fixes from the completeness check
+Named by: developer (chose these fixes as the first open session)
+Placed in: docs/design/07_01_how_pieces_fit.md, docs/design/07_04_storage_and_run_record.md
+Commit: 888c182
+Verdict: approved
+
 ## Completeness aid: v1 requirements without a design section (D-03)
 
 Checked 97 v1 requirements on 2026-12-04; 16 have no design section.
