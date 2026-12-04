@@ -61,7 +61,9 @@ against a stub Arena MCP. Because the two now live in different repos,
 `contract/arena-tools-used.json` in this repo lists the Arena MCP tools and
 result fields `arena-workflows` relies on. When it starts its child, it
 checks the child's version and tool list against that file and refuses runs
-with a clear message on a mismatch.
+with a clear message on a mismatch. The child starts on first need
+([](#sec:how-pieces-fit)), so a mismatch is reported at first use, never at
+server start-up.
 
 **The handler declares the write tools it needs.** For each document action
 (create the file record, upload content, update an edition, attach to the

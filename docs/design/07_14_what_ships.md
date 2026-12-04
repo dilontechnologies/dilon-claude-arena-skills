@@ -16,7 +16,7 @@
 | Compiler dependencies: `pandoc` (the bundled `pandoc.exe`); `python-docx`, `docxcompose`, `pyyaml`, `jinja2`; Word for docx->pdf; post-install `check_deps` | New in installer |
 | Outlook COM dependency (`pywin32`) | New in installer (pending [Spike 3]) |
 | Workflow schema | New |
-| Initial shipped workflows | New; the installer zip includes the current release's `shipped\` (pending [Spike 6], deferred (developer's decision 2026-12-03)) |
+| Initial shipped workflows | New; the `setup.exe` includes the current release's `shipped\` (pending [Spike 6], deferred (developer's decision 2026-12-03)) |
 | Setup: `%USERPROFILE%\.dilon-arena\`, `config.yaml` (including the Arena MCP launch command, `permit_check` and the path to the bundled `pandoc.exe`), enabling the permit check and audit trail | New (pending [Spike 4]; pending [Spike 7]) |
 
 **How the installer works.** All of it is pending [Spike 6], deferred (developer's decision 2026-12-03):
@@ -33,62 +33,96 @@ setup ([](#sec:plugin-install-test-plan)).
   ever obtained. The release still attaches the exe as an asset, which the
   update notice points at ([](#sec:updates)); in practice the developer sends
   it directly. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Where it installs.** `%LOCALAPPDATA%\Programs\DilonArena\`, with no spaces
+  in the path, holds the servers, the venv, the bundled Python, `pandoc.exe`
+  and the compiler. An old `%USERPROFILE%\arena-mcp\` is left alone.
+  *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **What it bundles.** The full per-user Python installer, run silently
-  into a private folder with no change to `PATH`, and skipped when a suitable
-  Python 3.10 or newer is already found. The portable `pandoc.exe` with its
-  licence text, its path recorded in `config.yaml` so the compiler uses that
-  copy. Every Python package goes into the venv built from that Python.
-  *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
-- **What it only checks.** Word and classic Outlook cannot be bundled. A
-  missing one is a warning, not a stop; the feature that needs it (docx to
-  pdf, or the email draft, pending [Spike 3]) says what is missing when first used.
-  *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+  into a private folder under the install folder with no change to `PATH`.
+  Python is always the bundled one: everything the MCP runs (both servers,
+  the child Arena MCP, the document compiler, `check_deps`) uses the venv
+  built from it, and the laptop's own Python is never searched for or used.
+  Every Python package ships as a pinned, hash-checked wheel that CI builds
+  into the `setup.exe` (a wheelhouse), so the install needs no internet
+  access. The portable `pandoc.exe` comes with its licence text, and its path
+  is recorded in `config.yaml`. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **What it checks first.** It stops before copying anything if Claude
+  Desktop is not installed, and it handles both the standard and the Microsoft
+  Store location of Claude Desktop's config. It supports x64 Windows 10 and 11
+  only; ARM is unsupported at first. Word and classic Outlook cannot be
+  bundled: a missing one is a warning, not a stop, and the feature that needs
+  it (docx to pdf, or the email draft, pending [Spike 3]) says what is missing
+  when first used. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **Credentials.** A Windows form (built-in Windows Forms, nothing extra
   installed) takes the three Arena values and the user's name, with the secret
-  masked. A **Test login** button explains a failure in plain words: a 400
-  means a wrong value; a 401 means the workspace is not Access-Policies
-  enabled. A failed test does not stop the install. The values go to `.env`
-  under `ARENA_HOME` ([](#sec:how-pieces-fit)) and never pass through the
-  conversation. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
-- **Engineering install.** `-NoPermitCheck` turns the permit check off,
-  and it is never asked about interactively. The installer says that runs on
-  such an install will not count toward gates. *(DECIDED, pending [Spike 4]; pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+  masked. Each user has their own credentials, issued by the Arena
+  administrator; the installer never creates or fetches them. They are stored
+  in Windows Credential Manager, one entry per Arena environment
+  ([](#sec:how-pieces-fit)), never in a file and never through the
+  conversation. A **Test login** button explains a failure in plain words: a
+  400 means a wrong value; a 401 means the workspace is not Access-Policies
+  enabled. A failed test does not stop the install. The installer sets up
+  exactly one environment, the production one named in `config.yaml`, and the
+  login test uses it; other environments, a sandbox for example, are added
+  later by an engineer. When credentials already exist, a "Change Arena
+  credentials" box, unticked by default, opens the form with the current
+  values and a blank secret meaning "keep". *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Engineering install.** `/NoPermitCheck`, a switch on the same `setup.exe`,
+  turns the permit check off, and the installer never asks about it
+  interactively. It says that runs on such an install will not count toward
+  gates. There are no unattended or silent installs in the first version,
+  because the credentials form needs a person. *(DECIDED, pending [Spike 4]; pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
 **Installer steps** *(provisional, Claude's call: the order changes as the
 installer is built; pending [Spike 6], deferred (developer's decision 2026-12-03).)*:
 
-#. Check prerequisites; bundled Python and `pandoc.exe` are put in place.
-#. Copy the code and the release's `shipped\` definitions.
-#. Build the venv and install the packages.
-#. Collect the Arena credentials, or keep the existing ones.
+#. Create `%USERPROFILE%\.dilon-arena\logs\` and start `install.log`, which
+   never records credentials.
+#. Check Claude Desktop and the machine, and check for Word and Outlook
+   (warnings only).
+#. Copy the code, the wheelhouse and the release's `shipped\` definitions;
+   install the bundled Python and put `pandoc.exe` in place.
+#. Build the venv from the wheelhouse.
+#. Collect the Arena credentials into Credential Manager, or keep the
+   existing ones.
 #. Run the login test.
-#. Create `%USERPROFILE%\.dilon-arena\` ([](#sec:storage-layout)) and write
-   `config.yaml`.
+#. Create the rest of `%USERPROFILE%\.dilon-arena\` ([](#sec:storage-layout))
+   and write `config.yaml`.
 #. Register both servers with Claude Desktop (pending [Spike 7]).
-#. Run `check_deps` and tell the user to restart Claude Desktop.
+#. Run `check_deps`, and ask the user to close and restart Claude Desktop.
 
 **Re-running, upgrading, failing, uninstalling.**
 *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
 - **Re-run** (this is how server code updates, [](#sec:updates)): replaces the
-  code, the venv and `shipped\`; keeps the existing credentials; never
-  touches the rest of `.dilon-arena\`, so the user's local workflows, runs and
-  claims survive. Replacing `shipped\` follows the archive rule in
-  [](#sec:updates). *(DECIDED.)*
+  code, the venv and the packages, and writes the new definitions into
+  `shipped\`; keeps the existing credentials; never touches the rest of
+  `.dilon-arena\`, so the user's local workflows, runs and claims survive. The
+  installer carries no workflow logic. At its next start the server sees that
+  `shipped\` changed and runs the apply-time rules in [](#sec:updates)
+  (archive the local version, keep `acknowledged\`, offer a submission).
+  *(DECIDED.)*
 - **Upgrade from an older install.** If `%USERPROFILE%\arena-mcp\` exists and
-  `ARENA_HOME` does not, the installer copies `.env`, `environments.local\`
-  and `snapshots\` to `ARENA_HOME` and leaves the old folder in place, so a
-  failed upgrade leaves the old install working. *(DECIDED.)*
-- **Failure.** There is no rollback. The installer is safe to run again,
-  writes a plain-language `install.log` in `.dilon-arena\`, and says which
+  `ARENA_HOME` does not, the installer reads the old `.env` and
+  `environments.local\*.json`, stores their secrets in Credential Manager, and
+  copies only the non-secret fields to `ARENA_HOME`. After a successful login
+  test it offers to delete the old plaintext files, with the default yes.
+  Until then the old folder stays, so a failed upgrade leaves the old install
+  working. *(DECIDED.)*
+- **Failure.** There is no rollback. The installer is safe to run again and
+  writes a plain-language `install.log` in `.dilon-arena\logs\`, created first
+  so that a failure in the earliest steps is still recorded. It says which
   step failed and what to do. Registration is the last step that changes
   Claude Desktop, so a failed install never leaves servers registered that
   cannot start. *(Claude's call.)*
 - **Uninstall** (Add/Remove Programs): removes the program files, the venv,
-  the bundled Python and `pandoc.exe`, and both Claude Desktop registrations.
-  It keeps `.dilon-arena\` and `.arena-mcp\`, which hold the user's
-  workflows, run records and credentials, unless the user ticks a box that is
-  off by default. *(DECIDED.)*
+  the bundled Python and its own Add/Remove entry, `pandoc.exe`, and only the
+  two Claude Desktop entries the installer added (`arena` and
+  `arena-workflows`), leaving other servers alone, then asks for a restart.
+  Two boxes: one deletes the Credential Manager secrets and is ticked by
+  default; the other deletes the user's workflows, run records and other data
+  in `.dilon-arena\` and `.arena-mcp\` and is unticked by default.
+  *(DECIDED.)*
 
 **Open item (not decided):** the release is public, so shipping `pandoc.exe`
 in it redistributes a GPL-licensed program. Whoever signs off the first

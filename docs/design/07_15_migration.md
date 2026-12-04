@@ -21,7 +21,10 @@
   user of those skills; an ECO needed before the port is done is run by
   pointing Claude Code at the archived skill by hand. Until the behavior
   skill ships, the plugin delivers no skills, which is harmless while the org
-  marketplace is not live. *(Unchecked: that a plugin with no skills loads
+  marketplace is not live. This step also updates the descriptions in
+  `plugin.json` and `marketplace.json`, which still say "ECO creation", to
+  describe the behavior skill; the plugin name `dilon-arena-skills` stays, so
+  the org marketplace entry is not broken. *(Unchecked: that a plugin with no skills loads
   cleanly in Claude Code. Pending [Spike 5], deferred (developer's decision 2026-12-03).)*
 - **Delete the archive** (DECIDED) in one ordinary commit, only once the
   ported ECO workflow has passed its dry run and Quality's email sign-off and

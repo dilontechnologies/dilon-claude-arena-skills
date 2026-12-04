@@ -6,6 +6,14 @@
   wheel attached to each of its releases) and how the installer installs the
   pinned version into the venv, so no submodule is needed.
   *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- The Inno Setup script, the CI wheelhouse build (pinned, hash-checked wheels)
+  and the silent install of the bundled Python into its private folder.
+  *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- The vendored document compiler (`dilon-tools@2.0.3`) must accept an explicit
+  pandoc path from `config.yaml`. It is refreshed from `dilon-tools` only by the
+  developer's deliberate update, with `vendored_from` recording the version.
+- The Credential Manager entry naming and `keyring` backend for the Arena MCP's
+  credential store, and how `save_as` stores a secret there.
 - JSON Schema (or equivalent) for the workflow file ([](#sec:workflow-file-format)) and the claim
   file ([](#sec:how-pieces-fit)), with a version field on both.
 - How the permit check is attached to write tools (wrapping `mcp.tool`

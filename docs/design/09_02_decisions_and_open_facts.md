@@ -43,5 +43,7 @@ the change notice ([](#sec:updates)) needs local state a skill can't read.
 - Whether IT policy and antivirus allow a per-user, unsigned `setup.exe` that
   runs a bundled Python installer and `pandoc.exe` (no administrator rights
   are needed; [](#sec:what-ships)).
+- Whether Windows Credential Manager is available and unrestricted in each
+  user's Windows profile on work laptops.
 - Classic Outlook (COM) or new Outlook on users' laptops.
 - Whether laptops can reach `api.github.com` and GitHub release downloads.

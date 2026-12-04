@@ -3,9 +3,12 @@
 Everything is local. There is no shared store.
 
 ```text
-%USERPROFILE%\arena-mcp\                    installer: both servers, compiler, schema
-%USERPROFILE%\.arena-mcp\                   ARENA_HOME: the Arena MCP's .env, environments.local\,
-                                             active-environment state, snapshots\ (§7.1)
+%LOCALAPPDATA%\Programs\DilonArena\         installer: both servers, venv, bundled Python,
+                                             pandoc.exe, compiler, schema
+%USERPROFILE%\.arena-mcp\                   ARENA_HOME: the Arena MCP's non-secret settings,
+                                             environments.local\ (non-secret fields), active-
+                                             environment state, snapshots\ (§7.1)
+(Windows Credential Manager)                Arena credentials, one entry per environment (§7.1)
 %USERPROFILE%\.dilon-arena\
     config.yaml                              production environment name, permit_check on/off,
                                              Arena MCP launch command, path to the bundled
@@ -32,6 +35,8 @@ Everything is local. There is no shared store.
     update-cache.json                        last release check
     downloads.jsonl                          one line per document downloaded (§7.5.1)
     sop-index.json                           SOP metadata cache, refreshed from Arena (§7.8.1)
+    logs\install.log, server.<pid>.log       the installer's log and one server log per process,
+                                             size-capped, oldest records dropped first
 ```
 
 - Run folders are **durable**, not temporary: waiting runs last weeks and the

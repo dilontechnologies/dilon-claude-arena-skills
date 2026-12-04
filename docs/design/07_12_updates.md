@@ -7,22 +7,22 @@
   version, the pinned Arena MCP version (`arena_mcp_version`), SHA-256 of
   every shipped file.
 - A definitions bundle (the shipped workflows).
-- A full installer zip (both servers, compiler, installer).
+- The full installer, `setup.exe` (both servers, compiler, installer).
 
 **Producing a release (developer).** All of it is pending [Spike 6], deferred (developer's decision 2026-12-03):
 CI produces the release contents above; nothing in them is built by hand.
 
 - **Built in CI.** The release workflow runs on a Windows runner and builds
   the `setup.exe` ([](#sec:what-ships)), `manifest.json`, the hashes and the
-  definitions bundle, and attaches them to the GitHub Release. The "full
-  installer zip" above is that `setup.exe`. The developer's laptop builds
-  nothing and holds no release secrets. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+  definitions bundle, and attaches them to the GitHub Release. The
+  developer's laptop builds nothing and holds no release secrets. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **Gates before it publishes.** The three checks that exist today (the tag
-  is free, `plugin.json` equals `VERSION.txt`, the tests pass), plus four
+  is free, `plugin.json` equals `VERSION.txt`, the tests pass), plus five
   more: every shipped workflow passes `validate_workflow`; no shipped
   workflow has a `requires_server` newer than this release's server version;
-  every built file matches its hash in `manifest.json`; and the bundled
-  Python installer and `pandoc.exe` match pinned SHA-256 values. CI does not
+  every built file matches its hash in `manifest.json`; the bundled
+  Python installer and `pandoc.exe` match pinned SHA-256 values; and the
+  skill's `skill_version` is not lower than the minimum the server needs. CI does not
   run the installer. Before sending a release, the developer runs it on a
   clean laptop or virtual machine. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **Versions in `manifest.json`.** CI generates the file; nobody edits it. The
@@ -38,11 +38,16 @@ CI produces the release contents above; nothing in them is built by hand.
   ticked (tag `v<version>-pr-<sha>`). The update check below asks for the
   latest release, which ignores pre-releases, so no user gets a notice.
   *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
-- **Withdrawing a bad release.** Convert it to a pre-release, or delete it,
-  so the latest release falls back to the previous one, then publish a fixed
-  release with a higher version. A tag is never reused. A laptop that already
-  updated re-runs the installer from the fixed release; nothing downgrades a
-  laptop automatically. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Withdrawing a bad release.** Delete the release, not just convert it to a
+  pre-release, because a pre-release keeps its assets downloadable. Deleting a
+  release leaves its tag, which is never reused, so the latest release falls
+  back to the previous one; then publish a fixed release with a higher
+  version. The update notice links to the latest-release page, never to a
+  specific tag, so a withdrawn version cannot be downloaded from a cached
+  notice. A laptop may show the withdrawn version number for up to a day,
+  which is harmless because re-running the installer is safe. A laptop that
+  already updated re-runs the installer from the fixed release; nothing
+  downgrades a laptop automatically. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **What triggers it.** A merge to `master` publishes, as today. The
   `release` pull-request template gains a checkbox, "Quality's approval was
   received (kept privately)". CI cannot check an email, so the checkbox is the
@@ -91,6 +96,10 @@ the MCP can change files on it.
 
 **When a shipped workflow updates** (at apply time):
 *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+
+These rules run when the Update entry point applies a bundle and, after an
+installer re-run has replaced `shipped\`, at the server's next start. The
+installer itself carries no workflow logic.
 
 - The new version is written to `shipped\`. The version the user last
   acknowledged stays in `acknowledged\` until they acknowledge the new one,

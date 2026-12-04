@@ -7,8 +7,9 @@ tests for real logic, none for wording or layout.
   with it, plus the write permit (refuses without a live permit, refuses a
   tool not in `allowed_tools`, refuses an environment mismatch, allows only
   `dry_run=True` under `dry_run_only`), the call log it writes (allowed and
-  refused, with `context` copied), and permit-file schema validation.
-  *(Pending [Spike 4].)*
+  refused, with `context` copied), and permit-file schema validation
+  *(pending [Spike 4])*; and the credential store (secrets read from
+  Credential Manager, none written to the environment files).
 - **Contract (in this repo):** a test checks that the pinned Arena MCP
   release still provides every tool and field listed in
   `contract/arena-tools-used.json`. Fetching that release needs the CI access
@@ -20,7 +21,9 @@ tests for real logic, none for wording or layout.
   from the log; the change-notice diff; document-handler sequences and
   resume after interruption; `find_items` shaping; `download_documents`
   naming, sanitizing and size cap; SOP index refresh and drift scan; the
-  submission zip (never contains `documents\`).
+  submission zip (never contains `documents\`); start-up voiding of a permit
+  that matches no live claim; the log size cap dropping the oldest records
+  first.
 - **Release tooling (in this repo):** manifest generation, the hash checks,
   the definitions-version guard and the `requires_server` check, run against
   fixture release trees. The `setup.exe` itself is not tested automatically;

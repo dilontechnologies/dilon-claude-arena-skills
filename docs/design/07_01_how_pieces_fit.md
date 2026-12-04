@@ -49,8 +49,8 @@ Fields:
   line without interpreting them (`arena-workflows` puts the run ID and
   step ID here).
 
-**Arena MCP changes.** Two opt-in features, generic, in the same family as
-the existing `dry_run` and `snapshot_first` knobs. Neither is on unless an
+**Arena MCP changes.** Three opt-in features, generic, in the same family as
+the existing `dry_run` and `snapshot_first` knobs. None is on unless an
 environment variable turns it on.
 
 *Write permit* (`ARENA_PERMIT_FILE`). Every write tool first reads the
@@ -80,10 +80,20 @@ without one (for example, to log an engineering install's calls to a fixed
 folder). The Arena MCP has **no call log today**; this adds one. *(DECIDED;
 see "Where the Arena call record comes from" in [](#sec:run-record).)*
 
+*Credential store* (an environment variable turns it on). The Arena MCP reads
+its Arena credentials from Windows Credential Manager, one entry per Arena
+environment, instead of from files. `environments.local\<name>.json` then
+holds only non-secret fields (`token_url`, `api_base` and the like), and
+`set_environment(..., save_as=...)` stores the secret in Credential Manager,
+not in the file. It is generic and carries no Dilon policy. It adds a pinned
+`keyring` dependency. Credential Manager encrypts at rest and ties the secret
+to the user's Windows login, but any program running as that user can still
+read it ([](#sec:risks)). *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+
 *Decoupling from this repo.* DECIDED: the Arena MCP moves to **its own
 repository**. It takes everything it needs from environment variables and its
 own directory, never from this repo's layout. `ARENA_HOME` (default
-`%USERPROFILE%\.arena-mcp`) holds its `.env`, `environments.local\`,
+`%USERPROFILE%\.arena-mcp`) holds its non-secret settings, `environments.local\`,
 active-environment state and `snapshots\`, instead of the install root.
 
 *The Arena MCP's own repository.* It is a **private** Dilon repository,
@@ -92,8 +102,9 @@ which keeps its history; the original `~/arena-mcp` has no history and
 identical code, so it adds nothing. It follows the same governance and checks
 as this repo: the branch model, a version file, CI that runs `pytest` with
 `respx`, and the version checks. It has no installer and no plugin. Its
-version changes only through a merge to its `master`, where the release
-workflow tags it and attaches a built wheel to the release. This repo's
+version file is edited in a pull request, and the version is tagged only when
+that merges to its `master`, as in this repo; the release workflow then
+attaches a built wheel to the release. This repo's
 release build fetches that wheel with a CI access token ([](#sec:updates)).
 *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
@@ -124,11 +135,18 @@ not shared code.
 - **Start-up.** It answers Claude Desktop at once and does the rest on
   demand. The update check runs in a background thread ([](#sec:updates)). The
   child Arena MCP starts on first need and restarts at `start_run`
-  ([](#sec:document-interaction)). The SOP index is never refreshed at
-  start-up, only on demand or when stale. No permit file is written until a
-  claim exists. *(DECIDED, pending [Spike 7]; the update check is pending [Spike 6], deferred (developer's decision 2026-12-03).)*
-- **Its own log.** The server writes diagnostics to
-  `%USERPROFILE%\.dilon-arena\logs\server.log`, size-capped and rotated. It
+  ([](#sec:document-interaction)); a version or tool-list mismatch in the
+  child is reported at first use, never at start-up. The SOP index is never
+  refreshed at start-up, only on demand or when stale. No permit file is
+  written until a claim exists. *(DECIDED, pending [Spike 7]; the update check is pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **A leftover permit.** At start-up, and again whenever a claim is taken
+  over, the server voids any permit file that does not match a live claim it
+  owns, so a crash cannot leave writes permitted for a dead run.
+  *(DECIDED.)*
+- **Its own log.** Each process writes diagnostics to its own file,
+  `%USERPROFILE%\.dilon-arena\logs\server.<pid>.log`, because several
+  processes can run at once. The size cap is small, and once it is reached the
+  oldest records are dropped first; the oldest files are pruned too. It
   records lifecycle events and errors only, never Arena content, credentials
   or file bytes. It is separate from the run record and the Arena call log,
   and a submission never includes it automatically. *(DECIDED.)*

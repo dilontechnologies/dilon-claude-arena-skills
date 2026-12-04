@@ -51,7 +51,8 @@ Cowork, not in Chat.
   change because the server changed (a tool renamed, a notice added). It is
   separate from the plugin version, which still bumps every release
   ([](#sec:updates)). The server holds the minimum it needs, and
-  `list_workflows` compares against it. *(DECIDED.)*
+  `list_workflows` compares against it. A skill that passes no `skill_version`
+  is treated as version 0, so as outdated. *(DECIDED.)*
 - **An outdated skill is a notice, not a block.** When `list_workflows`
   returns `skill_outdated`, Claude tells the user to refresh the plugin in
   Claude Desktop and to tell the developer if it persists. The server keeps

@@ -66,6 +66,12 @@
   uses it to fetch the pinned wheel, in the release build and in the test job
   ([](#sec:how-pieces-fit)). A leaked token exposes that repository, so it is
   scoped to read access on that repository alone. *(Claude's call, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Arena credentials sit in Windows Credential Manager.** It encrypts at rest
+  and ties the secret to the user's Windows login, but any program running as
+  that user can read it. The credentials can modify Arena, so each user has
+  their own, issued by the Arena administrator, which keeps a write traceable
+  to one person and revocable on its own ([](#sec:how-pieces-fit)).
+  *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **The plugin sync is the platform's, not ours.** Auto-sync can lag
   (~30 minutes per Anthropic's docs), requires Cowork and Skills to be
   enabled for the org, and members can toggle a non-Required plugin off. The
