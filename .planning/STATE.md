@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Design documentation
 status: executing
-stopped_at: Completed 01-04-PLAN.md
-last_updated: "2026-12-04T15:27:00.436Z"
+stopped_at: Completed 01-05-PLAN.md
+last_updated: "2026-12-04T17:55:10.042Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 1 execution started
-state_head: 3c32e58eb6ef35f8564622bcf8d941f96de81937
+state_head: 86ad995ab0fe58ee5127960efe23f88c74bd97a5
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 4
+  completed_plans: 5
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-03)
 ## Current Position
 
 Phase: 1 (Design documentation) — EXECUTING
-Plan: 5 of 8
+Plan: 6 of 8
 Status: Ready to execute
 Last activity: 2026-12-04 — Phase 1 execution started
 
@@ -60,6 +60,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P02 | 8 min | 3 tasks | 13 files |
 | Phase 01 P03 | 6 min | 3 tasks | 12 files |
 | Phase 01 P04 | 7 min | 2 tasks | 3 files |
+| Phase 01 P05 | 143 min | 2 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Design-B-only statements in 07_12 and 07_14 carry the deferred label for Spikes 5 and 6; a file that is one fenced block (07_07) takes no tag — Tags never go inside code; the deferred label keeps the 09_00 deferral visible at each decision
 - [Phase 01]: A missing draw.io fails the compile.ps1 build instead of skipping the diagram export — diagrams/png/ is gitignored, so a fresh checkout has no PNG, and a skip on a machine with an old PNG would silently build a docx with a stale diagram
 - [Phase 01]: compile.ps1 stops when a workflow document's docx path matches the main docx or another build output — Orchestrator security review (MEDIUM): a workflow file named like the main design document silently overwrote it; the guard compares full paths case-insensitively and names the file
+- [Phase 01]: All Arena secrets live in Windows Credential Manager, one entry per environment, issued per user by the Arena administrator (a third opt-in Arena MCP feature) — Credentials can modify Arena; a per-user entry keeps writes traceable and revocable. Residual risk (readable by any program running as that user) recorded in the risks section. Contradicts the PROJECT.md two-knob constraint: amend when built.
+- [Phase 01]: The installer always uses the bundled Python with an offline wheelhouse, and the old per-purpose skills are archived to archive/ as the second migration step — One interpreter and one package set on every laptop; the developer is the only current user of the old skills, so archiving early costs nothing and avoids two competing skills.
 
 ### Pending Todos
 
@@ -109,6 +112,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T15:27:00.404Z
-Stopped at: Completed 01-04-PLAN.md
+Last session: 2026-12-04T17:55:10.009Z
+Stopped at: Completed 01-05-PLAN.md
 Resume file: None
