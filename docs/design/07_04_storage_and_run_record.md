@@ -98,7 +98,7 @@ tool. Promotion evidence leans on `server` lines.
 | `validation` | server | result, errors, warnings |
 | `sop_check` | server | SOP, validated_rev, effective_rev, outcome (current / newer / diverted) |
 | `notice_shown` | server | kind (change, update, skill_outdated, unreviewed), version |
-| `claim` | server | action (taken, released, takeover, stale), owner pid |
+| `claim` | server | action (taken, released, takeover, stale), owner pid (pending [Spike 1]) |
 | `step` | claude | step_id, state (entered / completed), revisit |
 | `input` | claude | step_id, input name, value (truncated) |
 | `correction` | claude | step_id, kind (rejected_value, changed_write, redone, reordered), text |
@@ -131,7 +131,7 @@ whenever a permit is live; the folder is `log_dir` in the permit file, and
 This one file is the record of every write, whether Claude called the tool
 directly or the document handler called it through its child Arena MCP, so
 `log.jsonl` doesn't repeat them. Argument string values are truncated to 200
-characters and upload bodies are never recorded. *(Claude's call.)*
+characters and upload bodies are never recorded. *(Claude's call, pending [Spike 7].)*
 
 **Where the Arena call record comes from — DECIDED (developer): option A.**
 The Arena MCP is ours to extend, so it gets the call log. B, C and D are

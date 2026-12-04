@@ -2,7 +2,7 @@
 
 The default way the agent handles any document in Arena, implemented as
 code in the `arena-workflows` MCP's document handler, which reaches Arena
-only through the Arena MCP (below). A workflow says *what* goes in the
+only through the Arena MCP (below). *(Pending [Spike 7].)* A workflow says *what* goes in the
 document; the standard says *how* it gets into Arena.
 
 - **Naming:** file `name` `<Item Number> Rev <Revision>.<ext>`; file
@@ -23,7 +23,7 @@ document; the standard says *how* it gets into Arena.
 - **Per workflow, not in the standard:** file category and Affected-Items
   associations. At run time the user may add extra associations.
 
-**All Arena access goes through the Arena MCP — DECIDED (developer).** The
+**All Arena access goes through the Arena MCP — DECIDED (developer; pending [Spike 7]).** The
 `arena-workflows` MCP contains no Arena REST code, imports nothing from the
 Arena MCP's package, and holds no Arena credentials. Whenever it needs
 Arena, it calls the Arena MCP's tools as an **MCP client**: it starts the
@@ -45,13 +45,14 @@ upload content, attach to the item, add to the change, submit), checks each
 result, and verifies the finished documents by reading Arena. Each call is
 recorded in the run log, so an interrupted sequence resumes at the first
 call not yet done. In a dry run its write calls are made with
-`dry_run=True` and nothing is sent. A validator that reads through the Arena
+`dry_run=True` and nothing is sent. *(Pending [Spike 4].)* A validator that reads through the Arena
 MCP itself, rather than trusting revisions Claude relays, stays
 deterministic.
 
 *Costs of this decision:* two Arena MCP processes run on a laptop (the one
 Desktop launches and the handler's child), each with its own token and its
-own in-memory copy of the active Arena environment. The claim records the
+own in-memory copy of the active Arena environment. *(Pending [Spike 7].)*
+The claim records the
 environment and the permit check refuses a write when they differ; the
 `arena-workflows` MCP restarts its child at `start_run`, so it picks up any
 environment switch. The Arena MCP's tool names and result shapes become a
@@ -69,7 +70,7 @@ fixed list of the Arena MCP write tools it will call. Define step 6 takes
 the union of those lists for each document step and puts it in the step's
 `write_tools` itself, showing it in plain words; Claude never infers them.
 Otherwise the permit check would refuse the handler's own calls halfway
-through a sequence. *(Claude's call.)*
+through a sequence. *(Claude's call, pending [Spike 7].)*
 
 **Documents produced by one workflow, released by another — DECIDED:**
 generic workflows like the ECO don't define the documents they release. A
@@ -99,4 +100,4 @@ verification, docx->pdf) port as they are, with their Arena reads going
 through the Arena MCP. The scripts that write today (`submit_change.py`,
 `sync_item_connections.py`) currently import the server module and call
 Arena with their own authentication; they are rewritten to make the same
-calls through the Arena MCP.
+calls through the Arena MCP. *(Pending [Spike 7].)*

@@ -8,6 +8,7 @@ in **this repo**, with the skill and the installer, because it holds the code
 this repo depends on (DECIDED). They share the laptop's Python environment,
 which the installer builds, but **neither imports code from the other**: they
 meet only through MCP tool calls and the permit file.
+*(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
 ```text
 Claude Desktop
@@ -36,7 +37,7 @@ Fields:
 
 - `schema`: the version;
 - `allowed_tools`: the write tools permitted right now;
-- `dry_run_only`: true when writes may only be previewed;
+- `dry_run_only`: true when writes may only be previewed *(pending [Spike 4])*;
 - `environment`: the Arena environment writes must target;
 - `expires_at`: a UTC time after which the permit is void. The owner renews
   it on every step (default window 30 minutes), so if the owner dies the
@@ -51,7 +52,7 @@ the existing `dry_run` and `snapshot_first` knobs. Neither is on unless an
 environment variable turns it on.
 
 *Write permit* (`ARENA_PERMIT_FILE`). Every write tool first reads the
-permit file:
+permit file *(Pending [Spike 4].)*:
 
 - A tool is a **write** unless its name starts with `get_`, `list_`,
   `search_`, or is `whoami` — the same rule `tests/test_read_tools.py`
@@ -64,7 +65,7 @@ permit file:
   are refused.
 - With `dry_run_only`, a write tool is allowed only when called with
   `dry_run=True` (the Arena MCP's existing preview), so each write a run
-  *would* make is reported without being sent. *(Claude's call.)*
+  *would* make is reported without being sent. *(Claude's call, pending [Spike 4].)*
 - Reads are never restricted by the Arena MCP. `read_tools` in the workflow
   is declared for the import preview and documentation.
 
@@ -87,13 +88,14 @@ The installer sets `ARENA_PERMIT_FILE` for the Arena MCP entries it
 registers and records `permit_check: on` in `config.yaml`. An engineering
 install may leave it off (`permit_check: off`); runs on such an install are
 marked `counts_toward_gates: false`, because their write record would rest on
-Claude's own reports. *(Claude's call.)*
+Claude's own reports. *(Claude's call, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
 The Arena MCP does not manage workflows or talk to the `arena-workflows`
 MCP. It reads the permit file and appends to the log directory it is given.
 
 **All Arena access goes through the Arena MCP's tools** ([](#sec:document-interaction)). The
 `arena-workflows` MCP reaches it as an MCP client, has no Arena REST code
-or credentials of its own, and imports nothing from it. The permit file is
+or credentials of its own, and imports nothing from it. *(Pending [Spike 7].)*
+The permit file is
 a versioned **data** contract (a JSON Schema owned by the Arena MCP repo),
 not shared code.
