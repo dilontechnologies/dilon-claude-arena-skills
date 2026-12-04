@@ -91,14 +91,28 @@ if (-not (Test-Path $PngDir)) {
 # page's content width regardless of each diagram's native canvas size.
 $DiagramFiles = Get-ChildItem -Path $DiagramsDir -Filter "*.drawio" -File -ErrorAction SilentlyContinue
 if ($DiagramFiles -and $DiagramFiles.Count -gt 0) {
+    # A missing draw.io fails the build instead of skipping the export. diagrams\png\ is
+    # gitignored, so a fresh checkout has no PNG to fall back on, and skipping the export on
+    # a machine that still holds an old PNG would silently build a docx with a stale diagram.
+    $DiagramNames = ($DiagramFiles | ForEach-Object { $_.Name }) -join ", "
     if (-not (Test-Path $DrawioExe)) {
-        Write-Error "draw.io desktop not found at $DrawioExe -- install it or pass -DrawioExe."
+        Write-Error "draw.io desktop not found at $DrawioExe. These diagram sources need it to export to PNG: $DiagramNames. Install draw.io desktop or pass -DrawioExe <path to draw.io.exe>."
         exit 1
     }
     Write-Host "Exporting $($DiagramFiles.Count) diagram(s) to PNG..."
     foreach ($Diagram in $DiagramFiles) {
         $PngPath = Join-Path $PngDir ($Diagram.BaseName + ".png")
+        # Remove the previous PNG first: a stale PNG must never stand in for a failed export.
+        if (Test-Path -LiteralPath $PngPath) {
+            Remove-Item -LiteralPath $PngPath -Force
+        }
+        # Piping the GUI executable's output makes PowerShell wait for draw.io to exit
+        # before the PNG check below runs; without the pipe the call returns immediately.
         & $DrawioExe -x -f png --width 600 -o $PngPath $Diagram.FullName | Out-Null
+        if (-not (Test-Path -LiteralPath $PngPath)) {
+            Write-Error "draw.io did not export $($Diagram.Name) to $PngPath. Open the file in draw.io desktop to check it, then re-run."
+            exit 1
+        }
     }
 }
 
