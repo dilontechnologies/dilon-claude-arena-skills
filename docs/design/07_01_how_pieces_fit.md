@@ -10,6 +10,8 @@ which the installer builds, but **neither imports code from the other**: they
 meet only through MCP tool calls and the permit file.
 *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
+![Components, boundaries and the three flows: run (1.x), submission (2.x) and release (3.x). Grey elements are outside this design.](diagrams/png/learning_loop_overview.png){#fig:learning-loop-overview}
+
 ```text
 Claude Desktop
    |                                   |

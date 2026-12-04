@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" agent="hand-written" version="24.0.0">
+  <diagram id="learning-loop-overview" name="Overview">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="640" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" value="" style="rounded=0;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="640" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop" value="User's Windows laptop" style="rounded=1;arcSize=2;dashed=1;dashPattern=8 4;fillColor=none;strokeColor=#555555;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=12;fontStyle=1;fontColor=#333333;html=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="5" width="420" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="desktop" value="Claude Desktop" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#888888;verticalAlign=bottom;spacingBottom=3;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="20" y="100" width="160" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="User" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#888888;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="50" y="36" width="100" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="skill" value="Behavior skill + plugin" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#cfe2f7;strokeColor=#2f6ea5;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#10325a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="113" width="140" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="records" value="run records" style="shape=note;size=10;whiteSpace=wrap;html=0;fillColor=#fff4cc;strokeColor=#b8962e;fontSize=11;fontColor=#4a3b00;" vertex="1" parent="1">
+          <mxGeometry x="30" y="225" width="140" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="zip" value="submission zip" style="shape=note;size=10;whiteSpace=wrap;html=0;fillColor=#fff4cc;strokeColor=#b8962e;fontSize=11;fontColor=#4a3b00;" vertex="1" parent="1">
+          <mxGeometry x="30" y="300" width="140" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="outlook" value="Outlook" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#888888;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="50" y="380" width="100" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="word" value="Word" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#888888;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="50" y="450" width="100" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="shipped" value="shipped workflows" style="shape=note;size=10;whiteSpace=wrap;html=0;fillColor=#fff4cc;strokeColor=#b8962e;fontSize=11;fontColor=#4a3b00;" vertex="1" parent="1">
+          <mxGeometry x="270" y="40" width="140" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" value="arena-workflows MCP" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#cfe2f7;strokeColor=#2f6ea5;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#10325a;" vertex="1" parent="1">
+          <mxGeometry x="270" y="113" width="140" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="permit" value="permit file" style="shape=note;size=10;whiteSpace=wrap;html=0;fillColor=#fff4cc;strokeColor=#b8962e;fontSize=11;fontColor=#4a3b00;" vertex="1" parent="1">
+          <mxGeometry x="310" y="205" width="100" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="amcp" value="Arena MCP" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#cfe2f7;strokeColor=#2f6ea5;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#10325a;" vertex="1" parent="1">
+          <mxGeometry x="270" y="285" width="140" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="installer" value="Installer" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#cfe2f7;strokeColor=#2f6ea5;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#10325a;" vertex="1" parent="1">
+          <mxGeometry x="270" y="450" width="140" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="release" value="Release path" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#cfe2f7;strokeColor=#2f6ea5;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#10325a;" vertex="1" parent="1">
+          <mxGeometry x="500" y="36" width="130" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="github" value="GitHub" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#888888;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="500" y="118" width="130" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="arena" value="Arena (REST)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#888888;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="500" y="290" width="130" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="dev" value="Developer" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#888888;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="500" y="380" width="130" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="quality" value="Quality" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#888888;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="500" y="460" width="130" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="1.x run, 2.x submission, 3.x release; grey = outside this design" style="text;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontSize=11;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="10" y="524" width="620" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="1.1 request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0b4f9c;fontSize=11;fontStyle=1;fontColor=#0b4f9c;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="user" target="skill">
+          <mxGeometry relative="1" as="geometry" x="-0.5" />
+        </mxCell>
+        <mxCell id="e12" value="1.2 start_run,&#10;log_step" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0b4f9c;fontSize=11;fontStyle=1;fontColor=#0b4f9c;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="skill" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="1.3 writes permit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0b4f9c;fontSize=11;fontStyle=1;fontColor=#0b4f9c;labelBackgroundColor=#ffffff;exitX=0.643;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hub" target="permit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="1.4 checked per write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0b4f9c;fontSize=11;fontStyle=1;fontColor=#0b4f9c;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.643;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="permit" target="amcp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="1.5 permitted&#10;write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0b4f9c;fontSize=11;fontStyle=1;fontColor=#0b4f9c;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="amcp" target="arena">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="2.1 build_submission" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1a7f37;fontSize=11;fontStyle=1;fontColor=#1a7f37;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="records" target="zip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="2.2 draft, zip&#10;attached" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1a7f37;fontSize=11;fontStyle=1;fontColor=#1a7f37;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="zip" target="outlook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="2.3 user reviews and sends" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1a7f37;fontSize=11;fontStyle=1;fontColor=#1a7f37;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="outlook" target="dev">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="3.1 cut release" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#c2410c;fontSize=11;fontStyle=1;fontColor=#c2410c;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="release" target="github">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="3.2 update&#10;check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#c2410c;fontSize=11;fontStyle=1;fontColor=#c2410c;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="github" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="3.3 apply_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#c2410c;fontSize=11;fontStyle=1;fontColor=#c2410c;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="hub" target="shipped">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#777777;fontSize=11;fontStyle=0;fontColor=#777777;labelBackgroundColor=#ffffff;dashed=1;dashPattern=2 3;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hub" target="records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" value="installer zip" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#777777;fontSize=11;fontStyle=0;fontColor=#777777;labelBackgroundColor=#ffffff;dashed=1;dashPattern=2 3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="github" target="installer">
+          <mxGeometry relative="1" as="geometry" x="0.6">
+            <Array as="points">
+              <mxPoint x="634" y="135" />
+              <mxPoint x="634" y="508" />
+              <mxPoint x="340" y="508" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h2" value="sign-off&#10;(email)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#777777;fontSize=11;fontStyle=0;fontColor=#777777;labelBackgroundColor=#ffffff;dashed=1;dashPattern=2 3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dev" target="quality">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
