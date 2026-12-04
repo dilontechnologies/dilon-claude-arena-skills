@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Design documentation
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-12-04T14:57:40.063Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-12-04T15:07:42.536Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 1 execution started
-state_head: 2ad446d605a8575b860864d3cf40efb33a5b516a
+state_head: d90e1b4182e097882f37b61d466469a96c7c2ab0
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-03)
 ## Current Position
 
 Phase: 1 (Design documentation) — EXECUTING
-Plan: 2 of 8
+Plan: 3 of 8
 Status: Ready to execute
 Last activity: 2026-12-04 — Phase 1 execution started
 
@@ -57,6 +57,7 @@ Progress: [░░░░░░░░░░] 0%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01 P01 | 2 min | 2 tasks | 2 files |
+| Phase 01 P02 | 8 min | 3 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,8 @@ Recent decisions affecting current work:
 - [Roadmap]: TST-01 starts in Phase 5 and accrues; later phases carry tests for their own real logic in their success criteria.
 - [Phase 1]: Design documentation extends the existing docs/design/ in interview sessions (no new overview file). DSGN requirements removed from REQUIREMENTS.md (103 -> 97 v1); the work is carried as roadmap success criteria in Phases 1, 3 and 12. Spike-dependent decisions are tagged [Spike N] in place; the tags are the only spike-to-decision record.
 - [Phase 01]: Per-workflow design documents compile through a shared Invoke-DilonCompiler (input, output, working directory) rather than a copied build block — Keeps the main design build and workflow builds from drifting; a compiler failure names the input file
+- [Phase 01]: Restated spike-tested mechanisms (permit check, child-process Arena access, installer delivery) are tagged in every section where they appear
+- [Phase 01]: Goals and constraints are tagged only where they name a spike-tested mechanism; facts and answer-independent choices stay untagged
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T14:57:40.033Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-12-04T15:07:42.507Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
