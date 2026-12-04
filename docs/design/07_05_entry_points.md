@@ -1,7 +1,7 @@
 ### Entry Points {#sec:entry-points}
 
 User-callable, by plain request or as an MCP prompt in Desktop's prompt
-picker (served by the `arena-workflows` MCP):
+picker (served by the `arena-workflows` MCP) *(Pending [Spike 1].)*:
 
 | Entry point | Does |
 |---|---|
@@ -12,7 +12,7 @@ picker (served by the `arena-workflows` MCP):
 | **Validate** | Syntax + SOP currency check on demand ([Validate Workflow](#sec:validate-workflow)). |
 | **Export** | Writes one standalone validated file to send by email or Teams. |
 | **Import** | Validates a received file, shows a preview, saves it as `local` ([Import Safety](#sec:import-safety)). |
-| **Send to developer** | Builds a submission and opens the email draft ([Gates and Submission](#sec:gates-submission)). |
+| **Send to developer** | Builds a submission and opens the email draft ([Gates and Submission](#sec:gates-submission); pending [Spike 3]). |
 | **Update** | Applies a pending definition update ([Updates](#sec:updates)). |
 | **Download documents** | Fetches documents from Arena into the user's Downloads folder ([Download Documents (Utility Command)](#sec:download-documents)). A utility command, not a workflow. |
 | **Search items** | Finds items in Arena and shows a compact list ([Search Items (Utility Command)](#sec:search-items)). A utility command, not a workflow. |
@@ -28,8 +28,9 @@ behavior skill(s) instead of the per-document skills. The org Owner adds
 this repo as an organization marketplace with the plugin set to
 **Required**, and members receive it and its updates through the platform's
 own sync ([](#sec:updates)). The `arena-workflows` server's `instructions` stay as a
-short fallback repeating the two essential rules. *(Claude's call, pending
-spike 5.)* The skill holds the stable how-to: call `list_workflows`
+short fallback repeating the two essential rules. *(Pending [Spike 1].)*
+*(Claude's call, pending [Spike 5], deferred (developer's decision 2026-12-03).)*
+The skill holds the stable how-to: call `list_workflows`
 (passing the skill's own `skill_version`) before any Arena task, how to run,
 define and refine a workflow, how to relay `update_notice` and
 `change_notice`, and the [](#sec:workflow-scope) scope rules. It holds **no workflow
@@ -49,7 +50,8 @@ integration and doesn't write to disk. `arena-workflows` calls the Arena
 MCP's read tools as a client ([](#sec:document-interaction)), receives the file bytes, and writes the
 file. The bytes travel between the two servers and never through Claude's
 conversation, which avoids the problem `get_file_content` warns about (its
-base64 payload otherwise lands in the context). *(Claude's call.)*
+base64 payload otherwise lands in the context). *(Claude's call, pending
+[Spike 1] and [Spike 7].)*
 
 **What can be requested** (resolved by code, not by Claude):
 
@@ -93,8 +95,8 @@ returns raw Arena records, up to 100 per page, and every record lands in
 Claude's context. `find_items`, in the `arena-workflows` MCP, calls
 `search_items` through the Arena MCP client ([](#sec:document-interaction)) and returns one short row
 per item. A search then costs little context, and the rows have a stable
-shape that other commands can take as input. *(Claude's call. The
-alternative is a `compact` option on the Arena MCP's own `search_items`; I
+shape that other commands can take as input. *(Claude's call, pending
+[Spike 7]. The alternative is a `compact` option on the Arena MCP's own `search_items`; I
 chose one place that shapes results for the user-facing commands.)*
 
 **Input:** free text, plus optional filters: an item-number pattern

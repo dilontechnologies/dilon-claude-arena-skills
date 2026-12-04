@@ -60,7 +60,7 @@ changelog:
 
 Clause references carry the clause **number and heading text**, so a later
 SOP revision that renumbers clauses can be detected ([](#sec:sop-review)). *(Claude's
-call; pending the clause-extraction spike in [](#sec:spikes).)*
+call; pending [Spike 2], [](#sec:spikes).)*
 
 Rules enforced by the validator:
 
