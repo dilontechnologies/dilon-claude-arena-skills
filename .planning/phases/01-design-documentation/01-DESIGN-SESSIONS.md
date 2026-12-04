@@ -80,6 +80,12 @@ Placed in: docs/design/07_01_how_pieces_fit.md (no change to the file)
 Commit: none, no file changed
 Verdict: the figure stays in 07_01 under How the Pieces Fit; the fenced text sketch stays beside it
 
+### 2026-12-04 Diagram aligned with flows
+Named by: plan 01-06 task 3 (no developer-named subject)
+Placed in: docs/design/diagrams/learning_loop_overview.drawio
+Commit: 0321a57
+Verdict: pending final review in 01-08
+
 ## Completeness aid: v1 requirements without a design section (D-03)
 
 Filled in by plan 01-07.
