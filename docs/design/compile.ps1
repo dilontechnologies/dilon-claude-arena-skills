@@ -3,6 +3,7 @@
 #
 # Usage:   .\compile.ps1 [-Compiler <path to generate_dilon_doc.py>]
 # Output:  docs/design/out/Arena_Workflow_Learning_Loop_Design.docx
+#          docs/design/out/<name>.docx for each docs/design/workflows/<name>.md
 #
 # The Dilon document compiler is located, in order, from:
 #   1. the -Compiler parameter
@@ -18,12 +19,13 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$DesignDir   = $PSScriptRoot
-$DiagramsDir = Join-Path $DesignDir "diagrams"
-$PngDir      = Join-Path $DiagramsDir "png"
-$OutDir      = Join-Path $DesignDir "out"
-$TempFile    = Join-Path $OutDir "combined.md"
-$OutputDoc   = Join-Path $OutDir "Arena_Workflow_Learning_Loop_Design.docx"
+$DesignDir     = $PSScriptRoot
+$DiagramsDir   = Join-Path $DesignDir "diagrams"
+$PngDir        = Join-Path $DiagramsDir "png"
+$WorkflowsDir  = Join-Path $DesignDir "workflows"
+$OutDir        = Join-Path $DesignDir "out"
+$TempFile      = Join-Path $OutDir "combined.md"
+$OutputDoc     = Join-Path $OutDir "Arena_Workflow_Learning_Loop_Design.docx"
 
 # Relative path of the compiler script inside either plugin layout.
 $CompilerRelative = "skills\dilon-document-compiler\scripts\generate_dilon_doc.py"
@@ -41,6 +43,34 @@ function Find-DilonCompiler {
     $MarketplaceCopy = Join-Path $env:USERPROFILE ".claude\plugins\marketplaces\dilon-claude-tools\$CompilerRelative"
     if (Test-Path $MarketplaceCopy) { return $MarketplaceCopy }
     return $null
+}
+
+function Invoke-DilonCompiler {
+    # Compiles ONE Dilon markdown file to ONE docx with the Dilon document compiler.
+    # Used for the main design document (after its sections are combined) and for each
+    # workflow design document, so the two builds cannot drift apart.
+    #
+    # -WorkingDirectory is where the compiler runs. It matters because Pandoc resolves
+    # local image references relative to its working directory: the main design runs
+    # from docs/design/ so image paths in the markdown (diagrams/png/...) resolve, and
+    # a workflow document runs from docs/design/workflows/ so its image paths are
+    # relative to that file.
+    #
+    # The paths are passed as separate arguments through the call operator, never built
+    # into a command string, so a crafted file name cannot inject a command.
+    # A compiler failure throws with the input path, so the build stops and names the file.
+    param(
+        [string]$InputPath,
+        [string]$OutputPath,
+        [string]$WorkingDirectory
+    )
+    Push-Location $WorkingDirectory
+    try {
+        python -W "ignore::UserWarning" $Compiler $InputPath $OutputPath
+        if ($LASTEXITCODE -ne 0) { throw "Compiler exited with code $LASTEXITCODE on $InputPath" }
+    } finally {
+        Pop-Location
+    }
 }
 
 if (-not $Compiler) { $Compiler = Find-DilonCompiler }
@@ -91,14 +121,25 @@ $Combined = ($Parts -join "`n`n").TrimEnd() + "`n"
 [System.IO.File]::WriteAllText($TempFile, $Combined, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host "Running dilonc ($Compiler)..."
-# Run from docs/design/ so relative image paths in the markdown (diagrams/png/...) resolve correctly,
-# since Pandoc resolves local image references relative to its working directory.
-Push-Location $DesignDir
-try {
-    python -W "ignore::UserWarning" $Compiler $TempFile $OutputDoc
-    if ($LASTEXITCODE -ne 0) { throw "Compiler exited with code $LASTEXITCODE" }
-} finally {
-    Pop-Location
-}
+Invoke-DilonCompiler -InputPath $TempFile -OutputPath $OutputDoc -WorkingDirectory $DesignDir
 
 Write-Host "Output: $OutputDoc"
+
+# Per-workflow design documents: each .md directly in workflows\ is a standalone Dilon
+# document with its own front matter, signature page and revision history. It is compiled
+# on its own to out\<BaseName>.docx, with the working directory set to workflows\ so image
+# paths in a workflow document are relative to that file. The collection is non-recursive,
+# and the main collection above is non-recursive too, so nothing in workflows\ ever
+# reaches the main design document. TEMPLATE_workflow.md is compiled like any other, which
+# exercises this path before any real workflow document exists.
+if (Test-Path $WorkflowsDir) {
+    $WorkflowFiles = @(Get-ChildItem -Path $WorkflowsDir -Filter "*.md" -File | Sort-Object Name)
+    Write-Host "Compiling $($WorkflowFiles.Count) workflow document(s)..."
+    foreach ($WorkflowFile in $WorkflowFiles) {
+        $WorkflowOutput = Join-Path $OutDir ($WorkflowFile.BaseName + ".docx")
+        Invoke-DilonCompiler -InputPath $WorkflowFile.FullName -OutputPath $WorkflowOutput -WorkingDirectory $WorkflowsDir
+        Write-Host "Output: $WorkflowOutput"
+    }
+} else {
+    Write-Host "No workflows folder at $WorkflowsDir; skipping workflow documents."
+}
