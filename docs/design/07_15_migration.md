@@ -18,6 +18,7 @@
   working ECO process. The **plugin and marketplace stay**: they become the
   delivery vehicle for the behavior skill(s) ([](#sec:entry-points)), keeping the
   `VERSION.txt` / `plugin.json` sync test.
+  *(Pending [Spike 5], deferred (developer's decision 2026-12-03).)*
 - `dilon-arena-document-standard-*` and `-definer` are retired. The
   common rules become the standard document interaction; PL/RE's reissue
   rule moves into it; category and association knowledge informs the

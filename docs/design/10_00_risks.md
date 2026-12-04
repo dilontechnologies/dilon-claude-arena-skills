@@ -51,11 +51,13 @@
   A/A′ ([](#sec:plugin-install-test-plan)) would remove this, at the cost of depending on the platform's
   sync: on Windows, a sync that replaces files a running server has open
   may fail or half-apply (check 7).
+  *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **The plugin sync is the platform's, not ours.** Auto-sync can lag
   (~30 minutes per Anthropic's docs), requires Cowork and Skills to be
   enabled for the org, and members can toggle a non-Required plugin off. The
   `skill_version` handshake detects a stale or missing skill but can't
   repair it. A locally edited plugin file makes the client warn before
   overwriting; members can't edit org-managed plugins.
+  *(Pending [Spike 5], deferred (developer's decision 2026-12-03).)*
 - **Server-side enforcement is name-level.** The permit check restricts which
-  write tools run, not which items they touch.
+  write tools run, not which items they touch. *(Pending [Spike 4].)*

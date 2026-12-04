@@ -7,6 +7,7 @@
   (`base` must match) and replaces the user's local version after
   confirmation.
 - Banned tools and the permit check apply as everywhere else.
+  *(Pending [Spike 4].)*
 - An imported file has not been through the interview ([](#sec:concepts)). Before its first
   real run the user sees the import preview and the validator's coverage
   report, and it needs a passing dry run on this laptop. *(Claude's call.)*

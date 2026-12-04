@@ -1,6 +1,7 @@
 ### Updates {#sec:updates}
 
 **Release contents** (GitHub Release of the public repo):
+*(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
 - `manifest.json`: release version, definitions version, minimum server
   version, the pinned Arena MCP version (`arena_mcp_version`), SHA-256 of
@@ -16,6 +17,8 @@ with a short timeout; failure is silent. The result is cached in
 tells Claude to open every conversation with it until the user updates.
 This is a reminder Claude relays, not a UI banner, and it repeats until the
 update is applied.
+*(Pending [Spike 5], deferred (developer's decision 2026-12-03);
+pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
 **Three things update, by three different paths.** A skill can't update
 anything: Desktop manages skills, and skill code runs off the laptop, so only
@@ -26,11 +29,13 @@ the MCP can change files on it.
   writes them to `shipped\`. No restart. Refuses a bundle whose
   `requires_server` is newer than the installed server and says to run the
   installer instead.
+  *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **Server code:** the notice tells the user to download the installer zip
   from the release, re-run the installer, and restart Claude Desktop. The
-  server never replaces its own code. *(Claude's call: Desktop is running
-  the code, and automatic code replacement from a GitHub account would
-  mean one compromised account runs code on every laptop.)*
+  server never replaces its own code.
+  *(Claude's call, pending [Spike 6], deferred (developer's decision 2026-12-03):
+  Desktop is running the code, and automatic code replacement from a GitHub
+  account would mean one compromised account runs code on every laptop.)*
 - **The plugin and its skills:** updated by the platform, not by anything
   we build. The Owner turns on automatic syncing for the marketplace; when
   the repo changes, the platform re-reads the manifest and replaces the
@@ -42,8 +47,10 @@ the MCP can change files on it.
   member who toggled the plugin off, the skill declares a `skill_version`
   and passes it to `list_workflows`; the server returns a `skill_outdated`
   notice when it's behind the minimum the server needs.
+  *(Pending [Spike 5], deferred (developer's decision 2026-12-03).)*
 
 **When a shipped workflow updates** (at apply time):
+*(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
 - The new version is written to `shipped\`. The version the user last
   acknowledged stays in `acknowledged\` until they acknowledge the new one,
