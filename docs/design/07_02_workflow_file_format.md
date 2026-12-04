@@ -41,6 +41,7 @@ steps:
   - id: identify-part
     sop_refs: []                      # explicit: no SOP behind this step
     write_tools: []
+    done_when: {inputs: [part-number, lot]}
     guidance: |
       Ask which part number and lot. Look it up; confirm the effective rev.
   - id: open-ncr
@@ -51,12 +52,21 @@ steps:
         clauses: [{id: "5.2", heading: "Change classification"}]
       - {practice: "FO verification record, 2026-08", evidence: "FILE-000123"}
     write_tools: [create_quality_process]
+    done_when: {writes: [create_quality_process], confirmations: [approve-ncr-title]}
     documents: [ncr-report]
     guidance: |
       ...
 changelog:
   - {version: 3, from_run: <run id>, summary: "..."}
 ```
+
+**`done_when`** lists what must be true before the run may leave a step, in
+up to four kinds of item: `inputs` (named values the step must have recorded),
+`confirmations` (user approvals the step requires), `writes` (Arena writes
+that must have been made, checked against the call log) and `arena_state` (a
+check code makes by reading Arena). The required sections of the step's
+documents count too, without being declared. The exact syntax is the
+builder's; what the items mean is in [](#sec:run). *(DECIDED, pending [Spike 4].)*
 
 Clause references carry the clause **number and heading text**, so a later
 SOP revision that renumbers clauses can be detected ([](#sec:sop-review)). *(Claude's
@@ -69,6 +79,10 @@ Rules enforced by the validator:
 - `sop_refs` is explicit on every step; `[]` is allowed. A step may cite a
   **practice** reference (rule learned from Arena records, not an SOP
   clause) with an evidence item or file.
+- `done_when` is explicit on every step; `[]` is allowed and means the step
+  advances on Claude's request alone. Every `writes` item names one of the
+  step's `write_tools`. Only a step marked `optional: true` can be skipped
+  ([](#sec:run)).
 - Read tools are allowed workflow-level (`read_tools`); write tools per
   step (`write_tools`).
 - At least one step has a write tool, and `outcome` names an Arena object

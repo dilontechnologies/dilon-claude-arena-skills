@@ -107,7 +107,9 @@ tool. Promotion evidence leans on `server` lines.
 | `sop_check` | server | SOP, validated_rev, effective_rev, outcome (current / newer / diverted) |
 | `notice_shown` | server | kind (change, update, skill_outdated, unreviewed), version |
 | `claim` | server | action (taken, released, takeover, stale), owner pid (pending [Spike 1]) |
-| `step` | claude | step_id, state (entered / completed), revisit |
+| `step` | server | step_id, state (entered / completed / returned), revisit |
+| `advance_refused` | server | step_id, the `done_when` items missing |
+| `confirmation` | claude | step_id, confirmation id, the user's words |
 | `input` | claude | step_id, input name, value (truncated) |
 | `correction` | claude | step_id, kind (rejected_value, changed_write, redone, reordered), text |
 | `corrections_confirmed` | user | which corrections were kept or dropped at `end_run` |

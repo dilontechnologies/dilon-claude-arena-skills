@@ -38,7 +38,8 @@ validates what it writes against it (`vendored_from: arena-mcp@<version>`).
 Fields:
 
 - `schema`: the version;
-- `allowed_tools`: the write tools permitted right now;
+- `allowed_tools`: the write tools permitted right now: only the current
+  step's `write_tools`, and none when the run has no current step ([](#sec:run));
 - `dry_run_only`: true when writes may only be previewed *(pending [Spike 4])*;
 - `environment`: the Arena environment writes must target;
 - `expires_at`: a UTC time after which the permit is void. The owner renews
