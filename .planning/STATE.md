@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Design documentation
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-12-04T15:07:42.536Z"
+stopped_at: Completed 01-03-PLAN.md
+last_updated: "2026-12-04T15:16:31.995Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 1 execution started
-state_head: d90e1b4182e097882f37b61d466469a96c7c2ab0
+state_head: 71031eac6f6127e53869c499396f7d5a982931b5
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-03)
 ## Current Position
 
 Phase: 1 (Design documentation) — EXECUTING
-Plan: 3 of 8
+Plan: 4 of 8
 Status: Ready to execute
 Last activity: 2026-12-04 — Phase 1 execution started
 
@@ -58,6 +58,7 @@ Progress: [░░░░░░░░░░] 0%
 |------|----------|-------|-------|
 | Phase 01 P01 | 2 min | 2 tasks | 2 files |
 | Phase 01 P02 | 8 min | 3 tasks | 13 files |
+| Phase 01 P03 | 6 min | 3 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Per-workflow design documents compile through a shared Invoke-DilonCompiler (input, output, working directory) rather than a copied build block — Keeps the main design build and workflow builds from drifting; a compiler failure names the input file
 - [Phase 01]: Restated spike-tested mechanisms (permit check, child-process Arena access, installer delivery) are tagged in every section where they appear
 - [Phase 01]: Goals and constraints are tagged only where they name a spike-tested mechanism; facts and answer-independent choices stay untagged
+- [Phase 01]: Restated spike-tested mechanisms (permit check, child-process Arena access, skill-delivered behavior, GitHub-release update path) are tagged wherever they appear, matching 01-02 — Phase 3 finds tagged text by searching for the tag, so a missed restatement is a missed revision
+- [Phase 01]: Design-B-only statements in 07_12 and 07_14 carry the deferred label for Spikes 5 and 6; a file that is one fenced block (07_07) takes no tag — Tags never go inside code; the deferred label keeps the 09_00 deferral visible at each decision
 
 ### Pending Todos
 
@@ -103,6 +106,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T15:07:42.507Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-12-04T15:16:31.962Z
+Stopped at: Completed 01-03-PLAN.md
 Resume file: None
