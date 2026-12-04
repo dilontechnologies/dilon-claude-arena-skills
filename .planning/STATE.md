@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Design documentation
 status: executing
-stopped_at: Completed 01-05-PLAN.md
-last_updated: "2026-12-04T17:55:10.042Z"
+stopped_at: Completed 01-06-PLAN.md
+last_updated: "2026-12-04T19:07:08.545Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 1 execution started
-state_head: 86ad995ab0fe58ee5127960efe23f88c74bd97a5
+state_head: fd3500958924f1d2db48236b0d4cfe3382816858
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 5
+  completed_plans: 6
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-03)
 ## Current Position
 
 Phase: 1 (Design documentation) — EXECUTING
-Plan: 6 of 8
+Plan: 7 of 8
 Status: Ready to execute
 Last activity: 2026-12-04 — Phase 1 execution started
 
@@ -61,6 +61,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P03 | 6 min | 3 tasks | 12 files |
 | Phase 01 P04 | 7 min | 2 tasks | 3 files |
 | Phase 01 P05 | 143 min | 2 tasks | 13 files |
+| Phase 01 P06 | 48 min | 3 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,8 @@ Recent decisions affecting current work:
 - [Phase 01]: compile.ps1 stops when a workflow document's docx path matches the main docx or another build output — Orchestrator security review (MEDIUM): a workflow file named like the main design document silently overwrote it; the guard compares full paths case-insensitively and names the file
 - [Phase 01]: All Arena secrets live in Windows Credential Manager, one entry per environment, issued per user by the Arena administrator (a third opt-in Arena MCP feature) — Credentials can modify Arena; a per-user entry keeps writes traceable and revocable. Residual risk (readable by any program running as that user) recorded in the risks section. Contradicts the PROJECT.md two-knob constraint: amend when built.
 - [Phase 01]: The installer always uses the bundled Python with an offline wheelhouse, and the old per-purpose skills are archived to archive/ as the second migration step — One interpreter and one package set on every laptop; the developer is the only current user of the old skills, so archiving early costs nothing and avoids two competing skills.
+- [Phase 01]: Step progression is a code decision: advance_step checks the step done_when and moves the pointer and replaces the permit in one call, with no override except optional steps — Claude cannot be trusted to report its own progress; per-step permits only help if Claude cannot move the step pointer. Adds done_when and optional to the workflow file.
+- [Phase 01]: Submissions are approved in the conversation and then sent automatically through Outlook as the user, to the developer address only, once, with the zip SHA-256 in the body — Removes the manual send click at the developer request; the fixed recipient and single send limit a wrongly triggered send, and a risk entry records that Claude could send without approval.
 
 ### Pending Todos
 
@@ -112,6 +115,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T17:55:10.009Z
-Stopped at: Completed 01-05-PLAN.md
+Last session: 2026-12-04T19:07:08.505Z
+Stopped at: Completed 01-06-PLAN.md
 Resume file: None
