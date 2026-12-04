@@ -1,8 +1,9 @@
-### Decided, Pending Spike 5: Skills Delivered by the Plugin {#sec:decided-pending-spike-5}
+### Decided, Pending [Spike 5]: Skills Delivered by the Plugin {#sec:decided-pending-spike-5}
 
-The skills are described in [](#sec:entry-points). They
+The skills are described in [](#sec:entry-points).
+*(Pending [Spike 5], deferred (developer's decision 2026-12-03).)* They
 replace MCP `instructions` as the primary entry point, since Desktop may not
-honor `instructions` (spike 1). The skill does **not** carry workflow
+honor `instructions` ([Spike 1]). The skill does **not** carry workflow
 definitions, so the public-repo exposure of shipped definitions ([](#sec:risks)) is
 **still open**: moving definitions into the plugin would split the source
 of truth between the plugin (off the laptop) and the MCP's local files, and

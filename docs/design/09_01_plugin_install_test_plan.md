@@ -1,6 +1,6 @@
 ### Test Plan: Install the MCP Servers With the Plugin (Deferred) {#sec:plugin-install-test-plan}
 
-*Deferred with spike 6: the design stays on Design B until this is run.*
+*[Spike 6], deferred (developer's decision 2026-12-03): the design stays on Design B until this is run.*
 
 **Why:** if the plugin can carry the servers, server code and shipped
 definitions update through the plugin sync, the installer shrinks to a
