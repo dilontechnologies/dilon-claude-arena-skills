@@ -21,8 +21,8 @@ Where each of the three flows is already described and what is missing to follow
 | Flow | Already in the design (file:line) | Gap | Proposed section | Status |
 |---|---|---|---|---|
 | Run | 07_06:1-21 (the seven steps), 07_06:23-38 (claims; no claim, no writes), 07_06:40-73 (environment, dry run, corrections), 07_06:75-107 (states, outcome check, unattended finish), 07_01:30-93 (permit contract, write permit, call log), 07_03:26-66 (document handler writes through a child Arena MCP) | **Large.** The steps are listed but not walked hop by hop. Not said: what the skill does at conversation start and when it is missing (1.1); whether the permit's `allowed_tools` covers the whole run or only the current step, and when it changes (1.3); what Claude and the user see when a write is refused or Arena returns an error, and how a failed step resumes (1.4, 1.5); what `end_run` does to the permit; two Arena MCP processes exist (07_03:52) but the figure draws one path. The dry-run question at 07_06:56-66 is still marked OPEN | 07_06_run.md | added |
-| Submission | 07_11:18-38 (when offered, zip contents, Outlook draft, `mailto:` fallback), 07_04:34 (`outbox\`), 07_04:44-45 (unsent runs are kept), 10_00:40 (logs contain Arena content) | **Medium.** Not said: when a submission counts as *sent*, so that pruning and gates can treat its runs; the zip's size against attachment limits; what happens if the user never sends it; how the developer opens and reviews a received zip (07_11:40 starts at the merge). Spike 8 (how the developer is notified) is open | 07_11_gates_and_submission.md | open |
-| Release | 07_11:40-46 (the developer's steps), 07_12:3 and 07_12:12 (release contents; producing a release), 07_12:56 (update check), 07_12:67 (the three update paths), 07_12:97 (apply-time rules), 07_12:125 (change notice) | **Small** after plan 01-05. Not said: whether `apply_update` is all-or-nothing when interrupted or the network drops; how GitHub's unauthenticated rate limit is handled; how the developer merges a submission into `shipped\` and checks it before cutting the release | 07_12_updates.md | open |
+| Submission | 07_11:18-38 (when offered, zip contents, Outlook draft, `mailto:` fallback), 07_04:34 (`outbox\`), 07_04:44-45 (unsent runs are kept), 10_00:40 (logs contain Arena content) | **Medium.** Not said: when a submission counts as *sent*, so that pruning and gates can treat its runs; the zip's size against attachment limits; what happens if the user never sends it; how the developer opens and reviews a received zip (07_11:40 starts at the merge). Spike 8 (how the developer is notified) is open | 07_11_gates_and_submission.md | added |
+| Release | 07_11:40-46 (the developer's steps), 07_12:3 and 07_12:12 (release contents; producing a release), 07_12:56 (update check), 07_12:67 (the three update paths), 07_12:97 (apply-time rules), 07_12:125 (change notice) | **Small** after plan 01-05. Not said: whether `apply_update` is all-or-nothing when interrupted or the network drops; how GitHub's unauthenticated rate limit is handled; how the developer merges a submission into `shipped\` and checks it before cutting the release | 07_12_updates.md | added |
 
 ## Sessions
 
@@ -60,6 +60,18 @@ Verdict: approved
 Named by: developer (accepted the data-flow coverage map's first flow)
 Placed in: docs/design/07_06_run.md, docs/design/07_02_workflow_file_format.md, docs/design/07_01_how_pieces_fit.md, docs/design/07_04_storage_and_run_record.md
 Commit: b481d4b
+Verdict: approved
+
+### 2026-12-04 Submission flow
+Named by: developer (accepted the data-flow coverage map's remaining flow)
+Placed in: docs/design/07_11_gates_and_submission.md, docs/design/07_05_entry_points.md, docs/design/07_14_what_ships.md, docs/design/07_04_storage_and_run_record.md, docs/design/07_16_testing.md, docs/design/09_02_decisions_and_open_facts.md, docs/design/10_00_risks.md
+Commit: 331805f
+Verdict: approved
+
+### 2026-12-04 Release flow
+Named by: developer (accepted the data-flow coverage map's remaining flow)
+Placed in: docs/design/07_12_updates.md, docs/design/07_11_gates_and_submission.md
+Commit: 331805f
 Verdict: approved
 
 ## Completeness aid: v1 requirements without a design section (D-03)
