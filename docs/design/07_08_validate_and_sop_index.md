@@ -11,7 +11,7 @@ submission and release.
    informational note only.
 #. **Coverage report:** every in-scope clause against the steps that cover
    it, uncovered clauses, and steps with no SOP basis. Deterministic output;
-   included in every submission ([](#sec:gates-submission)).
+   included in every submission ([](#sec:gates-submission)). *(Pending [Spike 2].)*
 
 #### SOP Index {#sec:sop-index}
 
@@ -25,7 +25,8 @@ built by the `arena-workflows` MCP from Arena through the Arena MCP ([](#sec:doc
 The skill's instructions tell Claude to consult it. It is a cache and an
 accelerator, **never the source of truth**: `validate_workflow` and SOP
 review still read Arena live ([](#sec:validate-workflow), [](#sec:sop-review)), so a stale index can delay a
-warning but can't make a workflow pass. *(Claude's call.)*
+warning but can't make a workflow pass.
+*(Claude's call, pending [Spike 5], deferred (developer's decision 2026-12-03).)*
 
 **Contents, per SOP:** item number, title, item GUID, the effective revision
 (revision and effective date), the working revision if there is one, the
@@ -63,6 +64,7 @@ Whenever the index is shown or used it states how old it is.
   an SOP review: ..."), which the skill tells Claude to relay at the start
   of the conversation, like the update notice. Users hear about a change
   before a run diverts, not during it.
+  *(Pending [Spike 5], deferred (developer's decision 2026-12-03).)*
 - **Developer-side report.** The same scan, run in Claude Code over the
   shipped workflows only, tells the developer which shipped workflows are
   behind a changed SOP, so a reconciled version can be released before each

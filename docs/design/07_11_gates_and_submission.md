@@ -35,7 +35,7 @@ is then labeled "below threshold." Nothing is sent without the user.
 **Sending.** The draft is created through Outlook COM, **displayed, not
 sent**, so the user reviews exactly what leaves the laptop. Classic Outlook
 only (new Outlook has no COM). Fallback: a `mailto:` link with a short body
-and the path to the saved zip to attach by hand.
+and the path to the saved zip to attach by hand. *(Pending [Spike 3].)*
 
 **Release (developer).** The developer reviews the submission, merges it
 with any others for the same workflow, gets Quality's approval by email,
