@@ -24,7 +24,7 @@ bump versions, cut the GitHub release.
 **Behavior layer: skills delivered by a plugin.** This repo is already a
 plugin marketplace (`.claude-plugin/marketplace.json`, plugin
 `dilon-arena-skills`). The plugin keeps that role but carries the new
-behavior skill(s) instead of the per-document skills. The org Owner adds
+behavior skill instead of the per-document skills. The org Owner adds
 this repo as an organization marketplace with the plugin set to
 **Required**, and members receive it and its updates through the platform's
 own sync ([](#sec:updates)). The `arena-workflows` server's `instructions` stay as a
@@ -37,6 +37,31 @@ define and refine a workflow, how to relay `update_notice` and
 definitions and no per-workflow content**; those live in the MCP's local
 files ([](#sec:storage-layout)). Don't rely on plugin hooks or sub-agents: they run only in
 Cowork, not in Chat.
+
+**The behavior skill: one skill, its version, its limits, its check.**
+*(Pending [Spike 5], deferred (developer's decision 2026-12-03).)*
+
+- **One skill.** The plugin carries exactly one behavior skill,
+  `dilon-arena-workflows`. A long skill is split into reference files inside
+  its own folder, loaded only when needed, not into extra skills: each
+  skill's description decides when Claude loads it, so several would compete
+  for the same request, and the text specific to one entry point already
+  lives in the MCP prompts above. *(DECIDED.)*
+- **`skill_version`.** A whole number, bumped only when the skill must
+  change because the server changed (a tool renamed, a notice added). It is
+  separate from the plugin version, which still bumps every release
+  ([](#sec:updates)). The server holds the minimum it needs, and
+  `list_workflows` compares against it. *(DECIDED.)*
+- **An outdated skill is a notice, not a block.** When `list_workflows`
+  returns `skill_outdated`, Claude tells the user to refresh the plugin in
+  Claude Desktop and to tell the developer if it persists. The server keeps
+  working. The rules that matter, the claim and the permit file
+  ([](#sec:how-pieces-fit)), are enforced by the server, so a stale skill can
+  make a conversation clumsier but cannot make a write unsafe. *(DECIDED.)*
+- **How the skill is checked.** By a separate on-demand harness: a real
+  Claude run against scripted scenarios, which costs API budget. The
+  developer runs it before any release that changes the skill. It is not
+  part of CI or the `pytest` suite ([](#sec:testing)). *(DECIDED.)*
 
 #### Download Documents (Utility Command) {#sec:download-documents}
 
