@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Design documentation
 status: executing
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-12-04T15:16:31.995Z"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-12-04T15:27:00.436Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 1 execution started
-state_head: 71031eac6f6127e53869c499396f7d5a982931b5
+state_head: 3c32e58eb6ef35f8564622bcf8d941f96de81937
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 3
+  completed_plans: 4
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-03)
 ## Current Position
 
 Phase: 1 (Design documentation) — EXECUTING
-Plan: 4 of 8
+Plan: 5 of 8
 Status: Ready to execute
 Last activity: 2026-12-04 — Phase 1 execution started
 
@@ -59,6 +59,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P01 | 2 min | 2 tasks | 2 files |
 | Phase 01 P02 | 8 min | 3 tasks | 13 files |
 | Phase 01 P03 | 6 min | 3 tasks | 12 files |
+| Phase 01 P04 | 7 min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Goals and constraints are tagged only where they name a spike-tested mechanism; facts and answer-independent choices stay untagged
 - [Phase 01]: Restated spike-tested mechanisms (permit check, child-process Arena access, skill-delivered behavior, GitHub-release update path) are tagged wherever they appear, matching 01-02 — Phase 3 finds tagged text by searching for the tag, so a missed restatement is a missed revision
 - [Phase 01]: Design-B-only statements in 07_12 and 07_14 carry the deferred label for Spikes 5 and 6; a file that is one fenced block (07_07) takes no tag — Tags never go inside code; the deferred label keeps the 09_00 deferral visible at each decision
+- [Phase 01]: A missing draw.io fails the compile.ps1 build instead of skipping the diagram export — diagrams/png/ is gitignored, so a fresh checkout has no PNG, and a skip on a machine with an old PNG would silently build a docx with a stale diagram
+- [Phase 01]: compile.ps1 stops when a workflow document's docx path matches the main docx or another build output — Orchestrator security review (MEDIUM): a workflow file named like the main design document silently overwrote it; the guard compares full paths case-insensitively and names the file
 
 ### Pending Todos
 
@@ -106,6 +109,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T15:16:31.962Z
-Stopped at: Completed 01-03-PLAN.md
+Last session: 2026-12-04T15:27:00.404Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None
