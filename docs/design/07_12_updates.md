@@ -9,6 +9,45 @@
 - A definitions bundle (the shipped workflows).
 - A full installer zip (both servers, compiler, installer).
 
+**Producing a release (developer).** All of it is pending [Spike 6], deferred (developer's decision 2026-12-03):
+CI produces the release contents above; nothing in them is built by hand.
+
+- **Built in CI.** The release workflow runs on a Windows runner and builds
+  the `setup.exe` ([](#sec:what-ships)), `manifest.json`, the hashes and the
+  definitions bundle, and attaches them to the GitHub Release. The "full
+  installer zip" above is that `setup.exe`. The developer's laptop builds
+  nothing and holds no release secrets. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Gates before it publishes.** The three checks that exist today (the tag
+  is free, `plugin.json` equals `VERSION.txt`, the tests pass), plus four
+  more: every shipped workflow passes `validate_workflow`; no shipped
+  workflow has a `requires_server` newer than this release's server version;
+  every built file matches its hash in `manifest.json`; and the bundled
+  Python installer and `pandoc.exe` match pinned SHA-256 values. CI does not
+  run the installer. Before sending a release, the developer runs it on a
+  clean laptop or virtual machine. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Versions in `manifest.json`.** CI generates the file; nobody edits it. The
+  release version is `VERSION.txt`. The definitions version is a number the
+  developer bumps whenever `shipped\` changes, and CI fails the build if
+  `shipped\` changed and the number did not, as the version-sync check does
+  for the plugin. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **The pinned Arena MCP.** CI fetches the exact wheel named by
+  `arena_mcp_version` and puts it inside `setup.exe`, so a laptop never
+  contacts that repository. If that repository is private, CI needs an access
+  token for it. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Testing a release.** Run the release workflow by hand with *pre-release*
+  ticked (tag `v<version>-pr-<sha>`). The update check below asks for the
+  latest release, which ignores pre-releases, so no user gets a notice.
+  *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **Withdrawing a bad release.** Convert it to a pre-release, or delete it,
+  so the latest release falls back to the previous one, then publish a fixed
+  release with a higher version. A tag is never reused. A laptop that already
+  updated re-runs the installer from the fixed release; nothing downgrades a
+  laptop automatically. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+- **What triggers it.** A merge to `master` publishes, as today. The
+  `release` pull-request template gains a checkbox, "Quality's approval was
+  received (kept privately)". CI cannot check an email, so the checkbox is the
+  record that the developer did. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+
 **Check.** When the `arena-workflows` server starts, it asks GitHub's
 unauthenticated releases API for the latest release, in a background thread
 with a short timeout; failure is silent. The result is cached in
