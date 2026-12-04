@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-04T20:12:55.520Z",
+  "phase": "01",
+  "phase_name": "Design documentation",
+  "phase_dir": ".planning/phases/01-design-documentation",
+  "plan": 7,
+  "task": 2,
+  "total_tasks": 2,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": 1, "name": "01-07 Task 1: gap list as an aid, then the first developer-named subject", "status": "done", "commit": "888c182"},
+    {"id": 2, "name": "01-07 Task 2: further developer-named subjects (test harness first)", "status": "in_progress", "progress": "Interview asked (Q88 to Q93), no answers recorded, nothing drafted"}
+  ],
+  "remaining_tasks": [
+    {"id": 3, "name": "01-07 close-out: SUMMARY, state, roadmap, commit", "status": "not_started"},
+    {"id": 4, "name": "01-08: review packet and the developer's explicit approval", "status": "not_started"}
+  ],
+  "blockers": [
+    {"description": "pytest suite errors: respx_mock fixture not found (respx not installed in the active Python); no Python changed in Phase 1", "type": "technical", "workaround": "Developer decides whether to install respx; nothing was installed"}
+  ],
+  "async_jobs": [],
+  "human_actions_pending": [
+    {"action": "Answer the six harness questions Q88 to Q93 (stored in .continue-here.md)", "context": "01-07 Task 2 test harness session", "blocking": true},
+    {"action": "Decide whether to update the ten v1 requirements whose text the design has changed, and amend the PROJECT.md two-opt-in-features constraint", "context": "Listed in 01-DESIGN-SESSIONS.md and the 01-05 and 01-06 SUMMARYs", "blocking": false}
+  ],
+  "decisions": [
+    {"decision": "All Arena secrets in Windows Credential Manager, per user, a third opt-in Arena MCP feature", "rationale": "Credentials can modify Arena; per-user entries are traceable and revocable", "phase": "01"},
+    {"decision": "Step progression is a code decision (advance_step, done_when)", "rationale": "Per-step permits only help if Claude cannot move the step pointer", "phase": "01"},
+    {"decision": "Submissions approved in the conversation and sent automatically through Outlook as the user", "rationale": "Developer request; fixed recipient and single send limit a wrongly triggered send", "phase": "01"}
+  ],
+  "uncommitted_files": [" M CLAUDE.md", "?? .planning/state.json"],
+  "next_action": "Run /gsd-execute-phase 1 --interactive; at plan 01-07 Task 2 re-ask Q88 to Q93 from .continue-here.md, then follow the Session procedure for the test harness",
+  "context_notes": "Plans 01-01 to 01-06 are done and tracked (6 of 8). The two uncommitted files are the developer's pre-existing changes and must never be staged. Plans from 01-05 on must run inline with the developer present."
+}
