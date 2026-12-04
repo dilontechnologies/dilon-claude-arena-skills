@@ -23,7 +23,12 @@ tests for real logic, none for wording or layout.
   naming, sanitizing and size cap; SOP index refresh and drift scan; the
   submission zip (never contains `documents\`); start-up voiding of a permit
   that matches no live claim; the log size cap dropping the oldest records
-  first.
+  first; the submission size check; the send tool's limits (fixed recipient,
+  one send per zip, a `submitted` event); the five-day connection warning;
+  and the all-or-nothing swap of `shipped\`.
+- **Developer intake tool (Phase 12):** hash verification and mismatch
+  flagging, duplicate detection, and extraction against crafted zips that try
+  to write outside the target folder. *(Pending [Spike 8].)*
 - **Release tooling (in this repo):** manifest generation, the hash checks,
   the definitions-version guard and the `requires_server` check, run against
   fixture release trees. The `setup.exe` itself is not tested automatically;

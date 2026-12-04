@@ -45,5 +45,6 @@ the change notice ([](#sec:updates)) needs local state a skill can't read.
   are needed; [](#sec:what-ships)).
 - Whether Windows Credential Manager is available and unrestricted in each
   user's Windows profile on work laptops.
+- The attachment size limit on Dilon's mail, for the submission zip.
 - Classic Outlook (COM) or new Outlook on users' laptops.
 - Whether laptops can reach `api.github.com` and GitHub release downloads.

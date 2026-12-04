@@ -60,7 +60,11 @@ with a short timeout; failure is silent. The result is cached in
 `update_notice` whenever the cache shows a newer release, and the skill
 tells Claude to open every conversation with it until the user updates.
 This is a reminder Claude relays, not a UI banner, and it repeats until the
-update is applied.
+update is applied. The server also keeps the time of the last *successful*
+check. If more than 5 days pass without one, `list_workflows` returns a
+`connection_notice` that Claude relays the same way; it says only that updates
+could not be checked, and it blocks nothing. A new install counts its install
+date as the last success. *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 *(Pending [Spike 5], deferred (developer's decision 2026-12-03);
 pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 
@@ -72,8 +76,13 @@ the MCP can change files on it.
   bundle, verifies it against `manifest.json`, validates every workflow, and
   writes them to `shipped\`. No restart. Refuses a bundle whose
   `requires_server` is newer than the installed server and says to run the
-  installer instead.
-  *(Pending [Spike 6], deferred (developer's decision 2026-12-03).)*
+  installer instead. The apply is all-or-nothing: it downloads to a temporary
+  folder, verifies every hash, validates every workflow, and only then swaps
+  `shipped\` as a whole. A failure before the swap leaves the old `shipped\`
+  untouched and says why, and an apply that cannot reach GitHub fails with
+  "try again later" and changes nothing. GitHub allows about 60 unauthenticated
+  requests an hour from one address, far more than a daily check uses.
+  *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **Server code:** the notice tells the user to get the new `setup.exe` from
   the developer or download it from the release, re-run the installer, and
   restart Claude Desktop. The

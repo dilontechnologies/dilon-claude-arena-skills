@@ -32,7 +32,7 @@ Everything is local. There is no shared store.
         arena-writes.<pid>.jsonl             one line per Arena write attempt (each Arena MCP process)
         documents\<document-id>\             files the run compiles; local only, never submitted
     outbox\<id>-r<rev>.zip                   built submissions
-    update-cache.json                        last release check
+    update-cache.json                        last release check, and the time of the last success
     downloads.jsonl                          one line per document downloaded (§7.5.1)
     sop-index.json                           SOP metadata cache, refreshed from Arena (§7.8.1)
     logs\install.log, server.<pid>.log       the installer's log and one server log per process,
@@ -115,6 +115,7 @@ tool. Promotion evidence leans on `server` lines.
 | `corrections_confirmed` | user | which corrections were kept or dropped at `end_run` |
 | `document` | server | document id, action (compiled, uploaded, attached, verified), item number, file name, revision |
 | `dry_run_result` | user | passed, writes listed, user confirmed |
+| `submitted` | server | zip name, SHA-256, recipient (the developer address), runs included |
 | `status` | server | from, to, reason |
 | `outcome_check` | server | object ref, state seen, matched, trigger (end_run / resume / startup) |
 | `learned_trigger` | user | phrase, approved |

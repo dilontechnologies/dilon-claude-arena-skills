@@ -37,8 +37,14 @@
   the developer + Quality review are the real control.
 - **Any change resets gates.** A workflow refined often may never reach the
   threshold; the user can send below threshold.
-- **Logs in submissions contain Arena content.** The user sees the draft
-  before sending, and it goes to the developer inside Dilon's tenant.
+- **Logs in submissions contain Arena content.** The user approves the draft
+  before it is sent, and it goes to the developer inside Dilon's tenant.
+- **Sending is automatic once the user approves.** The Outlook click is gone,
+  and code cannot hear the user, so Claude could call the send without the
+  user's approval. The recipient is fixed to the developer address, only the
+  zip just built can be sent, and only once, so the worst case is a submission
+  the user had not approved arriving inside Dilon's tenant
+  ([](#sec:gates-submission)). *(Pending [Spike 3].)*
 - **Producer definitions for the ECO workflow are new territory.** Until
   most documents are produced by workflows, ECO releases mostly take the
   fallback and ask the user for category and associations.

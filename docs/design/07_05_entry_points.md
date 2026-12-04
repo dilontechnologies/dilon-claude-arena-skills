@@ -12,7 +12,7 @@ picker (served by the `arena-workflows` MCP) *(Pending [Spike 1].)*:
 | **Validate** | Syntax + SOP currency check on demand ([Validate Workflow](#sec:validate-workflow)). |
 | **Export** | Writes one standalone validated file to send by email or Teams. |
 | **Import** | Validates a received file, shows a preview, saves it as `local` ([Import Safety](#sec:import-safety)). |
-| **Send to developer** | Builds a submission and opens the email draft ([Gates and Submission](#sec:gates-submission); pending [Spike 3]). |
+| **Send to developer** | Builds a submission, shows the draft for the user's approval and sends it ([Gates and Submission](#sec:gates-submission); pending [Spike 3]). |
 | **Update** | Applies a pending definition update ([Updates](#sec:updates)). |
 | **Download documents** | Fetches documents from Arena into the user's Downloads folder ([Download Documents (Utility Command)](#sec:download-documents)). A utility command, not a workflow. |
 | **Search items** | Finds items in Arena and shows a compact list ([Search Items (Utility Command)](#sec:search-items)). A utility command, not a workflow. |
