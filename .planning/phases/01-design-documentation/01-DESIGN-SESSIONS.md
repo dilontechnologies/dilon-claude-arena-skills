@@ -74,6 +74,12 @@ Placed in: docs/design/07_12_updates.md, docs/design/07_11_gates_and_submission.
 Commit: 331805f
 Verdict: approved
 
+### 2026-12-04 Diagram placement
+Named by: developer (answered the two placement questions)
+Placed in: docs/design/07_01_how_pieces_fit.md (no change to the file)
+Commit: none, no file changed
+Verdict: the figure stays in 07_01 under How the Pieces Fit; the fenced text sketch stays beside it
+
 ## Completeness aid: v1 requirements without a design section (D-03)
 
 Filled in by plan 01-07.
