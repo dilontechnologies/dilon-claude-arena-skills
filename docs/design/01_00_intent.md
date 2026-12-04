@@ -22,13 +22,14 @@ This revision:
   workflow; when it passes its gates the user sends the developer an email
   (draft opened in Outlook) with the workflow and its run logs; the
   developer merges it and cuts a release on GitHub; users update from the
-  release.
+  release. *(Pending [Spike 3].)*
 - **Splits** the work across **two local MCP servers**: the existing Arena
   MCP (talks to Arena only, plus two generic opt-in additions: a write-permit
   check and a write audit trail) and a new
   `arena-workflows` MCP (everything about workflows, runs and files).
+  *(Pending [Spike 4].)*
 - **Makes runs claimable**, so a conversation can resume a run and the Arena
-  MCP can tell whether a write is permitted.
+  MCP can tell whether a write is permitted. *(Pending [Spike 4].)*
 
 ### What This Design Is For {#sec:intent-statement}
 

@@ -10,7 +10,7 @@
 - Promotion to a default is driven by measured evidence plus developer and
   Quality review.
 - On a standard install (permit check on), Arena writes only happen inside
-  a claimed run, within the workflow's declared tools.
+  a claimed run, within the workflow's declared tools. *(Pending [Spike 4].)*
 
 ### Non-Goals {#sec:non-goals}
 

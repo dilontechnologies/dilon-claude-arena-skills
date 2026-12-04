@@ -10,5 +10,5 @@
   2026-11-25); its effective revision carries a pdf (primary) and a docx.
 - The Arena MCP stays a REST integration with no Dilon policy. It gets two
   generic opt-in knobs (a write-permit check and a write audit trail, [](#sec:how-pieces-fit)),
-  not workflow knowledge.
+  not workflow knowledge. *(Pending [Spike 4].)*
 - Tests use `pytest` + `respx` with no live Arena access (existing suite).

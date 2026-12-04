@@ -14,7 +14,7 @@
     production Arena once it has been through **the interview**: Define's
     plain-words review and a passing dry run (for an imported file, the
     import preview, the coverage report and a passing dry run on this
-    laptop). *(DECIDED by the developer; the imported-file condition is
+    laptop). *(DECIDED by the developer, pending [Spike 4]; the imported-file condition is
     Claude's call.)*
 - **Working version** — each user has at most **one** version of a workflow
   in use: the shipped version, or their single local version (which, if it
@@ -27,7 +27,7 @@
 - **Gates** — local thresholds that tell the user a workflow is ready to
   send to the developer ([](#sec:gates-submission)).
 - **Submission** — an email draft carrying the workflow, its metrics and its
-  run logs to the developer.
+  run logs to the developer. *(Pending [Spike 3].)*
 
 ### What a Workflow Is, and Isn't {#sec:workflow-scope}
 
