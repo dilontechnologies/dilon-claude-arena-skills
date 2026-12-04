@@ -171,9 +171,11 @@ cross-check at `end_run`.
    `run.json` (`in_progress`); append `run_started`, `validation`,
    `sop_check` and any `notice_shown`; write the claim file and the permit file (with `log_dir` and `context`);
    append `claim`.
-#. **Each step:** `log_step` appends `step`, `input` and `correction` events,
-   then updates `run.json` (`current_step`), the claim's step and
-   heartbeat, and renews the permit (`expires_at`).
+#. **Each step:** `advance_step` appends the `step` event (or
+   `advance_refused`), updates `run.json` (`current_step`) and the claim's
+   step, and replaces the permit. `log_step` appends `input`, `correction`
+   and `confirmation` events. Either call from the owner renews the claim's
+   heartbeat and the permit's `expires_at`.
 #. **Arena writes:** the Arena MCP appends to its `arena-writes` file; the
    document handler appends `document` events and writes `documents\`.
 #. **`pause_run`:** `status` event, `run.json` -> `waiting`, claim released.

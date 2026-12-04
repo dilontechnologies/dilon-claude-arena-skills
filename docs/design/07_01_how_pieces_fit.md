@@ -133,12 +133,13 @@ not shared code.
 
 **`arena-workflows` at start-up, and its own log.**
 
-- **Start-up.** It answers Claude Desktop at once and does the rest on
-  demand. The update check runs in a background thread ([](#sec:updates)). The
+- **Start-up.** It answers Claude Desktop at once, and its start-up work runs
+  in the background after that: the update check ([](#sec:updates)), the SOP
+  index refresh when the index is older than 24 hours ([](#sec:sop-index)),
+  and the outcome and abandonment checks of open runs ([](#sec:run)). The
   child Arena MCP starts on first need and restarts at `start_run`
   ([](#sec:document-interaction)); a version or tool-list mismatch in the
-  child is reported at first use, never at start-up. The SOP index is never
-  refreshed at start-up, only on demand or when stale. No permit file is
+  child is reported at first use, never at start-up. No permit file is
   written until a claim exists. *(DECIDED, pending [Spike 7]; the update check is pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **A leftover permit.** At start-up, and again whenever a claim is taken
   over, the server voids any permit file that does not match a live claim it
