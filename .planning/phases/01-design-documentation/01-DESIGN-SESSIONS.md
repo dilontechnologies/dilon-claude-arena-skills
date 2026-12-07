@@ -92,6 +92,12 @@ Placed in: docs/design/07_01_how_pieces_fit.md, docs/design/07_04_storage_and_ru
 Commit: 888c182
 Verdict: approved
 
+### 2026-12-07 Test harness and health check
+Named by: developer
+Placed in: docs/design/07_16_testing.md, docs/design/07_05_entry_points.md, docs/design/07_14_what_ships.md
+Commit: df06949
+Verdict: approved
+
 ## Completeness aid: v1 requirements without a design section (D-03)
 
 Checked 97 v1 requirements on 2026-12-04; 16 have no design section.
