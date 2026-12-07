@@ -20,10 +20,10 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-03)
+See: .planning/PROJECT.md (updated 2026-12-07)
 
 **Core value:** A non-developer at Dilon can run an Arena change process from Claude Desktop with writes controlled and traceable to the SOP, without the developer present.
-**Current focus:** Phase 1 — Design documentation
+**Current focus:** Phase 2 — Development environment
 
 ## Current Position
 
@@ -103,8 +103,10 @@ None yet.
 - [Phase 3]: Spikes 5 and 6 need the Claude org Owner to add a test marketplace (outside this repo).
 - [Phase 3]: Ask Quality whether this tooling counts as quality-system software (ISO 13485 4.1.6, 21 CFR 820.70(i)); a yes adds validation deliverables to Phase 9.
 - [Phase 5]: Dry-run placeholder design for dependent writes is open; Spike 4 informs it in Phase 3.
-- [Phase 6]: No Arena sandbox is available, so the first real ECO writes go to production under the permit check.
-- [Phase 8]: Harness likely drives Claude through the API or Claude Code, so a pass is not evidence about Desktop until Spike 1 reports; free-text field rule is open.
+- [Phase 6]: Users have no Arena sandbox, so the first real ECO writes go to production under the permit check. The developer does have a sandbox (Phase 1 session); whether Phase 6 can use it is open.
+- [Phase 8]: The harness has an automated API tier and a by-hand Desktop tier (Phase 1 design); the API tier is not evidence about Desktop. The free-text rule is decided in the design (mixed per field).
+- [Phase 2]: The pytest suite errors in the active Python (`respx` not installed). No Python changed in Phase 1; the developer decides whether to install it, and ENV-01 and ENV-02 need it.
+- [Phase 2]: The developer wants a behavior-recording step (list Arena behaviors, run them in the sandbox, record, build the stub from the recordings) ahead of the stub. ENV-03 is in Phase 2 today; the roadmap change is in the carry-forward items in `01-DESIGN-SESSIONS.md`, along with the requirement changes. Apply them before Phase 2 is planned.
 - [Phase 8, 12]: Assumption to confirm: an Anthropic API key and budget exist for the harness and for verification.
 - [Phase 9]: gitleaks must be clean before the first workflow release (ENV-04 in Phase 2).
 - [Phase 12]: Submission-verification trigger is decided after the spikes.
