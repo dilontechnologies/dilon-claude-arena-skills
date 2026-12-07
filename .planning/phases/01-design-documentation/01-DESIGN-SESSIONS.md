@@ -98,6 +98,12 @@ Placed in: docs/design/07_16_testing.md, docs/design/07_05_entry_points.md, docs
 Commit: df06949
 Verdict: approved
 
+### 2026-12-07 Verification, release and new workflows
+Named by: developer
+Placed in: docs/design/07_11_gates_and_submission.md, 07_02_workflow_file_format.md, 07_12_updates.md, 07_13_import_safety.md, 07_16_testing.md, 07_05_entry_points.md, 08_00_left_to_builder.md
+Commit: e356a97
+Verdict: approved
+
 ## Completeness aid: v1 requirements without a design section (D-03)
 
 Checked 97 v1 requirements on 2026-12-04; 16 have no design section.
@@ -142,6 +148,28 @@ A requirement counts as covered when some section explains how it works; a passi
 - `07_01` says the server "does the rest on demand" at start-up; `07_06` runs outcome and abandonment checks "at server startup".
 - `07_04` still says `log_step` appends `step` events; `advance_step` now does.
 - The harness trigger differs between `07_05` and TST-05.
+
+## Carry-forward items for the review packet (collected during 01-07)
+
+Not edited in this plan; for 01-08 to put in front of the developer.
+
+Requirements and roadmap:
+- `PROJECT.md` says the Arena MCP gains only two generic opt-in features; the credential store makes three.
+- `VER-05` no longer holds as written: code now sets `viable`. `VER-02` and `VER-04` need rewording. There are no requirements yet for the workflow `uuid`, the status flow, the reminders, the Quality touchpoints or the health check.
+- `TST-05` has a broader trigger in the design, and `TST-06` now has two checks. `ENG-09` has no requirement for `advance_step`, `go_back` or `done_when`.
+- The ten requirements whose text the design has changed (list above) still need a decision.
+- Roadmap: the developer wants a phase (or the first part of Phase 2) that lists the Arena behaviors to replicate, runs them in the developer's sandbox, records the results, and builds the stub from the recordings. `ENV-03` currently sits in Phase 2 ahead of any recording. Phase 12 grows by the status flow, the merge and the reminders. The `uuid` touches the phase that builds the file format. Phase 8 does not mention the Desktop tier or the health check.
+- Spikes 4 and 7 could use the developer's sandbox instead of production reads.
+
+Design items:
+- Names invented by the assistant: `advance_step`, `go_back`, `send_submission`, `connection_notice`, `submitted`, `health_check`, `viable`, `needs attention`, `accepted`; the `done_when` YAML syntax is only an example.
+- The GitHub rate-limit figure in `07_12` ("about 60 requests an hour") is unverified.
+- The pandoc GPL licence notice is an open item (`07_14`, `10_00`).
+- Spike 8 (how the developer's inbox is read) also blocks the intake tool and the push notification.
+- The installer script name `Install-ArenaMCP.ps1` no longer fits an installer for two servers.
+- The overview diagram does not show verification, Quality's consultation or the `in progress` step.
+- An API key and budget for the harness and the draft step are still an unconfirmed assumption.
+- Still thin in the gap list: `USR-07` (Export), `ENV-04` (secrets scanner), `ENV-01`, `ENV-02`, `ECO-01`, `ECO-02`.
 
 ## Review packet
 
