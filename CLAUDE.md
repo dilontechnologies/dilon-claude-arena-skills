@@ -186,6 +186,17 @@ server is a copy, not a frozen artifact. When adding a new skill, extend
 the write-tool tier with that skill's tools; the read-tool tier already
 covers whatever it reads.
 
+## Discuss-Phase Questioning
+
+Every `/gsd-discuss-phase` run in this repo (any phase, any flags other than
+`--auto`) asks its questions through the `mattpocock-skills:grilling` skill
+instead of the workflow's default `AskUserQuestion` multiple-choice turns.
+Invoke the skill, work the design tree in numbered rounds with a recommended
+answer per question, and keep the rest of the discuss-phase workflow
+(prior-context load, scope guardrail, checkpoints, `CONTEXT.md` and
+`DISCUSSION-LOG.md` output) unchanged. The grilling skill replaces only how
+`discuss_areas` and `present_gray_areas` ask, not what gets written.
+
 ## Before Making Changes
 
 See `.claude/branching-strategy.md` for the branch model
