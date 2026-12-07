@@ -104,6 +104,8 @@ Placed in: docs/design/07_11_gates_and_submission.md, 07_02_workflow_file_format
 Commit: e356a97
 Verdict: approved
 
+Open sessions closed: 2026-12-07
+
 ## Completeness aid: v1 requirements without a design section (D-03)
 
 Checked 97 v1 requirements on 2026-12-04; 16 have no design section.
