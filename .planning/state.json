@@ -1,0 +1,73 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Design documentation",
+      "status": "complete"
+    },
+    {
+      "number": "2",
+      "name": "Development environment",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Spikes and design revision",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Arena MCP repository split",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Thin slice - dry-run ECO end to end",
+      "status": "pending"
+    },
+    {
+      "number": "6",
+      "name": "ECO creator and canceler as shipped workflows",
+      "status": "pending"
+    },
+    {
+      "number": "7",
+      "name": "Validator, SOP currency and SOP review",
+      "status": "pending"
+    },
+    {
+      "number": "8",
+      "name": "Agent-behavior test harness",
+      "status": "pending"
+    },
+    {
+      "number": "9",
+      "name": "Release, update and entry points",
+      "status": "pending"
+    },
+    {
+      "number": "10",
+      "name": "Refinement, gates and submission",
+      "status": "pending"
+    },
+    {
+      "number": "11",
+      "name": "Define, import, export and utility commands",
+      "status": "pending"
+    },
+    {
+      "number": "12",
+      "name": "Developer-side verification and loop closure",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step (plan phase 2)",
+    "reason": "Phase 2 of 12 — needs a plan"
+  },
+  "updated_at": "2026-12-07T19:07:29.371Z"
+}
