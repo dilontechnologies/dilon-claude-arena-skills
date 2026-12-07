@@ -38,7 +38,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Phases 1-4 are horizontal foundations. Phases 5-12 are vertical slices.
 
-- [ ] **Phase 1: Design documentation** - The existing design extended in working sessions, every spike-dependent decision tagged in place, a folder for per-workflow design documents, and the developer's explicit approval
+- [x] **Phase 1: Design documentation** - The existing design extended in working sessions, every spike-dependent decision tagged in place, a folder for per-workflow design documents, and the developer's explicit approval (completed 2026-12-07)
 - [ ] **Phase 2: Development environment** - Clean-checkout build, CI, stub Arena MCP and secrets scanning before deep development
 - [ ] **Phase 3: Spikes and design revision** - Eight spikes answered in writing, then the design and requirements revised from the findings
 - [ ] **Phase 4: Arena MCP repository split** - Arena MCP in its own repository with the opt-in write permit and call log
@@ -62,7 +62,7 @@ Phases 1-4 are horizontal foundations. Phases 5-12 are vertical slices.
   2. Every spike-dependent decision across all section files carries an in-place `[Spike N]` tag in the existing status-tag style, so a lookup is a search for the tag; Spikes 5 and 6 are labeled deferred, matching `09_00_spikes.md`
   3. `docs/design/workflows/` holds a stub template (Dilon front matter, then Purpose, SOP clauses traced, Steps, Write tools used, Spike dependencies), and `compile.ps1` builds the main design docx from the top-level `.md` files as before and also one docx per workflow file into `out/`, with the subfolder not leaking into the main document
   4. The developer has reviewed the design for completeness and explicitly approved it
-**Plans**: 8/8 plans executed
+**Plans**: 8/8 plans complete
 
 Plans:
 **Wave 1**
@@ -245,7 +245,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Design documentation | 8/8 | In Progress | - |
+| 1. Design documentation | 8/8 | Complete    | 2026-12-07 |
 | 2. Development environment | 0/0 | Not started | - |
 | 3. Spikes and design revision | 0/0 | Not started | - |
 | 4. Arena MCP repository split | 0/0 | Not started | - |
