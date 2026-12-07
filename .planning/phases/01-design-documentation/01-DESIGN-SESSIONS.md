@@ -175,7 +175,13 @@ Design items:
 
 ## Review packet
 
-Filled in by plan 01-08.
+- Build: 2026-12-07, compile.ps1 exit 0; main design docx (`docs/design/out/Arena_Workflow_Learning_Loop_Design.docx`) and TEMPLATE_workflow.docx built.
+- Criterion 1 (additions): 11 approved additions in ## Sessions, plus the diagram alignment, which is still marked "pending final review in 01-08"; components: 5 added, 0 deferred; flows: 3 added, 0 deferred; figure placement: the figure stays in 07_01 under How the Pieces Fit, with the fenced text sketch beside it.
+- Criterion 2 (spike tags): Tag lookup: search docs/design for [Spike N]; 152 tags in the sources, all present in the built docx; spikes 1 to 8 each defined in 09_00_spikes.md.
+- Criterion 3 (workflow documents): docs/design/workflows/TEMPLATE_workflow.md builds to docs/design/out/TEMPLATE_workflow.docx.
+- Decisions: D-14 confirmed done (no design-documentation requirement IDs in REQUIREMENTS.md); D-15 confirmed (no design-to-code placeholder lines in docs/design); D-16 rule committed in CLAUDE.md (9d9fcd6).
+- For your review: the Spike 8 item in 09_00_spikes.md (added in 01-03 from SPK-08, not in the original spec; it now also blocks the intake tool and any push notification); the figure placement; the diagram alignment verdict; no deferred coverage-map rows; remaining gap-list rows USR-07, ENV-04, ENV-01, ENV-02, ECO-01 and ECO-02 (ENV-03, TST-02 to TST-06 and VER-01 to VER-05 are now covered by the design); and every item under "Carry-forward items for the review packet" above.
+- Open items: the pytest suite still errors because `respx` is not installed in the active Python (no Python changed in Phase 1; your decision whether to install it); the overview diagram does not show verification, Quality's consultation or the `in progress` step; the roadmap and requirements changes listed in the carry-forward items are not applied; the plan's docx tag check needs `python-docx`, which is not installed, so the tags were counted in the docx XML instead (152 and 152).
 
 ## Approval
 
