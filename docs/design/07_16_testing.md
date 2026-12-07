@@ -29,7 +29,10 @@ tests for real logic, none for wording or layout.
   ([](#sec:health-check)), with each of its checks failing on its own.
 - **Developer intake tool (Phase 12):** hash verification and mismatch
   flagging, duplicate detection, and extraction against crafted zips that try
-  to write outside the target folder. *(Pending [Spike 8].)*
+  to write outside the target folder; the four verification checks and the
+  status rules (`viable` only from a clean report, `accepted` only from
+  `viable`, and the merge refusing anything not `in progress`,
+  [](#sec:verification)). *(Pending [Spike 8].)*
 - **Release tooling (in this repo):** manifest generation, the hash checks,
   the definitions-version guard and the `requires_server` check, run against
   fixture release trees. The `setup.exe` itself is not tested automatically;
@@ -79,7 +82,8 @@ tool and arguments, and an unknown read is an error. A write is accepted only
 with `dry_run=True` and returns the request body with no new identifier,
 matching the real preview ([](#sec:run)). Every call goes in the same
 call-log format as the real Arena MCP, and a contract test checks the stub's
-tool and result shapes against the real one. *(DECIDED, pending [Spike 4].)*
+tool and result shapes against the real one, run against the developer's
+sandbox (see *Recordings*, below). *(DECIDED, pending [Spike 4].)*
 
 In Desktop, the stub is registered as its own server entry. Before a test
 the developer switches off the real Arena MCP and switches on the stub, and
@@ -111,12 +115,17 @@ client, the model, `skill_version`, the workflow version under test and the
 workflow version of the recording. It is kept locally and not committed. N is
 a setting, and there is no automatic release threshold. *(DECIDED.)*
 
-**Recordings.** The developer records a scenario by running it by hand as a
-dry run on the production environment (users have no sandbox,
-[](#sec:run)), exports the call log, and curates it into that scenario's assertions and the
-stub's fixture files. It is a source for the rules above, never a
-line-by-line comparison. Real item numbers, names and any other identifiers
-are replaced with synthetic ones before anything is committed, and the
+**Recordings.** The stub is built from recorded behavior, not from guesses.
+The developer first lists the Arena behaviors the scenarios need to replicate,
+runs each one in their own Arena sandbox (users have none, [](#sec:run)),
+and records the results. Those recordings are the input to the stub's
+fixture files, and the same real behavior is what the contract test checks
+the stub against. The developer also records each scenario by running it by
+hand as a dry run in the sandbox, exports the call log, and curates it into
+that scenario's assertions. A recording is a source for the rules above,
+never a line-by-line comparison. A sandbox may hold copies of production
+content, so real item numbers, names and any other identifiers are replaced
+with synthetic but realistic ones before anything is committed, and the
 developer reviews the diff first, so no production data reaches this public
 repo. Assertions, fixtures and the expected log live in this repo next to the
 replay skill, outside the shipped plugin, and each records the workflow

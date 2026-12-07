@@ -32,4 +32,11 @@
 - How trigger overlap is measured for the validator warning and the
   duplicate check.
 - Run-folder pruning policy.
+- How a name clash is resolved on a laptop: a local workflow with the same
+  `id` as a newly shipped one but a different `uuid` ([](#sec:workflow-file-format)).
+  Also how an imported file's `uuid` is handled, and whether `update-state.json`
+  is keyed by `id` or `uuid`.
+- The developer-side tools' internals ([](#sec:verification)): the intake
+  index schema, the shape of the verification report, and how the waiting list
+  shows reminders and waiting time.
 - Exact MCP prompt wording. *(Pending [Spike 1].)*

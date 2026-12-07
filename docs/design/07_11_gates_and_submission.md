@@ -61,15 +61,105 @@ a new revision exist since that send. *(Claude's call.)*
   extracts the zip without trusting paths inside it. It saves the files to a
   private folder outside this repo and never commits them, and keeps a local
   SQLite index with one row per submission: the workflow, revision, sender,
-  date, hash, run counts and a status of received, reviewed, merged or
-  released. Until [Spike 8] shows how the inbox can be read, the developer
+  date, hash, run counts, a status ([](#sec:verification)) and a `replied`
+  flag. Until [Spike 8] shows how the inbox can be read, the developer
   saves the attachment by hand. *(DECIDED, pending [Spike 8].)*
 
-**Release (developer).** The developer reviews the submission, merges it
-with any others for the same workflow, passes a dry run of the merged
-workflow, gets Quality's approval by email,
-bumps the version, sets it shipped in the repo, writes a **plain-words
-changelog entry** for each changed workflow (users see it in the change
-notice, [](#sec:updates)), and cuts a GitHub release. Quality's sign-off and the
-submitted logs are **not** recorded in the public repo or release notes;
-the developer keeps them privately.
+#### Verification and Release (Developer) {#sec:verification}
+
+All of this runs on the developer's side, in Claude Code, on the files in the
+private folder ([](#sec:gates-submission), 2.3). None of it ships to users.
+*(DECIDED.)*
+
+**Verification.** A step separate from intake, run by the developer on demand
+for one saved submission. It is code only. It checks that:
+
+- the logs match the workflow's hash and steps;
+- every write in the call log is within the workflow's declared tools;
+- every refused attempt is listed with its reason;
+- the gates recompute from the run records to the values the submission
+  claims.
+
+Each check gives a pass or fail with a short reason, and the report is saved
+in the private folder. *(DECIDED.)*
+
+**What verification may and may not decide.** When all four checks pass, code
+sets `viable`; when any fails, it sets `needs attention`. Those are the only
+two things code ever sets. `viable` means the report is clean and nothing
+more. Verification never accepts, declines or releases a submission; a person
+always sets the outcome. *(DECIDED.)*
+
+**The draft.** For a `viable` submission, the Claude API drafts a changelist
+for a modified workflow, or a proposal for a new one. It sees only the
+workflow file, the step-level diff (none for a new workflow), the metrics
+table, the coverage report and the verification report. It never sees run
+logs, call logs, the phrases users said or Arena identifiers, so it opens no
+new path for Arena content to leave Dilon ([](#sec:risks)). The draft is
+labeled AI-written and is kept in the private folder with the report. It
+needs an Anthropic API key and budget, which is an unconfirmed assumption. A
+`needs attention` submission gets no draft and there is no override in the
+first version. *(DECIDED.)*
+
+**Statuses.** A submission's status runs `received`, then `viable` or `needs
+attention`, then `accepted` or `declined`, then `in progress`, `merged` and
+`released`. The developer sets everything after `viable`. `accepted` means
+taken into release consideration, and it can be set only from `viable`: a
+`needs attention` submission can be declined or sent again, never accepted.
+`declined` can be set from any status before `released`. *(DECIDED; the
+`declined` range is Claude's call.)*
+
+**Quality, twice.** The developer tells Quality by email; no tool does.
+
+#. *At `accepted`, a consultation on whether the submission is worth
+   pursuing.* Quality gets the AI-written changelist or proposal, the
+   plain-words diff (for a new workflow, the whole definition in plain words:
+   every step, the SOP clauses it traces and every write tool) and the
+   coverage report. It never gets run logs or Arena content. If Quality says
+   it is not worth pursuing, the developer sets `declined`. If Quality
+   approves, the developer sets `in progress`. There is no separate record of
+   Quality's answer; the status is the record. Every submission takes this
+   path, new workflows and revisions alike. If Quality never replies the
+   submission stays `accepted`, and the waiting list shows how long it has
+   waited.
+#. *The sign-off request on the merged release candidate,* with its dry-run
+   result, before the version is bumped.
+
+Quality's replies and sign-off are kept privately and never go in the public
+repo or release notes ([](#sec:risks)). *(DECIDED.)*
+
+**The merge.** The developer merges in the developer-only release entry point
+([](#sec:entry-points)), which refuses to start on any submission that is not
+`in progress` and says why. Claude shows each submission's step-level diff
+against the shipped base and proposes a merged `workflow.yaml`. Where two
+submissions change the same step, the developer decides; nothing is combined
+silently. The merged file must pass the validator and a dry run
+([](#sec:validate-workflow), [](#sec:run)) and ships as a new revision, which
+resets the gates. The developer is the merge point ([](#sec:risks)).
+*(DECIDED.)*
+
+**A new workflow.** A workflow with no `base` takes the same path. Its
+submission is the same bundle without the shipped base and the step-level
+diff; it still carries the full `workflow.yaml` and the coverage report.
+Verification skips the base comparison. It also reports any shipped workflow,
+or any other waiting submission, with the same `id` or sharing SOP
+references. It only reports; the developer decides. A new workflow ships under
+the submitter's `uuid`, and by default under their `id`, so the update
+archives the submitter's copy by `uuid` ([](#sec:updates)). The developer may
+change the `id` to avoid a clash with another workflow; the `uuid` stays, so
+the update still finds the submitter's copy. *(DECIDED.)*
+
+**Replies and reminders.** No tool replies to a submitter or emails Quality;
+the developer replies by hand to the original email. The intake tool's list of
+waiting submissions shows each one's status, how long it has waited and any
+reminder. At `accepted` the reminders are "reply to the sender" and "notify
+Quality"; at `declined` it is "reply to the sender". A reminder stays until the
+developer marks it done, and the reply is recorded in the `replied` flag. The
+list is the minimum way the developer learns a submission is waiting; a
+push notification depends on [Spike 8]. *(DECIDED, pending [Spike 8].)*
+
+**Release.** After the merge and Quality's sign-off, the developer bumps the
+version, sets it shipped in the repo, writes a **plain-words changelog
+entry** for each changed workflow (users see it in the change notice,
+[](#sec:updates)), and cuts a GitHub release. Quality's sign-off and the
+submitted logs are **not** recorded in the public repo or release notes; the
+developer keeps them privately.

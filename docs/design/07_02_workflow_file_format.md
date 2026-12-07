@@ -2,7 +2,8 @@
 
 ```yaml
 kind: workflow
-id: floor-nc-report
+id: floor-nc-report                   # the workflow's name; unique on a laptop
+uuid: <created by code at Define>     # identity; never changes (below)
 description: >-                       # one line, matched on meaning
   Open a nonconformance report for a failed part or lot on the floor.
 triggers:                             # example phrasings, not exact strings
@@ -95,8 +96,17 @@ Rules enforced by the validator:
   imported or submitted.)*
 - Every `documents[].id` used by a step is defined; every section's
   `from_steps` names earlier steps.
-- A `local` file may reuse a shipped ID only as a refinement: it must carry
-  `base` equal to the installed shipped version.
+- **Identity.** `uuid` is created by code at Define, never by Claude, and
+  never changes. A refinement inherits the `uuid` of its base, and a workflow
+  keeps its `uuid` through submission and release. `id` is the workflow's
+  name: people may choose the same one independently, and the developer may
+  change it at a workflow's first release to avoid a clash. Every rule that must tell whether two
+  files are the same workflow, such as the archive rule in
+  [](#sec:updates), compares `uuid`, not `id`. *(DECIDED.)*
+- A `local` file may reuse a shipped `id` only as a refinement: it must carry
+  `base` equal to the installed shipped version and the `uuid` of that shipped
+  file. The same `id` with a different `uuid` is a name clash, and how the
+  server resolves it is left to the builder ([](#sec:left-to-builder)).
 - **Trust comes from where the file is loaded, not its `trust:` field.**
   A file in `shipped\` whose hash doesn't match the release `manifest.json`
   is **not loaded at all**, and the user is told to re-run Update (it is

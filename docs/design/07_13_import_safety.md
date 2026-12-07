@@ -3,7 +3,7 @@
 - Imported files are validated, then shown as a preview: trust level,
   author, SOP refs, and every write tool. The user must say yes.
 - Imports land as `local` (labeled unreviewed, `origin: imported`). An
-  imported file reusing a shipped ID is accepted only as a refinement
+  imported file with a shipped workflow's `uuid` is accepted only as a refinement
   (`base` must match) and replaces the user's local version after
   confirmation.
 - Banned tools and the permit check apply as everywhere else.

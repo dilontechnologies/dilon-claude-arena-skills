@@ -113,8 +113,11 @@ installer itself carries no workflow logic.
 - The new version is written to `shipped\`. The version the user last
   acknowledged stays in `acknowledged\` until they acknowledge the new one,
   so a diff is always available even if they skipped releases.
-- A **local version** of that ID (a refinement, or the user's own workflow
-  that the developer has now shipped) is **never deleted**. It moves to
+- A **local version** with the same `uuid` (a refinement, or the user's own
+  workflow that the developer has now shipped) is **never deleted**. A local
+  workflow that has only the same `id` is a name clash, not the same
+  workflow; it is not archived, and the builder defines how it is resolved
+  ([](#sec:workflow-file-format)). The same-`uuid` version moves to
   `archive\` and the shipped version becomes the working version. The
   shipped version is the one the developer and Quality reviewed, and the
   single-working-version rule holds; the archive lets the user compare and

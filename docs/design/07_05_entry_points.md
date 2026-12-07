@@ -19,8 +19,10 @@ picker (served by the `arena-workflows` MCP) *(Pending [Spike 1].)*:
 | **SOP index** | Lists, searches and refreshes the SOP index ([SOP Index](#sec:sop-index)). A utility command, not a workflow. |
 | **Health check** | Checks the installation on the user's laptop and reports what works ([Health Check (Utility Command)](#sec:health-check)). A utility command, not a workflow. |
 
-Developer-only (Claude Code): **release** — merge accepted submissions,
-bump versions, cut the GitHub release. Developer-only (Claude Desktop): the
+Developer-only (Claude Code): **intake and verification** of submissions
+(statuses, reminders), and **release** — merge `in progress` submissions,
+bump versions, cut the GitHub release ([](#sec:verification)).
+Developer-only (Claude Desktop): the
 **replay skill** for the harness's Desktop tier ([](#sec:harness)), which is not
 in the shipped plugin.
 
