@@ -17,9 +17,12 @@ picker (served by the `arena-workflows` MCP) *(Pending [Spike 1].)*:
 | **Download documents** | Fetches documents from Arena into the user's Downloads folder ([Download Documents (Utility Command)](#sec:download-documents)). A utility command, not a workflow. |
 | **Search items** | Finds items in Arena and shows a compact list ([Search Items (Utility Command)](#sec:search-items)). A utility command, not a workflow. |
 | **SOP index** | Lists, searches and refreshes the SOP index ([SOP Index](#sec:sop-index)). A utility command, not a workflow. |
+| **Health check** | Checks the installation on the user's laptop and reports what works ([Health Check (Utility Command)](#sec:health-check)). A utility command, not a workflow. |
 
 Developer-only (Claude Code): **release** — merge accepted submissions,
-bump versions, cut the GitHub release.
+bump versions, cut the GitHub release. Developer-only (Claude Desktop): the
+**replay skill** for the harness's Desktop tier ([](#sec:harness)), which is not
+in the shipped plugin.
 
 **Behavior layer: skills delivered by a plugin.** This repo is already a
 plugin marketplace (`.claude-plugin/marketplace.json`, plugin
@@ -59,10 +62,9 @@ Cowork, not in Chat.
   working. The rules that matter, the claim and the permit file
   ([](#sec:how-pieces-fit)), are enforced by the server, so a stale skill can
   make a conversation clumsier but cannot make a write unsafe. *(DECIDED.)*
-- **How the skill is checked.** By a separate on-demand harness: a real
-  Claude run against scripted scenarios, which costs API budget. The
-  developer runs it before any release that changes the skill. It is not
-  part of CI or the `pytest` suite ([](#sec:testing)). *(DECIDED.)*
+- **How the skill is checked.** By a separate on-demand harness that replays
+  scripted scenarios, run by the developer before a release and never part of
+  CI or the `pytest` suite ([](#sec:harness)). *(DECIDED.)*
 
 #### Download Documents (Utility Command) {#sec:download-documents}
 
@@ -146,3 +148,43 @@ wrapper can be added later.
 
 **Not logged.** A read that changes nothing and isn't part of a run leaves
 no record, unlike downloads, which write a file to the laptop ([](#sec:download-documents)).
+
+#### Health Check (Utility Command) {#sec:health-check}
+
+Checks the installation on the user's laptop and reports what works and what
+does not. It reads and never writes to Arena, so it is **not a workflow**: no
+run, no claim, no run folder ([](#sec:workflow-scope)). Every user has it.
+*(DECIDED.)*
+
+**Where it lives.** In the `arena-workflows` MCP, as one tool (`health_check`,
+name not settled) and an MCP prompt, like the other utility commands. It is
+not a second skill: the plugin carries exactly one behavior skill (above). That
+skill tells Claude to run the tool and relay the result as it is, without
+interpreting or repairing anything. The result comes from code, not from
+Claude's opinion: one pass or fail per check, each with a short reason in
+plain words. The tool reaches the Arena MCP as a client, as the other utility
+commands do ([](#sec:document-interaction)). *(Claude's call, pending
+[Spike 1] and [Spike 7].)*
+
+**The checks.** *(Claude's call.)*
+
+- both servers start and answer (the tool starts the Arena MCP child if it is
+  not running, [](#sec:how-pieces-fit));
+- the Arena `whoami` call succeeds with the user's own credentials;
+- the active Arena environment is the production environment named in
+  `config.yaml` ([](#sec:run));
+- `list_workflows` answers, and the result says whether the skill is outdated
+  (`skill_outdated`, relayed as above). A result that reaches Claude also shows
+  the skill is installed and Claude can call the tools;
+- the `.dilon-arena\` folder is writable (the tool creates and removes one
+  small file);
+- Word and Outlook start through COM and then quit. It quits only an
+  instance it started itself and leaves one the user already had open
+  *(pending [Spike 3])*.
+
+**What it never does:** write to Arena, claim a run, start a run, or change
+any file other than the small file in the writable check.
+
+**Install-time `check_deps`.** The installer's post-install `check_deps`
+([](#sec:what-ships)) checks the compiler dependencies once, at install. The
+health check runs on demand at any time and does not replace it.

@@ -25,7 +25,8 @@ tests for real logic, none for wording or layout.
   that matches no live claim; the log size cap dropping the oldest records
   first; the submission size check; the send tool's limits (fixed recipient,
   one send per zip, a `submitted` event); the five-day connection warning;
-  and the all-or-nothing swap of `shipped\`.
+  and the all-or-nothing swap of `shipped\`; and the health check
+  ([](#sec:health-check)), with each of its checks failing on its own.
 - **Developer intake tool (Phase 12):** hash verification and mismatch
   flagging, duplicate detection, and extraction against crafted zips that try
   to write outside the target folder. *(Pending [Spike 8].)*
@@ -35,5 +36,91 @@ tests for real logic, none for wording or layout.
   the developer runs it on a clean laptop or virtual machine before a release
   is sent ([](#sec:updates)). *(DECIDED, pending [Spike 6], deferred (developer's decision 2026-12-03).)*
 - **Not tested by `pytest`:** MCP prompt wording, skill text (checked by the
-  on-demand harness before a release that changes the skill,
-  [](#sec:entry-points)), the look of the Outlook draft (checked by [Spike 3]).
+  on-demand harness, [](#sec:harness)), the look of the Outlook draft (checked
+  by [Spike 3]).
+
+#### Agent-behavior harness {#sec:harness}
+
+`pytest` cannot tell whether Claude follows the skill, so a separate harness
+replays fixed scenarios (the ECO creator and the ECO canceler) and checks
+what Claude actually did in Arena. It costs API budget and the developer's
+time, and it is never part of CI. *(DECIDED.)*
+
+**When it runs.** Before any release that changes a shipped workflow, the
+skill, or a server tool a shipped workflow relies on. Each can change
+Claude's behavior, and `pytest` catches none of them. *(DECIDED.)*
+
+**Two tiers, one set of scenarios and assertions.** *(DECIDED.)*
+
+- **API tier, automated.** A Claude API client connects over stdio to the real
+  `arena-workflows` MCP and the stub Arena MCP, with the real behavior skill
+  text loaded. Each scenario runs N times (a setting) and the report gives a
+  pass rate. The model comes from a setting, and every report names the
+  client and the model. This tier is evidence about the model, the skill text
+  and the servers, **not about Claude Desktop**, and its reports say so. It
+  needs an Anthropic API key and budget, which is an unconfirmed assumption.
+- **Desktop tier, by hand.** The developer runs each scenario once in Claude
+  Desktop, with the skill installed as users have it, using a developer-only
+  replay skill kept in this repo and **not** in the shipped plugin, so
+  operators never receive it. It is the only tier that shows how Desktop
+  loads the skill and handles tool approval. A single run does not give a
+  pass rate. *(Pending [Spike 1]. The skill's name and how it is installed on
+  the developer's laptop are left to the builder.)*
+
+**Who plays the user.** In the API tier, a user simulator (a second model run)
+answers only from the scenario's fact sheet and approves only what the
+scenario says to approve. Run-to-run variation is absorbed by the pass rate.
+In the Desktop tier, the developer types the replies by hand from the same
+fact sheet. *(DECIDED.)*
+
+**The stub Arena MCP.** It speaks MCP over stdio and exposes only the tools in
+`contract/arena-tools-used.json`. Reads come from canned fixture files keyed by
+tool and arguments, and an unknown read is an error. A write is accepted only
+with `dry_run=True` and returns the request body with no new identifier,
+matching the real preview ([](#sec:run)). Every call goes in the same
+call-log format as the real Arena MCP, and a contract test checks the stub's
+tool and result shapes against the real one. *(DECIDED, pending [Spike 4].)*
+
+In Desktop, the stub is registered as its own server entry. Before a test
+the developer switches off the real Arena MCP and switches on the stub, and
+reverses that afterward, so a test run cannot reach real Arena. The stub
+refuses non-dry-run writes anyway, so this is a second guard. *(DECIDED,
+pending [Spike 1].)*
+
+**What counts as a pass.** Each scenario lists the required calls in order
+with exact computed values (file name, revision, environment), the allowed
+extra reads, and the forbidden calls, with no refused attempts at all.
+Free-text fields are judged per field: computed values must match exactly,
+convention-bound text (an ECO title) must pass a form rule, and
+user-supplied text must contain the user's value verbatim. Text is never
+compared between runs, and the first version has no model judge. The same
+rules apply in both tiers. The verdict comes from the call log, read by
+code, never from Claude's own statement that it did the steps. *(DECIDED.)*
+
+**The cross-check.** In both tiers, the run record's events
+([](#sec:run-record)) are compared with the call log. A step advanced or an
+input recorded without the reads or writes that back it is flagged. In the
+API tier only, a confirmation with no matching phrase from the simulator is
+also flagged, because only that harness holds the conversation. Both records
+are kept by the servers, so the Desktop tier needs no chat transcript.
+*(DECIDED.)*
+
+**The report.** The API tier gives a pass rate per scenario and per assertion.
+The Desktop tier gives one pass or fail per scenario. Each report names the
+client, the model, `skill_version`, the workflow version under test and the
+workflow version of the recording. It is kept locally and not committed. N is
+a setting, and there is no automatic release threshold. *(DECIDED.)*
+
+**Recordings.** The developer records a scenario by running it by hand as a
+dry run on the production environment (users have no sandbox,
+[](#sec:run)), exports the call log, and curates it into that scenario's assertions and the
+stub's fixture files. It is a source for the rules above, never a
+line-by-line comparison. Real item numbers, names and any other identifiers
+are replaced with synthetic ones before anything is committed, and the
+developer reviews the diff first, so no production data reaches this public
+repo. Assertions, fixtures and the expected log live in this repo next to the
+replay skill, outside the shipped plugin, and each records the workflow
+version it was made against. When a run fails, the report shows whether the
+recording is out of date or Claude regressed. There is no automatic warning:
+the developer re-records by hand when a release makes a recording stale.
+*(DECIDED.)*
