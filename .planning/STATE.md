@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Design documentation
 status: executing
-stopped_at: Completed 01-06-PLAN.md
-last_updated: "2026-12-04T19:07:08.545Z"
-last_activity: 2026-12-04
+stopped_at: Completed 01-07-PLAN.md
+last_updated: "2026-12-07T18:55:04.681Z"
+last_activity: 2026-12-07
 last_activity_desc: Phase 1 execution started
-state_head: fd3500958924f1d2db48236b0d4cfe3382816858
+state_head: b813a8f197bdeaa77c81733f99b2a52781ffbdb0
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 6
+  completed_plans: 7
   percent: 0
 ---
 
@@ -28,9 +28,9 @@ See: .planning/PROJECT.md (updated 2026-12-03)
 ## Current Position
 
 Phase: 1 (Design documentation) — EXECUTING
-Plan: 7 of 8
+Plan: 8 of 8
 Status: Ready to execute
-Last activity: 2026-12-04 — Phase 1 execution started
+Last activity: 2026-12-07 — Phase 1 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -62,6 +62,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P04 | 7 min | 2 tasks | 3 files |
 | Phase 01 P05 | 143 min | 2 tasks | 13 files |
 | Phase 01 P06 | 48 min | 3 tasks | 13 files |
+| Phase 01 P07 | about 300 min | 2 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -87,6 +88,9 @@ Recent decisions affecting current work:
 - [Phase 01]: The installer always uses the bundled Python with an offline wheelhouse, and the old per-purpose skills are archived to archive/ as the second migration step — One interpreter and one package set on every laptop; the developer is the only current user of the old skills, so archiving early costs nothing and avoids two competing skills.
 - [Phase 01]: Step progression is a code decision: advance_step checks the step done_when and moves the pointer and replaces the permit in one call, with no override except optional steps — Claude cannot be trusted to report its own progress; per-step permits only help if Claude cannot move the step pointer. Adds done_when and optional to the workflow file.
 - [Phase 01]: Submissions are approved in the conversation and then sent automatically through Outlook as the user, to the developer address only, once, with the zip SHA-256 in the body — Removes the manual send click at the developer request; the fixed recipient and single send limit a wrongly triggered send, and a risk entry records that Claude could send without approval.
+- [Phase 01]: The harness has two tiers on one set of scenarios and assertions, and the stub is built from behaviors recorded in the developer's sandbox; a developer-only replay skill stays outside the shipped plugin — The API tier gives repeatable runs and a pass rate but no evidence about Desktop; the Desktop tier is the only evidence about Desktop. Recording real behavior first keeps the stub from being built on guesses.
+- [Phase 01]: Verification is code only and sets just viable or needs attention; accepted, declined, in progress, merged and released are set by the developer, Quality is consulted at accepted and signs off on the merged candidate, and the merge refuses anything not in progress — A person must decide what enters a release, and the rule that nothing is integrated before Quality agrees is held by code. The Claude API sees only code-made structure, so no Arena content leaves Dilon through the draft. Changes VER-05 as written.
+- [Phase 01]: Each workflow has a uuid created by code at Define, and the update archive rule and refinement compare uuid; the id is only the name, and the health check ships as a tool and prompt of the one behavior skill — Slug ids can collide across laptops, so an update could archive an unrelated local workflow. A uuid fixes that and lets the developer rename a new workflow at first release without losing the submitter's link. A second shipped skill would contradict the decided single-skill rule.
 
 ### Pending Todos
 
@@ -115,6 +119,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-04T19:07:08.505Z
-Stopped at: Completed 01-06-PLAN.md
+Last session: 2026-12-07T18:55:04.646Z
+Stopped at: Completed 01-07-PLAN.md
 Resume file: None

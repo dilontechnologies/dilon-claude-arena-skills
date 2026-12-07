@@ -62,7 +62,7 @@ Phases 1-4 are horizontal foundations. Phases 5-12 are vertical slices.
   2. Every spike-dependent decision across all section files carries an in-place `[Spike N]` tag in the existing status-tag style, so a lookup is a search for the tag; Spikes 5 and 6 are labeled deferred, matching `09_00_spikes.md`
   3. `docs/design/workflows/` holds a stub template (Dilon front matter, then Purpose, SOP clauses traced, Steps, Write tools used, Spike dependencies), and `compile.ps1` builds the main design docx from the top-level `.md` files as before and also one docx per workflow file into `out/`, with the subfolder not leaking into the main document
   4. The developer has reviewed the design for completeness and explicitly approved it
-**Plans**: 6/8 plans executed
+**Plans**: 7/8 plans executed
 
 Plans:
 **Wave 1**
@@ -80,7 +80,7 @@ Plans:
 - [x] 01-06-PLAN.md — developer sessions: the three data flows, diagram aligned and placed (criterion 1)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 01-07-PLAN.md — open developer sessions for further subjects, with a gap list as an aid (criterion 1)
+- [x] 01-07-PLAN.md — open developer sessions for further subjects, with a gap list as an aid (criterion 1)
 
 **Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 01-08-PLAN.md — review packet and the developer's explicit completeness approval (criterion 4)
@@ -245,7 +245,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Design documentation | 6/8 | In Progress | - |
+| 1. Design documentation | 7/8 | In Progress | - |
 | 2. Development environment | 0/0 | Not started | - |
 | 3. Spikes and design revision | 0/0 | Not started | - |
 | 4. Arena MCP repository split | 0/0 | Not started | - |
