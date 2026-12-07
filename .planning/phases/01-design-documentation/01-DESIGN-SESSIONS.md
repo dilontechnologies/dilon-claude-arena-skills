@@ -157,6 +157,7 @@ Not edited in this plan; for 01-08 to put in front of the developer.
 
 Requirements and roadmap:
 - `PROJECT.md` says the Arena MCP gains only two generic opt-in features; the credential store makes three.
+- Two `PROJECT.md` Key Decisions rows no longer match the design: "Submission verification is developer-side and advisory" (it says it avoids an API key, but the design uses the Claude API on the developer's side from code-made structure) and "Verification issues go to a private repo" (the design keeps a private local folder). A new Key Decisions row flags both.
 - `VER-05` no longer holds as written: code now sets `viable`. `VER-02` and `VER-04` need rewording. There are no requirements yet for the workflow `uuid`, the status flow, the reminders, the Quality touchpoints or the health check.
 - `TST-05` has a broader trigger in the design, and `TST-06` now has two checks. `ENG-09` has no requirement for `advance_step`, `go_back` or `done_when`.
 - The ten requirements whose text the design has changed (list above) still need a decision.

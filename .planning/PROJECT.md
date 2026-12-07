@@ -102,6 +102,10 @@ A non-developer at Dilon can run an Arena change process from Claude Desktop wit
 | Verification issues go to a private repo | This repo is public and Arena content must not become public | — Pending |
 | Agent-behavior harness is its own phase, on demand | Agent output varies, so it can't be a CI gate; it reports pass rates | — Pending |
 | Skip codebase mapping at init | CLAUDE.md and the spec already describe the code, and the Arena MCP is about to move | — Pending |
+| The agent-behavior harness has two tiers (automated API tier, by-hand Desktop tier); the stub Arena MCP is built from behaviors recorded in the developer's sandbox (Phase 1) | The API tier gives repeatable runs but no evidence about Desktop; recording real behavior first keeps the stub from being built on guesses | — Pending (Phase 8, spike 1) |
+| Verification is code-only and sets only `viable` or `needs attention`; the developer sets every later status, Quality is consulted at `accepted`, and the merge refuses anything not `in progress` (Phase 1) | A person decides what enters a release, and the order is held by code. The Claude API drafts from code-made structure only. **Refines the two verification rows above, which need the developer's update** (they still say "avoids an API key" and "private repo"; the design now uses the API on the developer's side and a private local folder) | — Pending (spike 8) |
+| Each workflow has a `uuid` created at Define as its identity, and the `id` is only its name (Phase 1) | Slug IDs can collide across laptops, so an update could archive an unrelated workflow | — Pending |
+| A health check ships to every user as a tool and prompt of the one behavior skill (Phase 1) | A read-only installation check with a code-made result; a second shipped skill would break the single-skill rule | — Pending |
 
 ## Evolution
 
@@ -121,4 +125,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-03 after initialization*
+*Last updated: 2026-12-07 after Phase 1*
